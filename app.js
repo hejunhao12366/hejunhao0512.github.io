@@ -1192,11 +1192,11 @@ function renderSyncSettings() {
   if (!status) return;
   const loggedOut = $("#authLoggedOut");
   const loggedIn = $("#authLoggedIn");
-  if (cbUser) {
+  if (sbUser) {
     if (loggedOut) loggedOut.style.display = "none";
     if (loggedIn) loggedIn.style.display = "";
     const emailEl = $("#accountEmailText");
-    if (emailEl) emailEl.textContent = cbUser.email || "";
+    if (emailEl) emailEl.textContent = sbUser.email || "";
     status.textContent = `本机 ${formatSyncTime(state.sync.updatedAt)}`;
     status.classList.add("connected");
   } else {
@@ -1569,29 +1569,27 @@ function switchView(viewId) {
 autoSaveFromForm("#debtForm", syncDebtForm);
 
 $("#loginButton").addEventListener("click", async () => {
-  await cbSignIn();
+  await sbSignIn();
 });
 
 $("#signupButton").addEventListener("click", async () => {
-  await cbSignUp();
+  await sbSignUp();
 });
 
 $("#forgotPasswordButton").addEventListener("click", async () => {
-  await cbResetPassword();
+  await sbResetPassword();
 });
 
 $("#logoutButton").addEventListener("click", async () => {
-  await cbSignOut();
+  await sbSignOut();
 });
 
-$("#verifyCodeButton").addEventListener("click", async () => {
-  await cbVerifyCode();
+$("#setNewPasswordButton").addEventListener("click", async () => {
+  await sbSetNewPassword();
 });
 
-$("#verifyCancelButton").addEventListener("click", () => {
-  cbPendingData = null;
-  cbPendingMode = "";
-  hideVerifyBlock();
+$("#resetCancelButton").addEventListener("click", () => {
+  hideResetBlock();
   setSyncStatus("已取消", false);
 });
 
@@ -1614,208 +1612,167 @@ $("#pushCloudButton").addEventListener("click", async () => {
   await pushCloudState({ immediate: true });
 });
 
-// ── 账号同步（V1.12）：腾讯云 CloudBase 邮箱登录 + PostgreSQL 整包同步 ──
-// V1.11 及之前走 GitHub Gist（Token + 存档 ID 手填），现改为邮箱账号登录。
-// 整包打包/应用（exportCloudState/applyCloudState）与时间戳仲裁（新者胜）全部沿用，
-// 只换搬运层：每个登录用户在 ledger_data 表里有且只有一行，bundle 存整包 JSON，
-// 表开了 RLS（只能读写自己那行）。SDK 经 index.html 的 module 脚本从 CDN 异步加载。
-const CB_ENV_ID = "licai-d7ghi1b4s48df5ca3";
-const CB_ACCESS_KEY = "eyJhbGciOiJSUzI1NiIsImtpZCI6IjliMzFlODNjLTY0ZWEtNGZkNi04ODg5LTkyYWNhMWE5MmVmMSJ9.eyJpc3MiOiJodHRwczovL2xpY2FpLWQ3Z2hpMWI0czQ4ZGY1Y2EzLmFwLXNoYW5naGFpLnRjYi1hcGkudGVuY2VudGNsb3VkYXBpLmNvbSIsInN1YiI6ImFub24iLCJhdWQiOiJsaWNhaS1kN2doaTFiNHM0OGRmNWNhMyIsImV4cCI6NDA5OTYzNTg4NSwiaWF0IjoxNzk1OTUyNjg1LCJub25jZSI6Im9WdExMYUwtUThxZnlJd21kUGZNX2ciLCJhdF9oYXNoIjoib1Z0TExhTC1ROHFmeUl3bWRQZk1fZyIsIm5hbWUiOiJBbm9ueW1vdXMiLCJzY29wZSI6ImFub255bW91cyIsInByb2plY3RfaWQiOiJsaWNhaS1kN2doaTFiNHM0OGRmNWNhMyIsIm1ldGEiOnsicGxhdGZvcm0iOiJQdWJsaXNoYWJsZUtleSJ9LCJyb2xlIjoiYW5vbiIsImlzX2Fub255bW91cyI6dHJ1ZSwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiYW5vbnltb3VzIiwicHJvdmlkZXJzIjpbImFub255bW91cyJdfSwidXNlcl9tZXRhZGF0YSI6eyJuYW1lIjoiQW5vbnltb3VzIn0sInVzZXJfdHlwZSI6IiIsImNsaWVudF90eXBlIjoiY2xpZW50X3VzZXIiLCJpc19zeXN0ZW1fYWRtaW4iOmZhbHNlfQ.494JayjS-H7FeEM8yCiFxE0cIMS7QrQiimwTCnXpXjV0QdcUAMOTgT-kY5DAi6etXRlsTzge71hQWKB9a11lC10biLpSXOYa2vVd_OszTCb4PhokZ3gaDjQDZFWcug9rZ7P-JmfNqRJfbFbp-lbxf-HG_hXoNWcngzsFYzhqCQe9-HWptxSVIrrCZV0xvSPnjHkR6eIWLoT9ml9aPf2kcochqugw3j40MJjv_xOpViz7EkdvT2RX0xa57O2_yghVJZsirnJhrl9ZycfbU9v3zxlXUAKzG_UrBkFsAKxaVVKxcYO90YEJHGPDyyiJ9Vjc9PdgaIsQBhHDkdhUZnxD7g"; // Publishable Key（公开钥匙，控制台「API Key 配置」生成）
-const CB_TABLE = "ledger_data";
-let cbApp = null;
-let cbAuth = null;
-let cbDb = null;
-let cbUser = null;
-let cbReadyPromise = null;
-// 注册/重置密码的待验证上下文：signUp / resetPasswordForEmail 返回的 data 上带着
-// 已绑定发码信息的 verifyOtp / updateUser 闭包，输完验证码后靠它完成（官方流程）。
-let cbPendingData = null;
-let cbPendingMode = ""; // "signup" | "reset"
+// ── 账号同步（V1.14）：Supabase 邮箱登录 + PostgreSQL 整包同步 ──
+// V1.12 起改邮箱登录：先用腾讯云 CloudBase，因免费版无法添加安全域名、浏览器
+// 请求被网关 403，V1.14 换 Supabase 免费版。整包打包/应用（exportCloudState/
+// applyCloudState）与时间戳仲裁（新者胜）全部沿用，只换搬运层：每个登录用户在
+// ledger_data 表里有且只有一行，bundle 存整包 JSON，表开了 RLS（只能读写自己
+// 那行）。SDK 经 index.html 的 module 脚本从 CDN 异步加载。
+const SB_URL = "https://nkzutzmwmshtfxmhdqxc.supabase.co"; // 项目地址（Settings → API 的 Project URL）
+const SB_ANON_KEY = "sb_publishable_f0KFW7aOOM9WWaa8Ulu7zw_U0KsBwoa"; // anon public key（公开钥匙，可嵌前端）
+const SB_TABLE = "ledger_data";
+let sbClient = null;
+let sbUser = null;
+let sbReadyPromise = null;
 
-function cbInit() {
-  if (cbReadyPromise) return cbReadyPromise;
-  cbReadyPromise = (async () => {
+function sbInit() {
+  if (sbReadyPromise) return sbReadyPromise;
+  sbReadyPromise = (async () => {
     // 等 SDK 就位（最多约 6 秒）；没网/被拦截时同步静默不可用，App 本体不受影响
-    for (let i = 0; i < 60 && !window.cloudbase; i++) {
+    for (let i = 0; i < 60 && !window.__sbCreateClient; i++) {
       await new Promise((resolve) => setTimeout(resolve, 100));
     }
-    if (!window.cloudbase) return false;
+    if (!window.__sbCreateClient) return false;
     try {
-      cbApp = window.cloudbase.init({ env: CB_ENV_ID, region: "ap-shanghai", accessKey: CB_ACCESS_KEY });
-      cbAuth = cbApp.auth();
-      cbDb = cbApp.rdb();
-      const { data } = await cbAuth.getSession();
-      cbUser = data?.session?.user || null;
+      sbClient = window.__sbCreateClient(SB_URL, SB_ANON_KEY);
+      const { data } = await sbClient.auth.getSession();
+      sbUser = data?.session?.user || null;
+      sbClient.auth.onAuthStateChange((event, session) => {
+        sbUser = session?.user || null;
+        // 从重置密码邮件链接回来：会话已建立，弹出设新密码区
+        if (event === "PASSWORD_RECOVERY") showResetBlock();
+        renderSyncSettings();
+      });
       return true;
     } catch (e) {
       return false;
     }
   })();
-  return cbReadyPromise;
+  return sbReadyPromise;
 }
 
-async function cbEnsure() {
-  const ok = await cbInit();
+async function sbEnsure() {
+  const ok = await sbInit();
   if (!ok) return false;
-  if (!cbUser) {
+  if (!sbUser) {
     try {
-      const { data } = await cbAuth.getSession();
-      cbUser = data?.session?.user || null;
+      const { data } = await sbClient.auth.getSession();
+      sbUser = data?.session?.user || null;
     } catch (e) {}
   }
-  return Boolean(cbUser);
+  return Boolean(sbUser);
 }
 
-function cbErrorText(error) {
+function sbErrorText(error) {
   const msg = String(error?.message || error || "");
-  if (/already registered|already exists/i.test(msg)) return "该邮箱已注册，请直接登录";
-  if (/invalid login|invalid credentials/i.test(msg)) return "邮箱或密码不正确";
-  if (/not confirmed|not verified/i.test(msg)) return "邮箱还没确认，请先去邮箱点确认链接";
-  if (/password should be|weak password/i.test(msg)) return "密码太弱，换个复杂点的";
+  if (/already registered/i.test(msg)) return "该邮箱已注册，请直接登录";
+  if (/invalid login credentials/i.test(msg)) return "邮箱或密码不正确";
+  if (/email not confirmed/i.test(msg)) return "邮箱还没确认，请先去邮箱点确认链接";
+  if (/password should be at least/i.test(msg)) return "密码至少 6 位";
   if (/unable to validate email|invalid email/i.test(msg)) return "邮箱格式不对";
+  if (/rate limit|too many requests/i.test(msg)) return "操作太频繁，稍后再试";
   if (/network|fetch|timeout|load failed/i.test(msg)) return "网络异常，稍后再试";
-  if (/provider email not found/i.test(msg)) return "邮箱发信还没配置好，暂时注册不了";
   return msg || "同步失败";
 }
 
-function showVerifyBlock(mode) {
-  const block = $("#authVerifyBlock");
-  if (!block) return;
-  block.style.display = "";
-  const wrap = $("#authNewPasswordWrap");
-  if (wrap) wrap.style.display = mode === "reset" ? "" : "none";
-  const hint = $("#authVerifyHint");
-  if (hint) hint.textContent = mode === "reset"
-    ? "验证码已发到你的邮箱，填验证码和新密码，点「验证并完成」。"
-    : "验证码已发到你的邮箱，填入后点「验证并完成」即可注册并登录。";
-  const code = $("#authCodeInput");
-  if (code) code.value = "";
+function showResetBlock() {
+  const block = $("#authResetBlock");
+  if (block) block.style.display = "";
+  const input = $("#authNewPasswordInput");
+  if (input) input.value = "";
 }
 
-function hideVerifyBlock() {
-  const block = $("#authVerifyBlock");
+function hideResetBlock() {
+  const block = $("#authResetBlock");
   if (block) block.style.display = "none";
 }
 
-async function cbFetchRow() {
-  const { data, error } = await cbDb.from(CB_TABLE).select("bundle").maybeSingle();
-  if (error) throw new Error(cbErrorText(error));
+async function sbFetchRow() {
+  const { data, error } = await sbClient.from(SB_TABLE).select("bundle").eq("user_id", sbUser.id).maybeSingle();
+  if (error) throw new Error(sbErrorText(error));
   return data || null; // { bundle: "<整包JSON>" }；null = 云端还没有这一行
 }
 
-async function cbAfterAuth() {
+async function sbAfterAuth() {
   renderSyncSettings();
   // 先拉后推：两边谁新谁说了算（pull 的 force 模式保护本机新数据；push 内部也会先比新旧）
   await pullCloudState({ force: true });
   await pushCloudState();
 }
 
-function cbReadAuthForm() {
+function sbReadAuthForm() {
   return {
     email: ($("#authEmailInput")?.value || "").trim(),
     password: $("#authPasswordInput")?.value || "",
   };
 }
 
-async function cbSignUp() {
-  const { email, password } = cbReadAuthForm();
+async function sbSignUp() {
+  const { email, password } = sbReadAuthForm();
   if (!email || !password) { setSyncStatus("先填邮箱和密码", false); return; }
   if (password.length < 8) { setSyncStatus("密码至少 8 位，且含字母和数字", false); return; }
-  if (!(await cbInit())) { setSyncStatus("云服务加载失败，检查网络", false); return; }
-  setSyncStatus("正在发送验证码...");
-  // CloudBase 邮箱注册必须走验证码：signUp 发码，data.verifyOtp 输码完成注册并登录
-  const { data, error } = await cbAuth.signUp({ email, password });
-  if (error) { setSyncStatus(cbErrorText(error), false); return; }
+  if (!(await sbInit())) { setSyncStatus("云服务加载失败，检查网络", false); return; }
+  setSyncStatus("注册中...");
+  // 控制台已关邮箱确认：signUp 直接返回 session，注册完即登录
+  const { data, error } = await sbClient.auth.signUp({ email, password });
+  if (error) { setSyncStatus(sbErrorText(error), false); return; }
   if (data?.session?.user) {
-    cbUser = data.session.user;
+    sbUser = data.session.user;
     setSyncStatus("注册成功，已登录");
-    await cbAfterAuth();
+    await sbAfterAuth();
     return;
   }
-  if (data && typeof data.verifyOtp === "function") {
-    cbPendingData = data;
-    cbPendingMode = "signup";
-    showVerifyBlock("signup");
-    setSyncStatus("验证码已发到邮箱");
-    return;
-  }
-  setSyncStatus("注册已提交，请查收邮箱", false);
+  // 没拿到 session = 控制台的邮箱确认还开着，点完邮件里的确认链接才能登录
+  setSyncStatus("注册已提交，请去邮箱点确认链接后再登录", false);
 }
 
-async function cbVerifyCode() {
-  const code = ($("#authCodeInput")?.value || "").trim();
-  if (!code) { setSyncStatus("先填验证码", false); return; }
-  if (!cbPendingData) { setSyncStatus("请先点注册或忘记密码发送验证码", false); return; }
-  const mode = cbPendingMode;
-  setSyncStatus("验证中...");
-  try {
-    let res;
-    if (mode === "reset") {
-      const newPassword = $("#authNewPasswordInput")?.value || "";
-      if (newPassword.length < 8) { setSyncStatus("新密码至少 8 位，且含字母和数字", false); return; }
-      res = await cbPendingData.updateUser({ nonce: code, password: newPassword });
-    } else {
-      res = await cbPendingData.verifyOtp({ token: code });
-    }
-    const { data, error } = res || {};
-    if (error) { setSyncStatus(cbErrorText(error), false); return; }
-    cbUser = data?.session?.user || data?.user || null;
-    if (!cbUser) {
-      const { data: s } = await cbAuth.getSession();
-      cbUser = s?.session?.user || null;
-    }
-    cbPendingData = null;
-    cbPendingMode = "";
-    hideVerifyBlock();
-    setSyncStatus(mode === "reset" ? "密码已重置，已登录" : "注册成功，已登录");
-    await cbAfterAuth();
-  } catch (e) {
-    setSyncStatus(cbErrorText(e), false);
-  }
-}
-
-async function cbSignIn() {
-  const { email, password } = cbReadAuthForm();
+async function sbSignIn() {
+  const { email, password } = sbReadAuthForm();
   if (!email || !password) { setSyncStatus("先填邮箱和密码", false); return; }
-  if (!(await cbInit())) { setSyncStatus("云服务加载失败，检查网络", false); return; }
+  if (!(await sbInit())) { setSyncStatus("云服务加载失败，检查网络", false); return; }
   setSyncStatus("登录中...");
-  const { data, error } = await cbAuth.signInWithPassword({ email, password });
-  if (error) { setSyncStatus(cbErrorText(error), false); return; }
-  cbUser = data?.session?.user || null;
+  const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+  if (error) { setSyncStatus(sbErrorText(error), false); return; }
+  sbUser = data?.session?.user || null;
   setSyncStatus("登录成功");
-  await cbAfterAuth();
+  await sbAfterAuth();
 }
 
-async function cbSignOut() {
-  if (cbAuth) { try { await cbAuth.signOut(); } catch (e) {} }
-  cbUser = null;
+async function sbSignOut() {
+  if (sbClient) { try { await sbClient.auth.signOut(); } catch (e) {} }
+  sbUser = null;
   renderSyncSettings();
   setSyncStatus("已退出登录", false);
 }
 
-async function cbResetPassword() {
+async function sbResetPassword() {
   const email = ($("#authEmailInput")?.value || "").trim();
   if (!email) { setSyncStatus("先填邮箱，再点忘记密码", false); return; }
-  if (!(await cbInit())) { setSyncStatus("云服务加载失败，检查网络", false); return; }
-  setSyncStatus("正在发送验证码...");
-  // 重置同走验证码：本步发码，下一步在验证码区用 data.updateUser({ nonce, password }) 设新密码
-  const { data, error } = await cbAuth.resetPasswordForEmail(email);
-  if (error) { setSyncStatus(cbErrorText(error), false); return; }
-  if (data && typeof data.updateUser === "function") {
-    cbPendingData = data;
-    cbPendingMode = "reset";
-    showVerifyBlock("reset");
-    setSyncStatus("验证码已发到邮箱");
-    return;
-  }
-  setSyncStatus("重置邮件已发送，请查收邮箱");
+  if (!(await sbInit())) { setSyncStatus("云服务加载失败，检查网络", false); return; }
+  setSyncStatus("正在发送重置邮件...");
+  // 发重置链接到邮箱；点开链接回到本页后会话进入恢复模式（PASSWORD_RECOVERY），再设新密码
+  const { error } = await sbClient.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  if (error) { setSyncStatus(sbErrorText(error), false); return; }
+  setSyncStatus("重置链接已发到邮箱，点开后回来设新密码");
+}
+
+async function sbSetNewPassword() {
+  const newPassword = $("#authNewPasswordInput")?.value || "";
+  if (newPassword.length < 8) { setSyncStatus("新密码至少 8 位，且含字母和数字", false); return; }
+  if (!(await sbInit())) { setSyncStatus("云服务加载失败，检查网络", false); return; }
+  setSyncStatus("正在设置新密码...");
+  const { error } = await sbClient.auth.updateUser({ password: newPassword });
+  if (error) { setSyncStatus(sbErrorText(error), false); return; }
+  hideResetBlock();
+  setSyncStatus("密码已更新");
+  await sbAfterAuth();
 }
 
 function canUseCloud() {
-  return Boolean(cbUser);
+  return Boolean(sbUser);
 }
 
-function setSyncStatus(message, connected = Boolean(cbUser)) {
+function setSyncStatus(message, connected = Boolean(sbUser)) {
   const status = $("#syncStatus");
   if (!status) return;
   status.textContent = message;
@@ -1905,11 +1862,11 @@ function queueCloudUpload() {
 }
 
 async function pushCloudState() {
-  if (!(await cbEnsure())) return;
+  if (!(await sbEnsure())) return;
 
   try {
     // 先读云端最新状态，避免覆盖新数据
-    const row = await cbFetchRow();
+    const row = await sbFetchRow();
     if (row?.bundle) {
       const rawCloud = JSON.parse(row.bundle);
       const cloudState = normalizeState(rawCloud);
@@ -1924,12 +1881,12 @@ async function pushCloudState() {
     }
 
     setSyncStatus("上传中...");
-    const { error } = await cbDb.from(CB_TABLE).upsert({
-      user_id: cbUser.id,
+    const { error } = await sbClient.from(SB_TABLE).upsert({
+      user_id: sbUser.id,
       bundle: JSON.stringify(exportCloudState()),
       updated_at: new Date().toISOString(),
     });
-    if (error) throw new Error(cbErrorText(error));
+    if (error) throw new Error(sbErrorText(error));
     setSyncStatus(`已覆盖 ${formatSyncTime(state.sync.updatedAt)}`);
   } catch (error) {
     setSyncStatus(error.message, false);
@@ -1937,11 +1894,11 @@ async function pushCloudState() {
 }
 
 async function pullCloudState({ force = false } = {}) {
-  if (!(await cbEnsure())) return;
+  if (!(await sbEnsure())) return;
 
   try {
     setSyncStatus("同步中...");
-    const row = await cbFetchRow();
+    const row = await sbFetchRow();
     if (!row?.bundle) {
       setSyncStatus(force ? "云端无数据" : `已是最新 ${formatSyncTime(bundleUpdatedAt())}`);
       return;
@@ -3070,10 +3027,10 @@ function staggerCards(view) {
   if (reducedMotion()) document.documentElement.classList.add("reduced-motion");
   staggerCards(document.querySelector(".app-view.active"));
   // 账号同步：SDK 就位后恢复登录态，刷新同步卡；已登录则先拉一次云端
-  cbInit().then((ok) => {
+  sbInit().then((ok) => {
     if (!ok) return;
     renderSyncSettings();
-    if (cbUser) pullCloudState();
+    if (sbUser) pullCloudState();
   });
   const splash = document.getElementById("bootSplash");
   if (!splash) return;
