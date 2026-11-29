@@ -44,7 +44,7 @@ let state = loadState();
 let undoStack = [];
 let redoStack = [];
 let syncTimer;
-let syncFieldTimer;
+
 let trendMonthOffset = 0; // 0 = current month, -1 = last month, etc.
 let applyingCloudState = false;
 
@@ -1035,8 +1035,6 @@ function renderForms() {
   // 每月发生活费日：直接填数字（几号）
   set("#paydayDayInput", state.paydayDay);
   set("#holidayEndDateInput", state.holidayEndDate);
-  set("#syncTokenInput", state.sync.token);
-  set("#syncGistInput", state.sync.gistId);
 }
 
 function syncDebtForm({ remember = true } = {}) {
@@ -1049,12 +1047,6 @@ function syncDebtForm({ remember = true } = {}) {
   if (endValue) {
     state.holidayEndDate = endValue;
   }
-}
-
-function syncCloudForm({ remember = true } = {}) {
-  if (remember) rememberState();
-  state.sync.token = $("#syncTokenInput").value.trim();
-  state.sync.gistId = $("#syncGistInput").value.trim();
 }
 
 function autoSaveFromForm(formSelector, sync) {
@@ -1198,8 +1190,21 @@ function renderTrendChartForMonth() {
 function renderSyncSettings() {
   const status = $("#syncStatus");
   if (!status) return;
-  status.textContent = state.sync.gistId ? `本机 ${formatSyncTime(state.sync.updatedAt)}` : "未开启";
-  status.classList.toggle("connected", Boolean(state.sync.gistId));
+  const loggedOut = $("#authLoggedOut");
+  const loggedIn = $("#authLoggedIn");
+  if (cbUser) {
+    if (loggedOut) loggedOut.style.display = "none";
+    if (loggedIn) loggedIn.style.display = "";
+    const emailEl = $("#accountEmailText");
+    if (emailEl) emailEl.textContent = cbUser.email || "";
+    status.textContent = `本机 ${formatSyncTime(state.sync.updatedAt)}`;
+    status.classList.add("connected");
+  } else {
+    if (loggedOut) loggedOut.style.display = "";
+    if (loggedIn) loggedIn.style.display = "none";
+    status.textContent = "未登录";
+    status.classList.remove("connected");
+  }
 }
 
 function formatSyncTime(timestamp) {
@@ -1563,23 +1568,20 @@ function switchView(viewId) {
 
 autoSaveFromForm("#debtForm", syncDebtForm);
 
-["#syncTokenInput", "#syncGistInput"].forEach((selector) => {
-  $(selector).addEventListener("input", () => {
-    window.clearTimeout(syncFieldTimer);
-    syncCloudForm({ remember: false });
-    saveState({ upload: false, touch: false });
-    renderSyncSettings();
+$("#loginButton").addEventListener("click", async () => {
+  await cbSignIn();
+});
 
-    if (!canUseCloud()) {
-      setSyncStatus("\u672A\u5F00\u542F", false);
-      return;
-    }
+$("#signupButton").addEventListener("click", async () => {
+  await cbSignUp();
+});
 
-    setSyncStatus("\u6B63\u5728\u8FDE\u63A5...");
-    syncFieldTimer = window.setTimeout(() => {
-      pullCloudState({ force: true });
-    }, 600);
-  });
+$("#forgotPasswordButton").addEventListener("click", async () => {
+  await cbResetPassword();
+});
+
+$("#logoutButton").addEventListener("click", async () => {
+  await cbSignOut();
 });
 
 $("#installmentNote").addEventListener("click", () => {
@@ -1591,28 +1593,146 @@ $("#installmentNote").addEventListener("click", () => {
   renderAll();
 });
 
-$("#createCloudButton").addEventListener("click", async () => {
-  syncCloudForm();
-  await createCloudSave();
-});
-
 $("#pullCloudButton").addEventListener("click", async () => {
-  syncCloudForm({ remember: false });
   saveState({ upload: false, touch: false });
   await pullCloudState({ force: true });
 });
 
 $("#pushCloudButton").addEventListener("click", async () => {
-  syncCloudForm({ remember: false });
   saveState({ upload: false, touch: false });
   await pushCloudState({ immediate: true });
 });
 
-function canUseCloud() {
-  return Boolean(state.sync.token && state.sync.gistId);
+// ── 账号同步（V1.12）：腾讯云 CloudBase 邮箱登录 + PostgreSQL 整包同步 ──
+// V1.11 及之前走 GitHub Gist（Token + 存档 ID 手填），现改为邮箱账号登录。
+// 整包打包/应用（exportCloudState/applyCloudState）与时间戳仲裁（新者胜）全部沿用，
+// 只换搬运层：每个登录用户在 ledger_data 表里有且只有一行，bundle 存整包 JSON，
+// 表开了 RLS（只能读写自己那行）。SDK 经 index.html 的 module 脚本从 CDN 异步加载。
+const CB_ENV_ID = "licai-d7ghi1b4s48df5ca3";
+const CB_ACCESS_KEY = "eyJhbGciOiJSUzI1NiIsImtpZCI6IjliMzFlODNjLTY0ZWEtNGZkNi04ODg5LTkyYWNhMWE5MmVmMSJ9.eyJpc3MiOiJodHRwczovL2xpY2FpLWQ3Z2hpMWI0czQ4ZGY1Y2EzLmFwLXNoYW5naGFpLnRjYi1hcGkudGVuY2VudGNsb3VkYXBpLmNvbSIsInN1YiI6ImFub24iLCJhdWQiOiJsaWNhaS1kN2doaTFiNHM0OGRmNWNhMyIsImV4cCI6NDA5OTYzNTg4NSwiaWF0IjoxNzk1OTUyNjg1LCJub25jZSI6Im9WdExMYUwtUThxZnlJd21kUGZNX2ciLCJhdF9oYXNoIjoib1Z0TExhTC1ROHFmeUl3bWRQZk1fZyIsIm5hbWUiOiJBbm9ueW1vdXMiLCJzY29wZSI6ImFub255bW91cyIsInByb2plY3RfaWQiOiJsaWNhaS1kN2doaTFiNHM0OGRmNWNhMyIsIm1ldGEiOnsicGxhdGZvcm0iOiJQdWJsaXNoYWJsZUtleSJ9LCJyb2xlIjoiYW5vbiIsImlzX2Fub255bW91cyI6dHJ1ZSwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiYW5vbnltb3VzIiwicHJvdmlkZXJzIjpbImFub255bW91cyJdfSwidXNlcl9tZXRhZGF0YSI6eyJuYW1lIjoiQW5vbnltb3VzIn0sInVzZXJfdHlwZSI6IiIsImNsaWVudF90eXlwZSI6ImNsaWVudF91c2VyIiwiaXNfc3lzdGVtX2FkbWluIjpmYWxzZX0.494JayjS-H7FeEM8yCiFxE0cIMS7QrQiimwTCnXpXjV0QdcUAMOTgT-kY5DAi6etXRlsTzge71hQWKB9a11lC10biLpSXOYa2vVd_OszTCb4PhokZ3gaDjQDZFWcug9rZ7P-JmfNqRJfbFbp-lbxf-HG_hXoNWcngzsFYzhqCQe9-HWptxSVIrrCZV0xvSPnjHkR6eIWLoT9ml9aPf2kcochqugw3j40MJjv_xOpViz7EkdvT2RX0xa57O2_yghVJZsirnJhrl9ZycfbU9v3zxlXUAKzG_UrBkFsAKxaVVKxcYO90YEJHGPDyyiJ9Vjc9PdgaIsQBhHDkdhUZnxD7g"; // Publishable Key（公开钥匙，控制台「API Key 配置」生成）
+const CB_TABLE = "ledger_data";
+let cbApp = null;
+let cbAuth = null;
+let cbDb = null;
+let cbUser = null;
+let cbReadyPromise = null;
+
+function cbInit() {
+  if (cbReadyPromise) return cbReadyPromise;
+  cbReadyPromise = (async () => {
+    // 等 SDK 就位（最多约 6 秒）；没网/被拦截时同步静默不可用，App 本体不受影响
+    for (let i = 0; i < 60 && !window.cloudbase; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    if (!window.cloudbase) return false;
+    try {
+      cbApp = window.cloudbase.init({ env: CB_ENV_ID, region: "ap-shanghai", accessKey: CB_ACCESS_KEY });
+      cbAuth = cbApp.auth();
+      cbDb = cbApp.rdb();
+      const { data } = await cbAuth.getSession();
+      cbUser = data?.session?.user || null;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  })();
+  return cbReadyPromise;
 }
 
-function setSyncStatus(message, connected = Boolean(state.sync.gistId)) {
+async function cbEnsure() {
+  const ok = await cbInit();
+  if (!ok) return false;
+  if (!cbUser) {
+    try {
+      const { data } = await cbAuth.getSession();
+      cbUser = data?.session?.user || null;
+    } catch (e) {}
+  }
+  return Boolean(cbUser);
+}
+
+function cbErrorText(error) {
+  const msg = String(error?.message || error || "");
+  if (/already registered|already exists/i.test(msg)) return "该邮箱已注册，请直接登录";
+  if (/invalid login|invalid credentials/i.test(msg)) return "邮箱或密码不正确";
+  if (/not confirmed|not verified/i.test(msg)) return "邮箱还没确认，请先去邮箱点确认链接";
+  if (/password should be|weak password/i.test(msg)) return "密码太弱，换个复杂点的";
+  if (/unable to validate email|invalid email/i.test(msg)) return "邮箱格式不对";
+  if (/network|fetch|timeout/i.test(msg)) return "网络异常，稍后再试";
+  return msg || "同步失败";
+}
+
+async function cbFetchRow() {
+  const { data, error } = await cbDb.from(CB_TABLE).select("bundle").maybeSingle();
+  if (error) throw new Error(cbErrorText(error));
+  return data || null; // { bundle: "<整包JSON>" }；null = 云端还没有这一行
+}
+
+async function cbAfterAuth() {
+  renderSyncSettings();
+  // 先拉后推：两边谁新谁说了算（pull 的 force 模式保护本机新数据；push 内部也会先比新旧）
+  await pullCloudState({ force: true });
+  await pushCloudState();
+}
+
+function cbReadAuthForm() {
+  return {
+    email: ($("#authEmailInput")?.value || "").trim(),
+    password: $("#authPasswordInput")?.value || "",
+  };
+}
+
+async function cbSignUp() {
+  const { email, password } = cbReadAuthForm();
+  if (!email || !password) { setSyncStatus("先填邮箱和密码", false); return; }
+  if (!(await cbInit())) { setSyncStatus("云服务加载失败，检查网络", false); return; }
+  setSyncStatus("注册中...");
+  const { data, error } = await cbAuth.signUp({ email, password });
+  if (error) { setSyncStatus(cbErrorText(error), false); return; }
+  cbUser = data?.session?.user || data?.user || null;
+  if (!cbUser) {
+    // 控制台若开着邮箱确认，注册后要先去邮箱点确认链接才能登录
+    setSyncStatus("注册成功，请去邮箱点确认链接后再登录", false);
+    renderSyncSettings();
+    return;
+  }
+  setSyncStatus("注册成功，已登录");
+  await cbAfterAuth();
+}
+
+async function cbSignIn() {
+  const { email, password } = cbReadAuthForm();
+  if (!email || !password) { setSyncStatus("先填邮箱和密码", false); return; }
+  if (!(await cbInit())) { setSyncStatus("云服务加载失败，检查网络", false); return; }
+  setSyncStatus("登录中...");
+  const { data, error } = await cbAuth.signInWithPassword({ email, password });
+  if (error) { setSyncStatus(cbErrorText(error), false); return; }
+  cbUser = data?.session?.user || null;
+  setSyncStatus("登录成功");
+  await cbAfterAuth();
+}
+
+async function cbSignOut() {
+  if (cbAuth) { try { await cbAuth.signOut(); } catch (e) {} }
+  cbUser = null;
+  renderSyncSettings();
+  setSyncStatus("已退出登录", false);
+}
+
+async function cbResetPassword() {
+  const email = ($("#authEmailInput")?.value || "").trim();
+  if (!email) { setSyncStatus("先填邮箱，再点忘记密码", false); return; }
+  if (!(await cbInit())) { setSyncStatus("云服务加载失败，检查网络", false); return; }
+  const { error } = await cbAuth.resetPasswordForEmail(email, { redirectTo: window.location.href.split("#")[0] });
+  if (error) { setSyncStatus(cbErrorText(error), false); return; }
+  setSyncStatus("重置链接已发到邮箱");
+}
+
+function canUseCloud() {
+  return Boolean(cbUser);
+}
+
+function setSyncStatus(message, connected = Boolean(cbUser)) {
   const status = $("#syncStatus");
   if (!status) return;
   status.textContent = message;
@@ -1701,76 +1821,32 @@ function queueCloudUpload() {
   syncTimer = window.setTimeout(() => pushCloudState(), 300);
 }
 
-async function createCloudSave() {
-  if (!state.sync.token) {
-    setSyncStatus("先填 Token", false);
-    return;
-  }
-
-  try {
-    setSyncStatus("创建中...");
-    const response = await fetch("https://api.github.com/gists", {
-      method: "POST",
-      headers: getGithubHeaders(),
-      body: JSON.stringify({
-        description: "理财 App 云同步数据",
-        public: false,
-        files: {
-          "licai-data.json": {
-            content: JSON.stringify(exportCloudState(), null, 2),
-          },
-        },
-      }),
-    });
-    if (!response.ok) throw new Error(`创建失败 ${response.status}`);
-    const gist = await response.json();
-    state.sync.gistId = gist.id;
-    $("#syncGistInput").value = gist.id;
-    saveState({ upload: false, touch: false });
-    setSyncStatus("已创建，点覆盖");
-  } catch (error) {
-    setSyncStatus(error.message, false);
-  }
-}
-
 async function pushCloudState() {
-  if (!canUseCloud()) return;
+  if (!(await cbEnsure())) return;
 
   try {
     // 先读云端最新状态，避免覆盖新数据
-    const checkResp = await fetch(`https://api.github.com/gists/${state.sync.gistId}`, {
-      headers: getGithubHeaders(),
-    });
-    if (checkResp.ok) {
-      const gist = await checkResp.json();
-      const file = gist.files?.["licai-data.json"];
-      if (file?.content) {
-        const rawCloud = JSON.parse(file.content);
-        const cloudState = normalizeState(rawCloud);
-        const cloudUpdatedAt = Number(cloudState.sync?.updatedAt || 0);
-        // 云端数据比本地新 → 拒绝推送，改为拉取
-        if (cloudUpdatedAt > bundleUpdatedAt()) {
-          setSyncStatus("云端有更新，正在拉取...");
-          applyCloudState(cloudState, rawCloud);
-          setSyncStatus(`已拉取云端 ${formatSyncTime(cloudUpdatedAt)}`);
-          return;
-        }
+    const row = await cbFetchRow();
+    if (row?.bundle) {
+      const rawCloud = JSON.parse(row.bundle);
+      const cloudState = normalizeState(rawCloud);
+      const cloudUpdatedAt = Number(cloudState.sync?.updatedAt || 0);
+      // 云端数据比本地新 → 拒绝推送，改为拉取
+      if (cloudUpdatedAt > bundleUpdatedAt()) {
+        setSyncStatus("云端有更新，正在拉取...");
+        applyCloudState(cloudState, rawCloud);
+        setSyncStatus(`已拉取云端 ${formatSyncTime(cloudUpdatedAt)}`);
+        return;
       }
     }
 
     setSyncStatus("上传中...");
-    const response = await fetch(`https://api.github.com/gists/${state.sync.gistId}`, {
-      method: "PATCH",
-      headers: getGithubHeaders(),
-      body: JSON.stringify({
-        files: {
-          "licai-data.json": {
-            content: JSON.stringify(exportCloudState(), null, 2),
-          },
-        },
-      }),
+    const { error } = await cbDb.from(CB_TABLE).upsert({
+      user_id: cbUser.id,
+      bundle: JSON.stringify(exportCloudState()),
+      updated_at: new Date().toISOString(),
     });
-    if (!response.ok) throw new Error(`上传失败 ${response.status}`);
+    if (error) throw new Error(cbErrorText(error));
     setSyncStatus(`已覆盖 ${formatSyncTime(state.sync.updatedAt)}`);
   } catch (error) {
     setSyncStatus(error.message, false);
@@ -1778,18 +1854,16 @@ async function pushCloudState() {
 }
 
 async function pullCloudState({ force = false } = {}) {
-  if (!canUseCloud()) return;
+  if (!(await cbEnsure())) return;
 
   try {
     setSyncStatus("同步中...");
-    const response = await fetch(`https://api.github.com/gists/${state.sync.gistId}`, {
-      headers: getGithubHeaders(),
-    });
-    if (!response.ok) throw new Error(`下载失败 ${response.status}`);
-    const gist = await response.json();
-    const file = gist.files?.["licai-data.json"];
-    if (!file?.content) throw new Error("云端无数据");
-    const rawCloud = JSON.parse(file.content);
+    const row = await cbFetchRow();
+    if (!row?.bundle) {
+      setSyncStatus(force ? "云端无数据" : `已是最新 ${formatSyncTime(bundleUpdatedAt())}`);
+      return;
+    }
+    const rawCloud = JSON.parse(row.bundle);
     const cloudState = normalizeState(rawCloud);
     const cloudUpdatedAt = Number(cloudState.sync?.updatedAt || 0);
 
@@ -1812,15 +1886,6 @@ async function pullCloudState({ force = false } = {}) {
   } catch (error) {
     setSyncStatus(error.message, false);
   }
-}
-
-function getGithubHeaders() {
-  return {
-    Authorization: `Bearer ${state.sync.token}`,
-    Accept: "application/vnd.github+json",
-    "Content-Type": "application/json",
-    "X-GitHub-Api-Version": "2022-11-28",
-  };
 }
 
 document.addEventListener("visibilitychange", () => {
@@ -2921,6 +2986,12 @@ function staggerCards(view) {
 (function bootMotion() {
   if (reducedMotion()) document.documentElement.classList.add("reduced-motion");
   staggerCards(document.querySelector(".app-view.active"));
+  // 账号同步：SDK 就位后恢复登录态，刷新同步卡；已登录则先拉一次云端
+  cbInit().then((ok) => {
+    if (!ok) return;
+    renderSyncSettings();
+    if (cbUser) pullCloudState();
+  });
   const splash = document.getElementById("bootSplash");
   if (!splash) return;
   setTimeout(() => {

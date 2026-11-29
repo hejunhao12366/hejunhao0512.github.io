@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=111" />
+    <link rel="stylesheet" href="./styles.css?v=112" />
   </head>
   <body data-mode="school">
     <div id="bootSplash" class="boot-splash" aria-hidden="true">
@@ -301,23 +301,33 @@
               <div class="section-kicker">同步助手</div>
               <h2>账号同步</h2>
             </div>
-            <span id="syncStatus">未开启</span>
+            <span id="syncStatus">未登录</span>
           </div>
-          <p class="sync-help">这里像登录账号一样填一次。填完后会自动同步，数据正确的入口可以点"用这台覆盖云端"，其他入口点"用云端恢复这台"。</p>
-          <div class="sync-login">
-            <label>
-              GitHub Token
-              <input id="syncTokenInput" type="password" placeholder="只保存在你的浏览器里" autocomplete="off" />
-            </label>
-            <label>
-              云存档 ID
-              <input id="syncGistInput" type="text" placeholder="创建后自动填写" />
-            </label>
+          <div id="authLoggedOut">
+            <p class="sync-help">用邮箱注册一个账号，登录后这台设备的账会自动同步到云端；在另一台设备登录同一个账号，账就过来了。</p>
+            <div class="sync-login">
+              <label>
+                邮箱
+                <input id="authEmailInput" type="email" placeholder="you@example.com" autocomplete="email" />
+              </label>
+              <label>
+                密码
+                <input id="authPasswordInput" type="password" placeholder="至少 6 位" autocomplete="current-password" />
+              </label>
+            </div>
+            <div class="sync-actions">
+              <button id="loginButton" class="primary" type="button">登录</button>
+              <button id="signupButton" class="ghost-button" type="button">注册</button>
+              <button id="forgotPasswordButton" class="ghost-button" type="button">忘记密码</button>
+            </div>
           </div>
-          <div class="sync-actions">
-            <button id="createCloudButton" class="ghost-button" type="button">创建云存档</button>
-            <button id="pushCloudButton" class="primary" type="button">用这台覆盖云端</button>
-            <button id="pullCloudButton" class="ghost-button" type="button">用云端恢复这台</button>
+          <div id="authLoggedIn" style="display:none">
+            <p class="sync-help">已登录：<span id="accountEmailText"></span>。改动会自动同步；数据正确的入口点"用这台覆盖云端"，其他入口点"用云端恢复这台"。</p>
+            <div class="sync-actions">
+              <button id="pushCloudButton" class="primary" type="button">用这台覆盖云端</button>
+              <button id="pullCloudButton" class="ghost-button" type="button">用云端恢复这台</button>
+              <button id="logoutButton" class="ghost-button" type="button">退出登录</button>
+            </div>
           </div>
         </section>
 
@@ -358,8 +368,13 @@
       </nav>
     </main>
 
-    <script src="./app.js?v=111"></script>
-    <script src="./drawing.js?v=111"></script>
+    <script type="module">
+      import cloudbase from "https://cdn.jsdelivr.net/npm/@cloudbase/js-sdk@3.11.2/+esm";
+      window.cloudbase = cloudbase;
+      window.dispatchEvent(new Event("cloudbase-ready"));
+    </script>
+    <script src="./app.js?v=112"></script>
+    <script src="./drawing.js?v=112"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first
