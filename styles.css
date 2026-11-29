@@ -2812,7 +2812,7 @@ body.organizing .app-view.organizing .app-card {
 /* ── V1.16 质感包：大数字主导 + 倒计时层叠 + 说明卡瘦身 + 主题圆形扩散 + 勾选回弹 ── */
 .daily-highlight {
   position: relative;
-  padding-bottom: 42px;
+  padding-bottom: 62px;
   margin-bottom: 36px;
 }
 .daily-highlight-number {
@@ -2824,7 +2824,7 @@ body.organizing .app-view.organizing .app-card {
   bottom: 0;
   transform: translateY(50%);
   margin: 0;
-  padding: 10px 16px;
+  padding: 9px 15px;
   gap: 10px;
   z-index: 2;
   max-width: calc(100% - 32px);
