@@ -2802,3 +2802,48 @@ body.organizing .app-view.organizing .app-card {
   max-width: calc(100vw - 32px);
 }
 .organize-bar .primary { border-radius: 999px; padding: 8px 18px; white-space: nowrap; }
+
+/* ── V1.20 编辑网址弹窗清理：实色面（不再透出背景）、左对齐、输入框双主题可读 ── */
+.link-modal {
+  width: min(92vw, 380px);
+  max-height: 86vh;
+  margin: 0 auto 14px;
+  padding: 20px 20px calc(18px + env(safe-area-inset-bottom));
+  background: var(--card);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid rgba(120, 120, 128, 0.3);
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+.link-modal h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: left;
+}
+.link-modal .plan-hint { text-align: left; }
+.link-form { gap: 8px; margin: 10px 0 0; }
+.link-form .link-label {
+  align-self: flex-start;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-top: 10px;
+  max-width: none;
+}
+.link-form input {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(120, 120, 128, 0.35);
+  background: rgba(120, 120, 128, 0.1);
+  font-size: 15px;
+}
+[data-theme="dark"] .link-form input { border-color: rgba(255, 255, 255, 0.16); }
+.link-icon-preview {
+  background: rgba(120, 120, 128, 0.12);
+  border-color: rgba(120, 120, 128, 0.25);
+}
+.link-modal-actions { margin-top: 16px; }

@@ -2419,7 +2419,10 @@ function siteIconCandidates(pageUrl) {
   if (!host) return [];
   return [
     { url: `https://${host}/apple-touch-icon.png`, min: 16 },
-    { url: `https://${host}/favicon.ico`, min: 16 },
+    { url: `https://${host}/apple-touch-icon-precomposed.png`, min: 16 },
+    { url: `https://${host}/favicon.png`, min: 16 },
+    { url: `https://${host}/favicon.svg`, min: 0 },
+    { url: `https://${host}/favicon.ico`, min: 1 },
     { url: `https://www.google.com/s2/favicons?domain=${host}&sz=128`, min: 17 },
   ];
 }
@@ -2427,6 +2430,7 @@ function siteIconCandidates(pageUrl) {
 function probeIcon(candidate) {
   return new Promise((resolve) => {
     const img = new Image();
+    img.referrerPolicy = "no-referrer";
     const timer = setTimeout(() => { img.src = ""; resolve(false); }, 6000);
     img.onload = () => { clearTimeout(timer); resolve(Math.max(img.naturalWidth || 0, img.naturalHeight || 0) >= candidate.min); };
     img.onerror = () => { clearTimeout(timer); resolve(false); };
