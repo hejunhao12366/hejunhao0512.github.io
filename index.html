@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=118" />
+    <link rel="stylesheet" href="./styles.css?v=119" />
   </head>
   <body data-mode="school">
     <main class="app-shell">
@@ -114,12 +114,6 @@
           </div>
         </section>
 
-        <section class="savings-panel app-card" data-card-key="savings" aria-labelledby="savingsTitle">
-          <div class="section-kicker">存钱目标</div>
-          <h2 id="savingsTitle">存钱目标</h2>
-          <div id="savingsBody"></div>
-        </section>
-
         <section class="month-panel app-card school-only" data-card-key="repay" aria-labelledby="repayTitle">
           <div class="section-kicker">本月</div>
           <h2 id="repayTitle">还款后生活费</h2>
@@ -147,6 +141,12 @@
           <div class="note-pill" id="installmentNote"></div>
         </section>
 
+        <section class="savings-panel app-card" data-card-key="savings" aria-labelledby="savingsTitle">
+          <div class="section-kicker">存钱目标</div>
+          <h2 id="savingsTitle">存钱目标</h2>
+          <div id="savingsBody"></div>
+        </section>
+
       </div>
 
       <div id="recordsView" class="app-view">
@@ -168,14 +168,6 @@
           <div id="trendChart" class="trend-chart-container"></div>
         </section>
 
-        <section class="app-card" data-card-key="records">
-          <div class="section-header">
-            <h2>每天记录</h2>
-            <button id="clearRecordsButton" class="ghost-button" type="button">清空</button>
-          </div>
-          <div id="dailyRecordsList" class="records-list"></div>
-        </section>
-
         <section class="app-card report-card" data-card-key="report">
           <div class="section-header">
             <h2>月报表</h2>
@@ -183,17 +175,25 @@
           </div>
           <div id="monthlyReport" class="monthly-report"></div>
         </section>
+
+        <section class="app-card" data-card-key="records">
+          <div class="section-header">
+            <h2>每天记录</h2>
+            <button id="clearRecordsButton" class="ghost-button" type="button">清空</button>
+          </div>
+          <div id="dailyRecordsList" class="records-list"></div>
+        </section>
       </div>
 
       <div id="linksView" class="app-view">
-        <section class="app-card links-card" data-card-key="linksMain">
-          <div id="linksGrid" class="links-grid"></div>
-        </section>
-
         <section class="app-card links-hero" data-card-key="linksHero">
           <div class="section-kicker">快捷入口</div>
           <h1>网址导航</h1>
           <p class="settings-copy">像手机桌面一样，点图标直接跳转网站。长按拖动可给图标排序，点「+」添加你的常用网址。</p>
+        </section>
+
+        <section class="app-card links-card" data-card-key="linksMain">
+          <div id="linksGrid" class="links-grid"></div>
         </section>
       </div>
 
@@ -279,24 +279,6 @@
           <p class="settings-version" id="appVersionTag" style="font-size:12px;color:var(--muted-2);margin-top:8px;">版本检查中…</p>
         </section>
 
-        <section class="app-card settings-card" data-card-key="cycle">
-          <div class="section-header">
-            <h2>周期设置</h2>
-          </div>
-          <form id="debtForm" class="settings-form">
-            <div class="form-group">
-              <label class="school-only">
-                每月发生活费日
-                <input id="paydayDayInput" type="number" min="1" max="31" step="1" inputmode="numeric" />
-              </label>
-              <label class="holiday-only">
-                假期结束日期
-                <input id="holidayEndDateInput" type="date" />
-              </label>
-            </div>
-            <button class="primary wide" type="submit">保存</button>
-          </form>
-        </section>
 
         <section class="app-card settings-card" data-card-key="mode">
           <div class="section-header">
@@ -358,6 +340,25 @@
           </div>
         </section>
 
+        <section class="app-card settings-card" data-card-key="cycle">
+          <div class="section-header">
+            <h2>周期设置</h2>
+          </div>
+          <form id="debtForm" class="settings-form">
+            <div class="form-group">
+              <label class="school-only">
+                每月发生活费日
+                <input id="paydayDayInput" type="number" min="1" max="31" step="1" inputmode="numeric" />
+              </label>
+              <label class="holiday-only">
+                假期结束日期
+                <input id="holidayEndDateInput" type="date" />
+              </label>
+            </div>
+            <button class="primary wide" type="submit">保存</button>
+          </form>
+        </section>
+
 
 
 
@@ -386,8 +387,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=118"></script>
-    <script src="./drawing.js?v=118"></script>
+    <script src="./app.js?v=119"></script>
+    <script src="./drawing.js?v=119"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first
