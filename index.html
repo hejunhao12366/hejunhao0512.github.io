@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=117" />
+    <link rel="stylesheet" href="./styles.css?v=118" />
   </head>
   <body data-mode="school">
     <main class="app-shell">
@@ -66,12 +66,12 @@
                 <span class="daily-highlight-number" id="dailyCanUseText"></span>
                 <span class="daily-highlight-unit">/ 天</span>
               </div>
-              <div class="countdown-card" id="countdownCard">
-                <span class="countdown-label" id="daysLabel">距发生活费</span>
-                <div class="countdown-number-wrap">
-                  <span class="countdown-number" id="daysText"></span>
-                  <span class="countdown-unit">天</span>
-                </div>
+            </div>
+            <div class="countdown-card" id="countdownCard">
+              <span class="countdown-label" id="daysLabel">距发生活费</span>
+              <div class="countdown-number-wrap">
+                <span class="countdown-number" id="daysText"></span>
+                <span class="countdown-unit">天</span>
               </div>
             </div>
             <div id="balanceCards" class="balance-cards"></div>
@@ -386,8 +386,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=117"></script>
-    <script src="./drawing.js?v=117"></script>
+    <script src="./app.js?v=118"></script>
+    <script src="./drawing.js?v=118"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first

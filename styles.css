@@ -2810,29 +2810,9 @@ body.organizing .app-view.organizing .app-card {
 .organize-bar .primary { border-radius: 999px; padding: 8px 18px; white-space: nowrap; }
 
 /* ── V1.16 质感包：大数字主导 + 倒计时层叠 + 说明卡瘦身 + 主题圆形扩散 + 勾选回弹 ── */
-.daily-highlight {
-  position: relative;
-  padding-bottom: 62px;
-  margin-bottom: 36px;
-}
 .daily-highlight-number {
   font-size: clamp(50px, 14.5vw, 68px);
 }
-.countdown-card {
-  position: absolute;
-  right: 16px;
-  bottom: 0;
-  transform: translateY(50%);
-  margin: 0;
-  padding: 9px 15px;
-  gap: 10px;
-  z-index: 2;
-  max-width: calc(100% - 32px);
-  box-shadow: 0 10px 24px rgba(0, 60, 160, 0.18);
-}
-.countdown-label { font-size: 12.5px; white-space: nowrap; }
-.countdown-number { font-size: 27px; }
-.countdown-unit { font-size: 13px; }
 
 .links-hero, .settings-hero { padding: 16px 20px; }
 .links-hero h1, .settings-hero h1 { font-size: 21px; }
