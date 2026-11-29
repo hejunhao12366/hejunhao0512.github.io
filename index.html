@@ -20,13 +20,9 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=114" />
+    <link rel="stylesheet" href="./styles.css?v=115" />
   </head>
   <body data-mode="school">
-    <div id="bootSplash" class="boot-splash" aria-hidden="true">
-      <img src="icon-v102.svg" alt="" />
-      <div class="boot-name">理财</div>
-    </div>
     <main class="app-shell">
       <header class="topbar">
         <div>
@@ -58,7 +54,7 @@
       </header>
 
       <div id="calculatorView" class="app-view active">
-        <section class="daily-panel app-card" aria-labelledby="dailyTitle">
+        <section class="daily-panel app-card" data-card-key="daily" aria-labelledby="dailyTitle">
           <div class="section-kicker" id="dailyKicker">今天</div>
           <h2 id="dailyTitle">每天可用</h2>
           <div class="daily-highlight">
@@ -89,14 +85,14 @@
           <button id="saveDailyRecordButton" class="primary wide record-save-button" type="button">保存今日记录</button>
         </section>
 
-        <section class="forecast-panel app-card" aria-labelledby="forecastTitle">
+        <section class="forecast-panel app-card" data-card-key="forecast" aria-labelledby="forecastTitle">
           <div class="section-kicker">花完预警</div>
           <h2 id="forecastTitle">照这个速度花</h2>
           <div id="forecastBody"></div>
           <div id="forecastChart" class="trend-chart-container"></div>
         </section>
 
-        <section class="summary-section app-card hero-card" aria-labelledby="debtTitle">
+        <section class="summary-section app-card hero-card" data-card-key="debt" aria-labelledby="debtTitle">
           <div class="section-kicker">欠款总览</div>
           <div class="debt-title-row">
             <h1 id="debtTitle">总欠</h1>
@@ -118,7 +114,7 @@
           </div>
         </section>
 
-        <section class="month-panel app-card school-only" aria-labelledby="repayTitle">
+        <section class="month-panel app-card school-only" data-card-key="repay" aria-labelledby="repayTitle">
           <div class="section-kicker">本月</div>
           <h2 id="repayTitle">还款后生活费</h2>
           <div class="formula-line large" id="repayFormula"></div>
@@ -145,7 +141,7 @@
           <div class="note-pill" id="installmentNote"></div>
         </section>
 
-        <section class="savings-panel app-card" aria-labelledby="savingsTitle">
+        <section class="savings-panel app-card" data-card-key="savings" aria-labelledby="savingsTitle">
           <div class="section-kicker">存钱目标</div>
           <h2 id="savingsTitle">存钱目标</h2>
           <div id="savingsBody"></div>
@@ -154,13 +150,13 @@
       </div>
 
       <div id="recordsView" class="app-view">
-        <section class="app-card hero-card">
+        <section class="app-card hero-card" data-card-key="recap">
           <div class="section-kicker">历史记录</div>
           <h1>总可用</h1>
           <div class="record-summary" id="recordSummary"></div>
         </section>
 
-        <section class="app-card trend-card">
+        <section class="app-card trend-card" data-card-key="trend">
           <div class="section-header">
             <h2>余额走势</h2>
             <div class="trend-month-nav">
@@ -172,7 +168,7 @@
           <div id="trendChart" class="trend-chart-container"></div>
         </section>
 
-        <section class="app-card report-card">
+        <section class="app-card report-card" data-card-key="report">
           <div class="section-header">
             <h2>月报表</h2>
             <span id="reportMonthLabel" class="report-month-label"></span>
@@ -180,7 +176,7 @@
           <div id="monthlyReport" class="monthly-report"></div>
         </section>
 
-        <section class="app-card">
+        <section class="app-card" data-card-key="records">
           <div class="section-header">
             <h2>每天记录</h2>
             <button id="clearRecordsButton" class="ghost-button" type="button">清空</button>
@@ -190,13 +186,13 @@
       </div>
 
       <div id="linksView" class="app-view">
-        <section class="app-card links-hero">
+        <section class="app-card links-hero" data-card-key="linksHero">
           <div class="section-kicker">快捷入口</div>
           <h1>网址导航</h1>
           <p class="settings-copy">像手机桌面一样，点图标直接跳转网站。长按拖动可给图标排序，点「+」添加你的常用网址。</p>
         </section>
 
-        <section class="app-card links-card">
+        <section class="app-card links-card" data-card-key="linksMain">
           <div id="linksGrid" class="links-grid"></div>
         </section>
       </div>
@@ -232,7 +228,7 @@
 
       <!-- 任务工作台：阶段 + 任务清单 -->
       <div id="tasksView" class="app-view">
-        <section class="app-card tasks-hero">
+        <section class="app-card tasks-hero" data-card-key="tasksHero">
           <div class="section-kicker">工作台</div>
           <h1>任务阶段</h1>
           <div class="tasks-plan-list" id="tasksPlanList"></div>
@@ -245,7 +241,7 @@
           </div>
         </section>
 
-        <section class="app-card tasks-card">
+        <section class="app-card tasks-card" data-card-key="tasksMain">
           <div class="tasks-layout">
             <div class="tasks-stage-list" id="tasksStageList"></div>
             <div class="tasks-detail">
@@ -276,7 +272,7 @@
       </div>
 
       <div id="settingsView" class="app-view">
-        <section class="app-card settings-hero">
+        <section class="app-card settings-hero" data-card-key="setHero">
           <div class="section-kicker">设置</div>
           <h1>数据中心</h1>
           <p class="settings-copy">输入、备注和同步都集中在这里。计算页只看结果，会更清爽一点。</p>
@@ -284,7 +280,7 @@
         </section>
 
 
-        <section class="app-card settings-card">
+        <section class="app-card settings-card" data-card-key="mode">
           <div class="section-header">
             <h2>模式</h2>
             <div class="mode-switch" id="modeSwitch">
@@ -295,7 +291,7 @@
           <p class="sync-help" style="margin-top:10px;">在校按每月发生活费日算每天可用，假期按假期结束日期算。放假、开学时来这里切一次就行；外观（浅色/深色）在首页顶部切。</p>
         </section>
 
-        <section class="app-card settings-card sync-card">
+        <section class="app-card settings-card sync-card" data-card-key="sync">
           <div class="sync-head">
             <div>
               <div class="section-kicker">同步助手</div>
@@ -344,7 +340,7 @@
           </div>
         </section>
 
-        <section class="app-card settings-card">
+        <section class="app-card settings-card" data-card-key="cycle">
           <div class="section-header">
             <h2>周期设置</h2>
           </div>
@@ -368,6 +364,11 @@
 
       </div>
 
+      <div id="organizeBar" class="organize-bar" style="display:none">
+        <span>整理模式：拖住卡片右上角手柄上下移动</span>
+        <button id="organizeDoneButton" class="primary" type="button">完成</button>
+      </div>
+
       <nav class="bottom-nav" aria-label="主导航">
         <button class="nav-item active" type="button" data-view="calculatorView">计算</button>
         <button class="nav-item" type="button" data-view="recordsView">记录</button>
@@ -386,8 +387,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=114"></script>
-    <script src="./drawing.js?v=114"></script>
+    <script src="./app.js?v=115"></script>
+    <script src="./drawing.js?v=115"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first

@@ -1898,6 +1898,8 @@ body[data-mode="holiday"] .school-only { display: none; }
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .link-icon-img {
@@ -2696,11 +2698,6 @@ body[data-mode="holiday"] .school-only { display: none; }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-@keyframes bootPulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(0.93); opacity: 0.8; }
-}
-
 .app-view.active:not(.drawing-view) {
   animation: viewFadeIn 0.22s var(--ease) both;
 }
@@ -2738,38 +2735,6 @@ button.primary:active,
   transform: scale(0.96);
 }
 
-/* 启动屏：品牌图标 + 名称，首屏渲染完成后由 app.js 淡出移除 */
-.boot-splash {
-  position: fixed;
-  inset: 0;
-  z-index: 3000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  background: var(--bg);
-  transition: opacity 0.35s var(--ease);
-}
-
-.boot-splash img {
-  width: 84px;
-  height: 84px;
-  border-radius: 20px;
-  animation: bootPulse 1.15s ease-in-out infinite;
-}
-
-.boot-name {
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--text);
-  letter-spacing: 0.06em;
-}
-
-.boot-splash.done {
-  opacity: 0;
-  pointer-events: none;
-}
 
 /* 系统级「减弱动态效果」时全关（JS 在 html 上加此类） */
 html.reduced-motion *,
@@ -2778,3 +2743,62 @@ html.reduced-motion *::after {
   animation: none !important;
   transition: none !important;
 }
+
+/* ── 卡片整理模式（V1.15）：长按卡片进入，拖手柄排序 ── */
+.app-card { position: relative; }
+.card-drag-handle {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: rgba(120, 120, 128, 0.22);
+  color: var(--muted);
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  cursor: grab;
+  z-index: 6;
+}
+body.organizing .card-drag-handle { display: flex; }
+body.organizing .app-view.organizing .app-card {
+  outline: 1.5px dashed rgba(120, 120, 128, 0.5);
+  outline-offset: -1.5px;
+}
+.app-view.organizing .app-card > *:not(.card-drag-handle) { pointer-events: none; }
+.card-placeholder {
+  border: 1.5px dashed rgba(120, 120, 128, 0.55);
+  border-radius: var(--r-xl);
+  background: rgba(120, 120, 128, 0.10);
+  margin-bottom: var(--gap);
+}
+.app-card.card-dragging {
+  position: fixed;
+  margin: 0;
+  z-index: 200;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+  opacity: 0.97;
+  pointer-events: none;
+}
+.organize-bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card-elevated);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 8px 8px 16px;
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  color: var(--muted);
+  width: max-content;
+  max-width: calc(100vw - 32px);
+}
+.organize-bar .primary { border-radius: 999px; padding: 8px 18px; white-space: nowrap; }

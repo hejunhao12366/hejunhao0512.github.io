@@ -1550,6 +1550,7 @@ document.querySelectorAll(".mode-opt").forEach((button) => {
 });
 
 function switchView(viewId) {
+  if (organizingView && viewId !== organizingView.id) exitOrganize(true);
   const current = document.querySelector(".app-view.active");
   const next = document.getElementById(viewId);
   if (next === current || !next) return;
@@ -1821,6 +1822,15 @@ function applyCloudExtras(raw) {
     try { renderLinksGrid(); } catch (e) {}
     try { renderTasksView(); } catch (e) {}
   }
+  if (raw.layoutData && typeof raw.layoutData === "object" && !Array.isArray(raw.layoutData)) {
+    const clean = {};
+    Object.keys(raw.layoutData).forEach((k) => {
+      if (Array.isArray(raw.layoutData[k])) clean[k] = raw.layoutData[k].filter((x) => typeof x === "string");
+    });
+    cardOrder = clean;
+    persistCardOrder();
+    applyAllCardOrders();
+  }
 }
 
 function exportCloudState() {
@@ -1830,6 +1840,7 @@ function exportCloudState() {
     if (extrasHydrated || extrasUpdatedAt > 0) {
       nextState.linksData = clone(navLinks);
       nextState.tasksData = clone(taskBoard);
+      nextState.layoutData = clone(cardOrder);
       if (extrasUpdatedAt > (nextState.sync.updatedAt || 0)) nextState.sync.updatedAt = extrasUpdatedAt;
     }
   } catch (e) {}
@@ -2252,6 +2263,8 @@ function renderLinksGrid() {
     // 长按 500ms 后拖动：排序；长按后不移动直接松手：编辑弹窗（不跳转）
     // 桌面鼠标按住拖动：同样排序
     let pressTimer = null;
+    let pressStartX = 0;
+    let pressStartY = 0;
     let longFired = false;
     let openedAt = 0;
     let dragArmed = false; // 长按已触发，进入可拖动状态
@@ -2302,6 +2315,7 @@ function renderLinksGrid() {
       longFired = false;
       dragArmed = false;
       dragMoved = false;
+      if (e.touches[0]) { pressStartX = e.touches[0].clientX; pressStartY = e.touches[0].clientY; }
       if (e.touches.length === 1) e.preventDefault(); // 阻止 iOS 长按选中文本 + 阻止合成 click
       pressTimer = setTimeout(() => {
         longFired = true;
@@ -2313,8 +2327,10 @@ function renderLinksGrid() {
         e.preventDefault();
         const t = e.touches[0];
         if (t) dragOver(t.clientX, t.clientY);
-      } else {
-        cancelPress();
+      } else if (pressTimer) {
+        // 长按触发前容忍 10px 内小抖动（安卓 WebView 的 touchmove 报得勤，无容忍会把长按误杀）
+        const t = e.touches[0];
+        if (t && Math.hypot(t.clientX - pressStartX, t.clientY - pressStartY) > 10) cancelPress();
       }
     }, { passive: false });
     item.addEventListener("touchend", (e) => {
@@ -3022,9 +3038,186 @@ function staggerCards(view) {
   });
 }
 
-// 启动屏淡出 + 首屏卡片入场（本块在文件末尾执行，此时上方 init 与 renderAll 已跑完）
+// ── 卡片布局与整理模式（V1.15）──
+// 每页卡片顺序存本机 localStorage，并随 extras 进云同步（layoutData），手机/平板一致。
+// 长按任意卡片 600ms 进入整理模式：卡片右上角出现手柄，拖手柄上下换位，点「完成」保存。
+// （V1.11 的网页启动屏已删除：与安卓壳原生启动屏叠加会连弹两次图标+名称，只留壳的那层。）
+const LAYOUT_KEY = "mobile-ledger-layout-v1";
+let cardOrder = {};
+try { cardOrder = JSON.parse(localStorage.getItem(LAYOUT_KEY) || "{}") || {}; } catch (e) { cardOrder = {}; }
+if (typeof cardOrder !== "object" || Array.isArray(cardOrder)) cardOrder = {};
+
+function viewCards(view) {
+  return Array.from(view.querySelectorAll(":scope > .app-card[data-card-key]"));
+}
+
+// 纯函数：保存顺序与当前卡片合并（保存的优先，失效的丢弃，新卡片按默认顺序补到末尾）
+function mergeCardOrder(savedKeys, domKeys) {
+  const dom = new Set(domKeys);
+  const merged = [];
+  (Array.isArray(savedKeys) ? savedKeys : []).forEach((k) => { if (dom.has(k) && !merged.includes(k)) merged.push(k); });
+  domKeys.forEach((k) => { if (!merged.includes(k)) merged.push(k); });
+  return merged;
+}
+
+function applyCardOrder(view) {
+  if (!view) return;
+  const cards = viewCards(view);
+  if (cards.length < 2) return;
+  const byKey = {};
+  cards.forEach((c) => { byKey[c.dataset.cardKey] = c; });
+  const desired = mergeCardOrder(cardOrder[view.id], cards.map((c) => c.dataset.cardKey));
+  if (desired.join("|") === cards.map((c) => c.dataset.cardKey).join("|")) return;
+  // 先在原第一张卡处钉一个锚点再搬卡片：卡片全脱离后锚点仍留在父节点里，插回位置不丢
+  const marker = document.createComment("card-order");
+  view.insertBefore(marker, cards[0]);
+  const frag = document.createDocumentFragment();
+  desired.forEach((k) => frag.appendChild(byKey[k]));
+  view.insertBefore(frag, marker);
+  marker.remove();
+}
+
+function applyAllCardOrders() {
+  document.querySelectorAll(".app-view").forEach((v) => applyCardOrder(v));
+}
+
+function persistCardOrder() {
+  try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(cardOrder)); } catch (e) {}
+}
+
+function saveCardOrderFromDOM() {
+  document.querySelectorAll(".app-view").forEach((v) => {
+    const keys = viewCards(v).map((c) => c.dataset.cardKey);
+    if (keys.length) cardOrder[v.id] = keys;
+  });
+  persistCardOrder();
+  touchExtras(); // 随 extras 一起上传；云端应用期间 touchExtras 自动跳过，不会回声
+}
+
+let organizingView = null;
+
+function ensureCardHandles() {
+  document.querySelectorAll(".app-card[data-card-key]").forEach((card) => {
+    if (card.querySelector(":scope > .card-drag-handle")) return;
+    const h = document.createElement("div");
+    h.className = "card-drag-handle";
+    h.setAttribute("aria-hidden", "true");
+    h.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>';
+    card.appendChild(h);
+  });
+}
+
+function enterOrganize(view) {
+  if (!view || organizingView === view) return;
+  if (organizingView) exitOrganize(true);
+  organizingView = view;
+  ensureCardHandles();
+  document.body.classList.add("organizing");
+  view.classList.add("organizing");
+  const bar = $("#organizeBar");
+  if (bar) bar.style.display = "";
+}
+
+function exitOrganize(save) {
+  if (!organizingView) return;
+  organizingView.classList.remove("organizing");
+  organizingView = null;
+  document.body.classList.remove("organizing");
+  const bar = $("#organizeBar");
+  if (bar) bar.style.display = "none";
+  if (save) saveCardOrderFromDOM();
+}
+
+$("#organizeDoneButton").addEventListener("click", () => exitOrganize(true));
+
+// 长按卡片进入整理模式（导航图标有自己的长按，弹窗打开时不触发）
+let cardPressTimer = null;
+let cardPressStart = null;
+let suppressClickUntil = 0;
+document.addEventListener("pointerdown", (e) => {
+  if (organizingView) return;
+  if (!e.target.closest) return;
+  const card = e.target.closest(".app-card[data-card-key]");
+  if (!card) return;
+  if (e.target.closest(".link-item")) return;
+  if (document.querySelector(".repay-plan-overlay:not(.hidden)")) return;
+  const view = card.closest(".app-view");
+  if (!view || view.classList.contains("drawing-view")) return;
+  cardPressStart = { x: e.clientX, y: e.clientY };
+  if (cardPressTimer) clearTimeout(cardPressTimer);
+  cardPressTimer = setTimeout(() => {
+    cardPressTimer = null;
+    suppressClickUntil = Date.now() + 400;
+    enterOrganize(view);
+    if (navigator.vibrate) { try { navigator.vibrate(10); } catch (err) {} }
+  }, 600);
+});
+document.addEventListener("pointermove", (e) => {
+  if (cardPressTimer && cardPressStart && Math.hypot(e.clientX - cardPressStart.x, e.clientY - cardPressStart.y) > 10) {
+    clearTimeout(cardPressTimer);
+    cardPressTimer = null;
+  }
+});
+["pointerup", "pointercancel"].forEach((t) => document.addEventListener(t, () => {
+  if (cardPressTimer) { clearTimeout(cardPressTimer); cardPressTimer = null; }
+}));
+document.addEventListener("click", (e) => {
+  if (Date.now() < suppressClickUntil) { e.stopPropagation(); e.preventDefault(); }
+}, true);
+
+// 整理模式内拖手柄：卡片变 fixed 跟手，占位符实时指示落点，松手归位
+document.addEventListener("pointerdown", (e) => {
+  if (!organizingView || !e.target.closest) return;
+  const handle = e.target.closest(".card-drag-handle");
+  if (!handle) return;
+  const card = handle.closest(".app-card");
+  const view = organizingView;
+  if (!card || card.parentElement !== view) return;
+  e.preventDefault();
+  const rect = card.getBoundingClientRect();
+  const startY = e.clientY;
+  const placeholder = document.createElement("div");
+  placeholder.className = "card-placeholder";
+  placeholder.style.height = rect.height + "px";
+  view.insertBefore(placeholder, card);
+  card.classList.add("card-dragging");
+  card.style.width = rect.width + "px";
+  card.style.left = rect.left + "px";
+  card.style.top = rect.top + "px";
+  const onMove = (ev) => {
+    card.style.top = (rect.top + ev.clientY - startY) + "px";
+    const siblings = viewCards(view).filter((c) => c !== card);
+    let placed = false;
+    for (const sib of siblings) {
+      const r = sib.getBoundingClientRect();
+      if (ev.clientY < r.top + r.height / 2) { view.insertBefore(placeholder, sib); placed = true; break; }
+    }
+    if (!placed) {
+      const last = siblings[siblings.length - 1];
+      if (last) view.insertBefore(placeholder, last.nextSibling);
+      else view.appendChild(placeholder);
+    }
+  };
+  const onUp = () => {
+    window.removeEventListener("pointermove", onMove);
+    window.removeEventListener("pointerup", onUp);
+    window.removeEventListener("pointercancel", onUp);
+    view.insertBefore(card, placeholder);
+    placeholder.remove();
+    card.classList.remove("card-dragging");
+    card.style.width = "";
+    card.style.left = "";
+    card.style.top = "";
+  };
+  window.addEventListener("pointermove", onMove);
+  window.addEventListener("pointerup", onUp);
+  window.addEventListener("pointercancel", onUp);
+});
+
+// 首屏卡片入场（本块在文件末尾执行，此时上方 init 与 renderAll 已跑完）
 (function bootMotion() {
   if (reducedMotion()) document.documentElement.classList.add("reduced-motion");
+  applyAllCardOrders();
   staggerCards(document.querySelector(".app-view.active"));
   // 账号同步：SDK 就位后恢复登录态，刷新同步卡；已登录则先拉一次云端
   sbInit().then((ok) => {
@@ -3032,10 +3225,4 @@ function staggerCards(view) {
     renderSyncSettings();
     if (sbUser) pullCloudState();
   });
-  const splash = document.getElementById("bootSplash");
-  if (!splash) return;
-  setTimeout(() => {
-    splash.classList.add("done");
-    setTimeout(() => splash.remove(), 420);
-  }, 380);
 })();
