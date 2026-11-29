@@ -44,9 +44,9 @@
 
 ## 当前版本
 
-- **PWA 缓存**：`v110`
-- **HTML asset 版本**：`?v=110`（styles.css / app.js / drawing.js）
-- **最新 commit**：`20e9362` — 记录卡片间距（V1.10）
+- **PWA 缓存**：`v111`
+- **HTML asset 版本**：`?v=111`（styles.css / app.js / drawing.js）
+- **最新 commit**：`5cc8cda` — 全套动效精致包（V1.11）
 - **版本号显示规范（2026-11-26 用户指定）**：内部计数仍是整数（105），对用户显示一律写成 `V主.次` —— 主 = 百位、次 = 后两位补零，如 104 → V1.04、105 → V1.05；设置页版本 tag 已按此格式输出，后续 changelog 与对用户汇报也用此格式。
 
 ## ⚠️ 修改规则（每次改动必须遵守）
@@ -151,6 +151,7 @@ pen（画笔）、rectangle、circle、line（直线）、arrow、text、select�
 
 | 日期 | Commit | 内容 |
 |------|--------|------|
+| 2026-11-29 | `5cc8cda` | **全套动效精致包（V1.11）**：用户装安卓壳后反馈「功能和动画太简陋，没有主流 App 那种感觉」，选 B 全套包。①页面切换淡入（`.app-view.active:not(.drawing-view)` viewFadeIn，绘图全屏页排除防画布坐标偏移）②卡片入场：`switchView` 与启动时 `staggerCards()` 给当前页 `.app-card` 依次加 `.card-enter`（45ms 递增、上限 270ms，`void offsetWidth` 重启动画）③数字滚动：`animateMoney/animateInt`（rAF + easeOutCubic 550ms）接管 `#dailyCanUseText`/`#totalBalanceText`/`#daysText`——首屏无基准值直接定格不乱滚；隐私模式直接显示圆点且不更新基准（关隐私后从旧值滚到新值）；基准存 `el.dataset.animVal`、句柄存 `el._animRaf`，不新增顶层状态④按压反馈：导航/主按钮/分段开关/月份头等统一 `:active scale(0.96)` + transform 过渡（链接图标排除，防与 v92 长按拖动冲突）⑤弹窗弹簧：`.repay-plan-modal` 动画改 `sheetIn`（上滑+微缩放，cubic-bezier(0.32,1.35,0.45,1) 过冲曲线）⑥启动屏：index 加 `#bootSplash`（icon-v102.svg 已在 SW 预缓存、离线可用 + 「理财」字样 + 呼吸动画），app.js 末尾 bootMotion 在首屏渲染后 380ms 淡出移除；系统减弱动态时 JS 给 html 加 `.reduced-motion` 全关动画（不用 @media，守零断点）。验证 31/31（语法+结构断言+动效逻辑实测：首屏定格/滚动落点/整数滚动/隐私掩码）；线上确认 SW v111 |
 | 2026-11-27 | `20e9362` | **记录卡片间距（V1.10）**：用户要求每天记录的卡片之间留空隙——月份组内 `.record-month-body` 此前没有任何间距规则，同月卡片上下紧贴（外层 .records-list 的 12px gap 只作用于月份组之间）。给 `.record-month-body` 加 `display:grid; gap:12px`，与全站卡片节奏一致。线上确认 SW v110 |
 | 2026-11-27 | `a766d30` | **金额框键盘修复（V1.09）**：V1.08 给金额框设了 `inputmode=decimal`，iOS 据此强制弹出只有数字+点的系统小键盘，用户自己的输入法（带 + − × ÷ 符号列）被顶掉，加号反而更输不了——用户报障。改法：金额框不设 inputmode（整数框仍保留 numeric），键盘回到用户输入法，配合 type=text 与 evalMoneyExpr 才能真正输入并计算算式。教训：给输入框设 inputmode 前先想清楚它会把用户的输入法键盘换成什么。验证 8/8；线上确认 SW v109 |
 | 2026-11-27 | `081bf86` | **金额框算式计算（V1.08）**：用户报障余额框里打不了加号做加法（如银行卡两笔要先在外面加好）。根因：内联编辑器用 `<input type=number>`，iOS 上加号既难输入、`Number("51.49+30")` 又得 NaN。改法：编辑器换 `type=text` + `inputmode`（decimal/numeric）；新增纯函数 `evalMoneyExpr()` 逐词解析（不用 eval），支持 + − × ÷（含全角符号/数字）、先乘除后加减、开头负号、末尾多余运算符忽略、千分位逗号剔除，结果四舍五入到分；语法非法返回 null → commit 按「没改」处理保住旧值（不清空余额），空输入仍为 0。覆盖全部 `.editable-value`（四余额、白条/花呗、存钱目标、发薪日等整数框走取整）。验证 22/22；线上确认 SW v108 |
