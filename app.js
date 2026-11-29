@@ -547,10 +547,10 @@ function renderDaily() {
   const dailyAmount = totalBalance / divisor;
 
   renderBalanceCards(balanceItems);
-  $("#totalBalanceText").textContent = fmtMoney(totalBalance);
-  $("#daysText").textContent = days;
+  animateMoney($("#totalBalanceText"), totalBalance);
+  animateInt($("#daysText"), days);
   $("#dailyFormulaText").textContent = `${fmtMoney(totalBalance)} / ${divisor}`;
-  $("#dailyCanUseText").textContent = fmtMoney(dailyAmount);
+  animateMoney($("#dailyCanUseText"), dailyAmount);
 
   const highlight = document.querySelector(".daily-highlight");
   const isHoliday = state.mode === "holiday";
@@ -1552,6 +1552,7 @@ function switchView(viewId) {
 
   next.classList.add("active");
   current?.classList.remove("active");
+  staggerCards(next);
 
   // nav 高亮：全部清除后重新标记（防御性遍历，确保目标 tab 一定带上 active）
   const navBtns = document.querySelectorAll(".nav-item");
@@ -2865,3 +2866,65 @@ function bindTaskManageButtons() {
   bindTaskManageButtons();
 })();
 
+
+// ── 动效系统（V1.11 全套精致包）：数字滚动 / 卡片入场 / 启动屏淡出 ──
+// 全部为函数声明（提升）+ 元素自身状态（dataset/_animRaf），不新增顶层 let，无 TDZ 风险。
+function reducedMotion() {
+  try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
+}
+
+function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+function animateValue(el, to, format) {
+  if (!el) return;
+  const from = parseFloat(el.dataset.animVal);
+  const startVal = isFinite(from) ? from : to; // 无历史值（首屏）直接定格，不从 0 乱滚
+  el.dataset.animVal = to;
+  if (el._animRaf) cancelAnimationFrame(el._animRaf);
+  if (startVal === to || reducedMotion()) { el.textContent = format(to); return; }
+  const t0 = performance.now();
+  const dur = 550;
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / dur);
+    el.textContent = format(startVal + (to - startVal) * easeOutCubic(p));
+    if (p < 1) el._animRaf = requestAnimationFrame(step);
+  };
+  el._animRaf = requestAnimationFrame(step);
+}
+
+function animateMoney(el, to) {
+  if (!el) return;
+  if (privacyMode) { // 隐私模式：直接显示圆点，不滚动、不更新基准值（关隐私后从旧值滚到新值）
+    if (el._animRaf) cancelAnimationFrame(el._animRaf);
+    el.textContent = fmtMoney(to);
+    return;
+  }
+  animateValue(el, to, (v) => money(v));
+}
+
+function animateInt(el, to) {
+  animateValue(el, to, (v) => String(Math.round(v)));
+}
+
+function staggerCards(view) {
+  if (!view || reducedMotion()) return;
+  const cards = view.querySelectorAll(".app-card");
+  cards.forEach((card, i) => {
+    card.classList.remove("card-enter");
+    void card.offsetWidth; // 重启动画
+    card.style.animationDelay = Math.min(i * 45, 270) + "ms";
+    card.classList.add("card-enter");
+  });
+}
+
+// 启动屏淡出 + 首屏卡片入场（本块在文件末尾执行，此时上方 init 与 renderAll 已跑完）
+(function bootMotion() {
+  if (reducedMotion()) document.documentElement.classList.add("reduced-motion");
+  staggerCards(document.querySelector(".app-view.active"));
+  const splash = document.getElementById("bootSplash");
+  if (!splash) return;
+  setTimeout(() => {
+    splash.classList.add("done");
+    setTimeout(() => splash.remove(), 420);
+  }, 380);
+})();
