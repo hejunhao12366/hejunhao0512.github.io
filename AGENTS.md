@@ -44,9 +44,9 @@
 
 ## 当前版本
 
-- **PWA 缓存**：`v114`
+- **PWA 缓存**：`v115`
 - **HTML asset 版本**：`?v=114`（styles.css / app.js / drawing.js）
-- **最新 commit**：`4c037cb` — 账号同步换 Supabase（V1.14）
+- **最新 commit**：`96b7faa` — 全页卡片整理模式（V1.15）
 - **版本号显示规范（2026-11-26 用户指定）**：内部计数仍是整数（105），对用户显示一律写成 `V主.次` —— 主 = 百位、次 = 后两位补零，如 104 → V1.04、105 → V1.05；设置页版本 tag 已按此格式输出，后续 changelog 与对用户汇报也用此格式。
 
 ## ⚠️ 修改规则（每次改动必须遵守）
@@ -151,6 +151,7 @@ pen（画笔）、rectangle、circle、line（直线）、arrow、text、select�
 
 | 日期 | Commit | 内容 |
 |------|--------|------|
+| 2026-11-29 | `96b7faa` | **全页卡片整理模式（V1.15）**：用户反馈功能卡片凌乱散布各角落、想自己排。17 张卡片（计算 5/记录 4/导航 2/任务 2/设置 4）加 `data-card-key` 稳定键；长按卡片 600ms 进入整理模式（弹窗打开时、导航图标上不触发，长按后 400ms 内 click 被吞防误触），卡片右上角出现拖动手柄，整理中卡片内容 `pointer-events:none` 防误改；拖动用占位符实时指示落点（卡片 fixed 跟手），点底栏「完成」保存。顺序存本机 `mobile-ledger-layout-v1`，并随 extras 以 `layoutData` 进云同步（export 附带、apply 时清洗后 applyAllCardOrders），手机/平板布局一致；`mergeCardOrder` 纯函数合并保存序与当前卡片（失效键丢弃、新卡片补末尾），applyCardOrder 用注释锚点防卡片脱离后插回丢位。顺带两修：①安卓 WebView 导航长按失效——touchmove 无容忍把长按计时误杀，给 10px 抖动容忍 + `.link-item` 补 `-webkit-touch-callout:none`（壳侧另发 v1.2 关系统长按拦截）；②删除 V1.11 网页启动屏 `#bootSplash`——与安卓壳原生启动屏叠加，打开连弹两次图标+名称，网页侧只留卡片入场动画。验证：node --check、布局段桩 DOM 实测 13/13（合并/重排/幂等/回收/整理开关）、bootSplash 残留 0、styles @media 仍 0。线上确认 SW v115 |
 | 2026-11-29 | `4c037cb` | **账号同步换 Supabase（V1.14）**：CloudBase 免费版无法添加安全域名（HTTP 网关→跨域设置需个人版 ¥19.9/月），浏览器请求被网关 403，用户拍板换 Supabase 免费版。后端项目 licai（ref `nkzutzmwmshtfxmhdqxc`），表 `public.ledger_data`（user_id uuid 主键 + RLS 四策略，用户已在控制台建好；anon 实测 permission denied、authenticated 才可读写自己行）。只换搬运层：cb\* 整层换 sb\*（`@supabase/supabase-js@2` +esm，createClient 经 `window.__sbCreateClient` 注入），整包打包/应用、bundleUpdatedAt 仲裁、300ms 防抖、visibilitychange/focus/60s 轮询、extras 防覆盖闸全部不变。注册为邮箱+密码，但项目侧 `mailer_autoconfirm=false`（新版控制台无 Confirm email 开关）：signUp 后需点邮箱确认链接，Site URL / Redirect URLs 已由用户设为 App 地址，点链接跳回 App 自动建会话；sbSignUp 对无 session 情况有兜底提示。忘记密码：`resetPasswordForEmail` 发链接（redirectTo = App 地址）→ 回 App 触发 PASSWORD_RECOVERY → 新增 `authResetBlock` 设新密码（updateUser），取代 V1.13 的验证码块（authVerifyBlock 已删）。Publishable key（`sb_publishable_…`，公开钥匙）嵌 app.js；Secret key 与本项目无关、勿用勿外传。CloudBase 环境就此闲置，Gist 备份不动。上线前服务端实测：/auth/v1/health 200、signIn 不存在用户回 invalid_credentials、anon 查表 42501。验证：node --check、cb\*/cloudbase 残留 0、sb 层桩环境冒烟 10/10（错误映射/注册直登/确认兜底/登录对错/恢复区/设新密码）；顺带修正 SW 预缓存 `?v=` 自 V1.12 起停在 111 的漂移，统一 bump 到 114。线上确认 SW v114 |
 | 2026-11-29 | `599bfd1` | **修复邮箱注册（V1.13）**：V1.12 上线后用户报注册失败（iPhone 显示 Load failed）。三路排查定根因：①用户首发的 Publishable Key 在聊天粘贴时混入 1 个多余字符（1155 vs 正确 1154 字符），服务器验签失败——新钥匙经官方 SDK 在 Node 直连实测通过后才填入；②CloudBase 邮箱注册官方流程是**验证码制**，没有纯密码注册：`signUp({email,password})` 只负责发码，必须用返回值 `data.verifyOtp({token})` 输码才完成注册+登录（腾讯官方 auth-web skill 明文）。据此重写：注册发码后同步卡展开验证码区，验证完成才走 cbAfterAuth；忘记密码改走 `resetPasswordForEmail` 发码 + `data.updateUser({nonce, password})` 设新密码（原 redirectTo 链接式在本栈不适用）；密码规则提示改 8-32 位含字母数字，注册时前端先拦 <8 位；cbErrorText 补 `provider email not found`（=控制台没配 SMTP 发件人）与 `load failed` 的中文映射。③SDK 维持 3.11.2（官方 skill 的定版；v4 beta 的 auth 行为与本环境不合，勿再试）。前置条件：控制台须在「身份认证→邮箱登录」配好 SMTP 发件人并开启邮箱登录，否则 signUp 报 provider email not found（用户待办）。密码登录/会话恢复已实测可用（signInWithPassword 对不存在用户秒回「用户名或密码不正确」）。验证 22/22；线上确认 SW v113 |
 | 2026-11-29 | `ebe5923` | **账号同步改邮箱登录（V1.12）**：用户要求把「GitHub Token + 云存档 ID」手填同步换成邮箱登录。后端原定 LeanCloud，查实其已冻结新注册并将于 2027-01-12 停服，改用腾讯云 CloudBase（环境 `licai-d7ghi1b4s48df5ca3`，上海，免费体验版 6 个月）。只换搬运层：整包 exportCloudState/applyCloudState、bundleUpdatedAt 时间戳仲裁、300ms 防抖、visibilitychange/focus/60s 轮询、extras 防覆盖闸全部保留；数据存 PG 表 `public.ledger_data`（user_id 主键 + bundle 整包 JSON，RLS 只许读写自己行，用户已在控制台跑通建表 SQL），每用户一行 upsert。前端：设置页同步卡改为邮箱/密码 + 登录/注册/忘记密码，已登录显示邮箱 + 覆盖/恢复/退出；SDK 用 `@cloudbase/js-sdk@3.11.2` 的 jsdelivr `+esm` 入口以 module 脚本异步加载（裸 dist 带裸模块说明符不可直引），app.js 侧 `cbInit()` 懒初始化 + `getSession()` 恢复登录态，SDK 没加载完/没网时同步静默不可用、本体不受影响；`canUseCloud()` 改为「有登录用户」。旧 Gist 数据原样留在用户 GitHub 当备份，新版不再读写（Gist 只读规则不变）。邮箱确认在控制台保持关闭，注册即登录。验证 45/45（语法、旧 Gist 标识清零、新标识齐全、声明顺序、抽取真实 push/pull 函数做仲裁六场景实测）；线上确认 SW v112、app.js 含环境 ID、首页含登录表单 |
