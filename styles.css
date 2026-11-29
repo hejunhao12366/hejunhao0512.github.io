@@ -61,7 +61,7 @@
   --dur: 0.25s;
 
   /* ── Spacing ── */
-  --gap: 14px;
+  --gap: 18px;
 }
 
 /* ── Drawing Module v2 ── */
@@ -506,7 +506,7 @@ textarea {
   backdrop-filter: blur(20px) saturate(1.2);
   -webkit-backdrop-filter: blur(20px) saturate(1.2);
   border: 1px solid var(--line);
-  padding: 20px;
+  padding: 22px;
   box-shadow: var(--shadow);
   margin-bottom: var(--gap);
 }
@@ -1075,7 +1075,7 @@ h2 {
   height: 100%;
   border-radius: var(--r-full);
   background: linear-gradient(90deg, var(--mint), #5ac8fa);
-  transition: width 0.5s var(--ease);
+  transition: width 0.65s cubic-bezier(0.25, 1.35, 0.35, 1);
 }
 
 .repay-plan-btn {
@@ -1578,6 +1578,11 @@ label {
   margin-left: auto;
   color: var(--muted);
   font-size: 14px;
+  display: inline-block;
+  transition: transform 0.3s var(--ease);
+}
+.record-month-group.collapsed .record-month-arrow {
+  transform: rotate(-90deg);
 }
 
 /* Cards inside a month group nest with a left margin for hierarchy */
@@ -2164,7 +2169,7 @@ body[data-mode="holiday"] .school-only { display: none; }
   border-radius: 999px;
   background: linear-gradient(90deg, #007aff, #007aff);
   box-shadow: 0 0 10px rgba(0, 122, 255, 0.4);
-  transition: width 0.3s var(--ease);
+  transition: width 0.55s cubic-bezier(0.25, 1.35, 0.35, 1);
   width: 0;
 }
 
@@ -2718,7 +2723,7 @@ button.primary,
 .mode-opt,
 .theme-opt,
 .record-month-header {
-  transition: transform 0.13s var(--ease), background-color 0.18s var(--ease), color 0.18s var(--ease), opacity 0.18s var(--ease);
+  transition: transform 0.38s cubic-bezier(0.3, 1.9, 0.4, 1), background-color 0.18s var(--ease), color 0.18s var(--ease), opacity 0.18s var(--ease);
 }
 
 .nav-item:active,
@@ -2733,6 +2738,7 @@ button.primary:active,
 .theme-opt:active,
 .record-month-header:active {
   transform: scale(0.96);
+  transition-duration: 0.08s, 0.18s, 0.18s, 0.18s;
 }
 
 
@@ -2802,3 +2808,50 @@ body.organizing .app-view.organizing .app-card {
   max-width: calc(100vw - 32px);
 }
 .organize-bar .primary { border-radius: 999px; padding: 8px 18px; white-space: nowrap; }
+
+/* ── V1.16 质感包：大数字主导 + 倒计时层叠 + 说明卡瘦身 + 主题圆形扩散 + 勾选回弹 ── */
+.daily-highlight {
+  position: relative;
+  padding-bottom: 42px;
+  margin-bottom: 36px;
+}
+.daily-highlight-number {
+  font-size: clamp(50px, 14.5vw, 68px);
+}
+.countdown-card {
+  position: absolute;
+  right: 16px;
+  bottom: 0;
+  transform: translateY(50%);
+  margin: 0;
+  padding: 10px 16px;
+  gap: 10px;
+  z-index: 2;
+  max-width: calc(100% - 32px);
+  box-shadow: 0 10px 24px rgba(0, 60, 160, 0.18);
+}
+.countdown-label { font-size: 12.5px; white-space: nowrap; }
+.countdown-number { font-size: 27px; }
+.countdown-unit { font-size: 13px; }
+
+.links-hero, .settings-hero { padding: 16px 20px; }
+.links-hero h1, .settings-hero h1 { font-size: 21px; }
+
+/* 主题切换：新主题快照用圆形裁剪扩散（JS 用 View Transitions 驱动），关掉默认淡入淡出 */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 0; }
+::view-transition-new(root) { z-index: 1; }
+
+/* 任务勾选：对勾长出来 + 弹性放大（.pop 由 change 处理在重渲染后打到新勾选框上） */
+.tasks-check-item input[type="checkbox"].pop {
+  animation: checkPop 0.4s cubic-bezier(0.3, 1.8, 0.4, 1);
+}
+@keyframes checkPop {
+  0% { transform: scale(0.75); background-size: 3px 3px; }
+  55% { transform: scale(1.22); }
+  100% { transform: scale(1); background-size: 13px 13px; }
+}

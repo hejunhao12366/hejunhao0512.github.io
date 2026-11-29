@@ -1139,7 +1139,7 @@ function renderDailyRecords() {
     const nowYM = getCurrentYM();
     if (ym !== nowYM) {
       group.querySelector(".record-month-body").style.display = "none";
-      group.querySelector(".record-month-arrow").textContent = "▸";
+      group.classList.add("collapsed");
     }
 
     recordsList.append(group);
@@ -1482,22 +1482,63 @@ $("#dailyRecordsList").addEventListener("click", (event) => {
   const header = event.target.closest(".record-month-header");
   if (header) {
     const body = header.nextElementSibling;
-    const arrow = header.querySelector(".record-month-arrow");
-    const isHidden = body.style.display === "none";
-    body.style.display = isHidden ? "" : "none";
-    arrow.textContent = isHidden ? "▾" : "▸";
+    const opening = body.style.display === "none";
+    header.parentElement.classList.toggle("collapsed", !opening);
+    animateMonthBody(body, opening);
     return;
   }
 
-  // Delete record
+  // Delete record：卡片先收缩淡出（V1.16），动画结束再删数据重渲染
   const button = event.target.closest(".delete-record");
   if (!button) return;
-
-  rememberState();
-  state.dailyRecords = state.dailyRecords.filter((record) => record.id !== button.dataset.id);
-  saveState();
-  renderDailyRecords();
+  const doDelete = () => {
+    rememberState();
+    state.dailyRecords = state.dailyRecords.filter((record) => record.id !== button.dataset.id);
+    saveState();
+    renderDailyRecords();
+  };
+  const cardEl = button.closest(".record-card");
+  if (cardEl && !reducedMotion() && !cardEl.dataset.deleting) {
+    cardEl.dataset.deleting = "1";
+    cardEl.style.overflow = "hidden";
+    cardEl.style.height = cardEl.offsetHeight + "px";
+    requestAnimationFrame(() => {
+      cardEl.style.transition = "height 0.25s ease, opacity 0.25s ease, padding 0.25s ease";
+      cardEl.style.height = "0px";
+      cardEl.style.opacity = "0";
+      cardEl.style.paddingTop = "0px";
+      cardEl.style.paddingBottom = "0px";
+    });
+    setTimeout(doDelete, 270);
+  } else if (!cardEl || reducedMotion()) {
+    doDelete();
+  }
 });
+
+// 月份记录展开/收起：高度平滑动画（配合箭头 CSS 旋转），不用 display 硬切
+function animateMonthBody(body, open) {
+  if (reducedMotion()) { body.style.display = open ? "" : "none"; return; }
+  const finish = () => { body.style.transition = ""; body.style.height = ""; body.style.overflow = ""; };
+  if (open) {
+    body.style.display = "";
+    const h = body.scrollHeight;
+    body.style.height = "0px";
+    body.style.overflow = "hidden";
+    requestAnimationFrame(() => {
+      body.style.transition = "height 0.32s cubic-bezier(0.3, 0.8, 0.3, 1)";
+      body.style.height = h + "px";
+    });
+    setTimeout(finish, 340);
+  } else {
+    body.style.height = body.scrollHeight + "px";
+    body.style.overflow = "hidden";
+    requestAnimationFrame(() => {
+      body.style.transition = "height 0.28s cubic-bezier(0.3, 0.8, 0.3, 1)";
+      body.style.height = "0px";
+    });
+    setTimeout(() => { body.style.display = "none"; finish(); }, 300);
+  }
+}
 
 $("#clearRecordsButton").addEventListener("click", () => {
   if (!window.confirm("确定清空所有记录？")) return;
@@ -1524,9 +1565,12 @@ $("#trendMonthNext")?.addEventListener("click", () => {
 });
 
 document.querySelectorAll(".theme-opt").forEach((button) => {
-  button.addEventListener("click", () => {
+  button.addEventListener("click", (e) => {
     if (themeMode === button.dataset.themeOpt) return;
-    applyTheme(button.dataset.themeOpt);
+    const r = button.getBoundingClientRect();
+    const x = e.clientX || (r.left + r.width / 2);
+    const y = e.clientY || (r.top + r.height / 2);
+    applyThemeWithReveal(button.dataset.themeOpt, x, y);
   });
 });
 
@@ -1822,7 +1866,7 @@ function applyCloudExtras(raw) {
     try { renderLinksGrid(); } catch (e) {}
     try { renderTasksView(); } catch (e) {}
   }
-  if (raw.layoutData && typeof raw.layoutData === "object" && !Array.isArray(raw.layoutData)) {
+  if ((raw.layoutVer || 1) >= LAYOUT_VER && raw.layoutData && typeof raw.layoutData === "object" && !Array.isArray(raw.layoutData)) {
     const clean = {};
     Object.keys(raw.layoutData).forEach((k) => {
       if (Array.isArray(raw.layoutData[k])) clean[k] = raw.layoutData[k].filter((x) => typeof x === "string");
@@ -1841,6 +1885,7 @@ function exportCloudState() {
       nextState.linksData = clone(navLinks);
       nextState.tasksData = clone(taskBoard);
       nextState.layoutData = clone(cardOrder);
+      nextState.layoutVer = LAYOUT_VER;
       if (extrasUpdatedAt > (nextState.sync.updatedAt || 0)) nextState.sync.updatedAt = extrasUpdatedAt;
     }
   } catch (e) {}
@@ -2101,6 +2146,24 @@ function applyTheme(mode, rerender = true) {
     btn.classList.toggle("active", btn.dataset.themeOpt === themeMode);
   });
   if (rerender) renderAll();
+}
+
+// 主题切换圆形扩散（V1.16）：新主题快照从点击处圆形裁剪扩散铺满全屏；
+// 不支持 View Transitions 的浏览器（旧 Safari/WebView）直接切换，不报错。
+function applyThemeWithReveal(mode, x, y) {
+  if (reducedMotion() || typeof document.startViewTransition !== "function") { applyTheme(mode); return; }
+  try {
+    const vt = document.startViewTransition(() => applyTheme(mode));
+    if (vt && vt.ready && typeof vt.ready.then === "function") {
+      vt.ready.then(() => {
+        const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 540, easing: "cubic-bezier(0.3, 0.7, 0.3, 1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      }).catch(() => {});
+    }
+  } catch (e) { applyTheme(mode); }
 }
 
 // 图表配色随主题（网格线/数据点底色在深色下反转）
@@ -2673,6 +2736,7 @@ function loadTaskBoard() {
   }
 }
 
+let lastCheckedFx = null; // V1.16：刚勾选的任务条目（重渲染后给它的勾选框放回弹动画）
 function saveTaskBoard({ sync = true } = {}) {
   try { localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(taskBoard)); } catch (e) {}
   if (sync) touchExtras();
@@ -2825,8 +2889,14 @@ function renderTasksView() {
       <button class="tasks-item-move" type="button" data-dir="1" aria-label="下移" ${idx === stage.items.length - 1 ? "disabled" : ""}>↓</button>
       <button class="tasks-item-del" type="button" aria-label="删除任务">×</button>
     `;
+    if (item === lastCheckedFx) {
+      lastCheckedFx = null;
+      const cb = row.querySelector("input");
+      if (cb) cb.classList.add("pop");
+    }
     row.querySelector("input").addEventListener("change", (e) => {
       item.done = e.target.checked;
+      if (item.done) lastCheckedFx = item;
       saveTaskBoard();
       renderTasksView();
     });
@@ -3042,7 +3112,8 @@ function staggerCards(view) {
 // 每页卡片顺序存本机 localStorage，并随 extras 进云同步（layoutData），手机/平板一致。
 // 长按任意卡片 600ms 进入整理模式：卡片右上角出现手柄，拖手柄上下换位，点「完成」保存。
 // （V1.11 的网页启动屏已删除：与安卓壳原生启动屏叠加会连弹两次图标+名称，只留壳的那层。）
-const LAYOUT_KEY = "mobile-ledger-layout-v1";
+const LAYOUT_KEY = "mobile-ledger-layout-v2";
+const LAYOUT_VER = 2;
 let cardOrder = {};
 try { cardOrder = JSON.parse(localStorage.getItem(LAYOUT_KEY) || "{}") || {}; } catch (e) { cardOrder = {}; }
 if (typeof cardOrder !== "object" || Array.isArray(cardOrder)) cardOrder = {};
