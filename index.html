@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=112" />
+    <link rel="stylesheet" href="./styles.css?v=113" />
   </head>
   <body data-mode="school">
     <div id="bootSplash" class="boot-splash" aria-hidden="true">
@@ -312,13 +312,30 @@
               </label>
               <label>
                 密码
-                <input id="authPasswordInput" type="password" placeholder="至少 6 位" autocomplete="current-password" />
+                <input id="authPasswordInput" type="password" placeholder="8-32 位，含字母和数字" autocomplete="current-password" />
               </label>
             </div>
             <div class="sync-actions">
               <button id="loginButton" class="primary" type="button">登录</button>
               <button id="signupButton" class="ghost-button" type="button">注册</button>
               <button id="forgotPasswordButton" class="ghost-button" type="button">忘记密码</button>
+            </div>
+            <div id="authVerifyBlock" style="display:none">
+              <p class="sync-help" id="authVerifyHint">验证码已发到你的邮箱。</p>
+              <div class="sync-login">
+                <label>
+                  验证码
+                  <input id="authCodeInput" type="text" inputmode="numeric" placeholder="邮箱收到的验证码" autocomplete="one-time-code" />
+                </label>
+                <label id="authNewPasswordWrap" style="display:none">
+                  新密码
+                  <input id="authNewPasswordInput" type="password" placeholder="8-32 位，含字母和数字" autocomplete="new-password" />
+                </label>
+              </div>
+              <div class="sync-actions">
+                <button id="verifyCodeButton" class="primary" type="button">验证并完成</button>
+                <button id="verifyCancelButton" class="ghost-button" type="button">取消</button>
+              </div>
             </div>
           </div>
           <div id="authLoggedIn" style="display:none">
@@ -373,8 +390,8 @@
       window.cloudbase = cloudbase;
       window.dispatchEvent(new Event("cloudbase-ready"));
     </script>
-    <script src="./app.js?v=112"></script>
-    <script src="./drawing.js?v=112"></script>
+    <script src="./app.js?v=113"></script>
+    <script src="./drawing.js?v=113"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first
