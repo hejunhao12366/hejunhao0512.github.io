@@ -15,12 +15,12 @@
 ## 技术栈
 
 - **纯前端 PWA**，零框架、零构建工具、零 npm 依赖
-- 唯一外部 CDN：roughjs@4.6.6（绘图模块手绘风格，`drawing.js` 中加载）
-- **暗色主题**（玻璃拟态），移动优先，`max-width: 480px`
+- 外部 CDN 两个：roughjs@4.6.6（绘图模块手绘风格，`drawing.js` 中加载）；`@supabase/supabase-js@2`（`index.html` 末尾 `<script type="module">` 从 jsdelivr 异步加载，仅账号同步用，V1.14 起）
+- **浅色/深色双主题**（v95 苹果风浅色换皮、v96 可切换；`themeMode` 存 `mobile-ledger-theme-v1`，**默认浅色**；暗色为玻璃拟态底子），移动优先，`max-width: 480px`
 - 数据存储：localStorage
   - 记账数据：`mobile-ledger-state-v3`
   - 绘图数据：`drawing-data-v2`
-- 云同步：GitHub Gist API
+- 云同步：**Supabase**（V1.14 起，替换掉 Gist）——邮箱登录 + PostgreSQL 表 `ledger_data`，每用户一行整包 JSON，RLS 只能读写自己那行；`SB_URL` / `SB_ANON_KEY` 常量在 app.js（anon key 是公开钥匙，可嵌前端）。整包打包/应用 `exportCloudState` / `applyCloudState` 与时间戳仲裁（新者胜）沿用旧逻辑，只换了搬运层。`state.sync.gistId` 是 Gist 时代残留字段。**⚠️ Supabase 项目挂在用户账号下，不是仓库资产，无法从仓库重建；不要改 `SB_URL` / 表名。**
 
 ## 文件结构
 
@@ -28,11 +28,14 @@
 |------|------|
 | `index.html` | 主页面结构，5 个底部导航 tab（计算/记录/任务/导航/设置） |
 | `styles.css` | 全部样式。**零 @media 断点**（iOS Safari pinch-zoom 会触发布局偏移） |
-| `app.js` | 记账核心逻辑：模式切换、余额计算、记录管理、走势图、倒计时、Gist 同步 |
+| `app.js` | 记账核心逻辑：模式切换、余额计算、记录管理、走势图、倒计时、花完预警/存钱目标（v93）、卡片整理模式（V1.15）、Supabase 账号同步（V1.14） |
 | `drawing.js` | 绘图模块 v2：Canvas + roughjs，世界坐标、缩放平移、命中检测、撤销重做 |
 | `service-worker.js` | PWA 离线缓存。版本号格式 `mobile-ledger-v{N}` |
 | `manifest.webmanifest` | PWA 清单 |
-| `icon.svg` | 渐变 SVG 图标 |
+| `icon-v102.svg` | 当前 App 图标（v102 定版；`<link rel="icon">` + manifest 引用） |
+| `icon-192.png` / `icon-512.png` | PNG 图标（v103：iOS 不显示 SVG 改 PNG；512 兼 maskable） |
+| `apple-touch-icon.png` | iOS 添加到主屏幕用 |
+| `icon.svg` / `icon-v101.svg` / `icon-fullbleed.svg` | 旧版/中间版图标源，当前未被 manifest 或 index.html 引用 |
 | `dev-preview.html` | **开发预览工具（gitignore，勿推送）**：iPhone 14 Pro 393×852 等比手机壳，同源 iframe 注入安全区模拟（顶59/底34px），还原灵动岛/状态栏/Home条，自动清 SW 缓存+服务器自愈 |
 
 ## 本地预览（开发调试）
@@ -67,6 +70,13 @@
 ## 🚨 版本推送 SOP（新会话必读，按此执行勿再摸索）
 
 **📊 GitHub 远程 = 唯一进度真相源（2026-11-24 用户指定）**：本仓库由多台机器上的多个 AI 共同维护，所有进度统一上传 GitHub `main`。本地文件、本地 git log、本地 AGENTS.md 都随时可能落后（例：2026-11-30 本机停在 v91，远程已 V1.20，文件数也从 11 个变成 17 个）。**判断"现在做到哪了"只看远程，不看本地。**
+
+**✋ 并行协作规则（两个 AI 共同维护，2026-11-30 用户指定）**：
+- **推送前 guard**：再查一次你要推的每个文件的远程 blob（`gh api repos/hejunhao12366/hejunhao0512.github.io/contents/<文件>?ref=main --jq .sha`），必须等于你拉下来时的版本；变了就重拉合并，**不要用本地旧副本覆盖对方改动**。REST 推送脚本以远程 HEAD 为父节点，只能防"丢对方的 commit"，防不了"用旧内容覆盖同一个文件"——这一步必须手动做。
+- **只推自己改的文件**；commit message 第一行写清做了什么（对方靠它和变更日志理解进度）；每次改动在「最近变更日志」加一行。
+- **对方可能正在连续推送**：用户说"他在弄"时只读不写；远程 HEAD 几分钟内连续变化时也先等。远程版本号/文件数和本地不一样是常态，先对齐再动手。
+- 分工以用户指令为准；对方刚推的功能不要擅自重做或回滚，有异议先问用户。
+- 本机路径（`D:\桌面\项目\记账软件`）、`gh.exe` 位置、`D:\tmp\` 都是各自机器的本地环境，对方机器不同。
 
 1. **每次开工第一步（不只是改代码前）**：查远程版本 + 远程 HEAD，远程 > 本地就把远程文件拉下来对齐，再动手：
    ```bash
@@ -162,7 +172,7 @@ pen（画笔）、rectangle、circle、line（直线）、arrow、text、select�
 
 | 日期 | Commit | 内容 |
 |------|--------|------|
-| 2026-11-30 | `—` | **AGENTS.md：确立「GitHub 远程 = 唯一进度真相源」**（用户指定，纯文档变更无代码）：多机多 AI 并行维护后本地严重落后（本机停在 v91，远程已 V1.20，文件数 11→17）。SOP 开头改为「GitHub 远程 = 唯一进度真相源」，第 1 步改为「每次开工先对齐远程」并给出 gh api 命令（匿名 curl 连查会 403）、全量下载 + `git hash-object --no-filters` 校验、按远程目录清单对齐。本机已同步到 V1.20（17/17 blob 一致）。顺手修正两处过时描述：「HTML asset 版本 ?v=114」实为 120；SOP 第 5 步「AGENTS.md 写入需批准弹窗」与修改规则第 6 条矛盾，改为无需批准 |
+| 2026-11-30 | `—` | **AGENTS.md：确立「GitHub 远程 = 唯一进度真相源」**（用户指定，纯文档变更无代码）：多机多 AI 并行维护后本地严重落后（本机停在 v91，远程已 V1.20，文件数 11→17）。SOP 开头改为「GitHub 远程 = 唯一进度真相源」，第 1 步改为「每次开工先对齐远程」并给出 gh api 命令（匿名 curl 连查会 403）、全量下载 + `git hash-object --no-filters` 校验、按远程目录清单对齐。本机已同步到 V1.20（17/17 blob 一致）。顺手修正两处过时描述：「HTML asset 版本 ?v=114」实为 120；SOP 第 5 步「AGENTS.md 写入需批准弹窗」与修改规则第 6 条矛盾，改为无需批准。同日追加（用户指定"两个 AI 共同维护"）：①新增「并行协作规则」（推送前逐文件 blob guard、只推自己改的文件、对方在动时只读、分工以用户为准）②技术栈/文件结构对齐到 V1.20 实际——云同步 Gist→Supabase（V1.14，邮箱登录 + `ledger_data` 表 + RLS，项目在用户账号下不可重建）、浅色/深色双主题默认浅色（v95/v96）、CDN 变两个（+supabase-js）、文件表补 6 个图标文件（4 个被引用，3 个为旧版源） |
 | 2026-11-29 | `79c3ac6` | **编辑网址弹窗清理 + 图标获取增强（V1.20）**：用户反馈编辑弹窗丑、平板上输入文字黑色看不清。根因：弹窗借用 repay 的玻璃拟态（--glass 半透明+模糊），浅色下透出深色遮罩成脏灰，输入框字色随主题变黑压在脏灰上。修法（.link-modal 专属覆盖，还款弹窗不动）：实色 var(--card) 面、去模糊、四角圆角 22px 浮起卡、补内边距、标签左对齐加粗、输入框中性灰底+双主题边框。图标获取：候选链 3→6（加 precomposed/favicon.png/favicon.svg，favicon.ico 的 min 16→1），probeIcon 加 referrerPolicy=no-referrer 绕防盗链。注意：良心云控制台域名（xn--9kqz23b19z.com）根目录图标经实测全 404，该站大概率仍抓不到（站方未放根图标+备用 Google 源平板直连不通），属站点问题。线上确认 SW v120 |
 | 2026-11-29 | `8c1853c` | **布局全部回滚（V1.19）**：用户明确否掉整个质感包的视觉改动（「布局也全部改回原来那样子」）。index/styles/app 三文件直接取 V1.15 提交（668ba15）原样恢复：卡片顺序、--gap 14px、卡片 padding 20px、原数字字号、原动效（V1.11 套）全部回归；V1.16 的重排/留白/大数字/层叠/六项新动效与 V1.17/V1.18 的倒计时折腾一并撤销。唯一保留的新东西是布局版本门（LAYOUT_KEY 升 v3 + LAYOUT_VER=3 门控），防止今晚保存过的 v2 顺序把旧布局又顶回来；整理模式（V1.15 功能）保留。线上确认 SW v119、--gap 14px、原卡片顺序 |
 | 2026-11-29 | `89084dd` | **倒计时恢复原布局（V1.18）**：用户否掉层叠片（V1.16 压字、V1.17 留白口袋也不满意），明确要求改回原来那样子。倒计时卡移回高亮块下方恢复整条卡（原 CSS 规则未动、自动生效），删除 V1.16/V1.17 的层叠相关覆盖（highlight 定位/留白、chip absolute/字号）；大数字主导（50–68px）保留——那是质感包里他点头的部分。线上确认 SW v118、倒计时位置与 chip 规则清零 |
