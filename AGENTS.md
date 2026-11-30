@@ -45,7 +45,7 @@
 ## 当前版本
 
 - **PWA 缓存**：`v120`
-- **HTML asset 版本**：`?v=114`（styles.css / app.js / drawing.js）
+- **HTML asset 版本**：`?v=120`（styles.css / app.js / drawing.js）
 - **最新 commit**：`79c3ac6` — 编辑网址弹窗清理 + 图标获取增强（V1.20）
 - **版本号显示规范（2026-11-26 用户指定）**：内部计数仍是整数（105），对用户显示一律写成 `V主.次` —— 主 = 百位、次 = 后两位补零，如 104 → V1.04、105 → V1.05；设置页版本 tag 已按此格式输出，后续 changelog 与对用户汇报也用此格式。
 
@@ -66,13 +66,24 @@
 
 ## 🚨 版本推送 SOP（新会话必读，按此执行勿再摸索）
 
-**双对话并行警告**：GLM/DeepSeek 两个会话同时维护本仓库，远程可能领先本地 commit。
+**📊 GitHub 远程 = 唯一进度真相源（2026-11-24 用户指定）**：本仓库由多台机器上的多个 AI 共同维护，所有进度统一上传 GitHub `main`。本地文件、本地 git log、本地 AGENTS.md 都随时可能落后（例：2026-11-30 本机停在 v91，远程已 V1.20，文件数也从 11 个变成 17 个）。**判断"现在做到哪了"只看远程，不看本地。**
 
-1. **改代码前**：先查远程版本，以远程为准：
+1. **每次开工第一步（不只是改代码前）**：查远程版本 + 远程 HEAD，远程 > 本地就把远程文件拉下来对齐，再动手：
+   ```bash
+   # 远程 SW 版本（推荐 gh api：已登录、不受匿名限流；匿名 curl 连查几次就会 403）
+   gh api -H "Accept: application/vnd.github.raw" "repos/hejunhao12366/hejunhao0512.github.io/contents/service-worker.js?ref=main" | grep cacheName
+   # 远程 HEAD + 最近提交
+   gh api repos/hejunhao12366/hejunhao0512.github.io/git/ref/heads/main --jq '.object.sha[:7]'
+   gh api "repos/hejunhao12366/hejunhao0512.github.io/commits?sha=main&per_page=5" --jq '.[] | "\(.sha[:7])  \(.commit.message | split("\n")[0])"'
+   # 全量对齐：以远程目录清单为准（文件数会变，不要只对齐记忆里的旧列表）→ 逐个下载覆盖本地 → blob SHA 校验
+   gh api "repos/hejunhao12366/hejunhao0512.github.io/contents/?ref=main" --jq '.[] | select(.type=="file") | "\(.sha) \(.name)"'
+   # 每个文件：gh api -H "Accept: application/vnd.github.raw" "repos/hejunhao12366/hejunhao0512.github.io/contents/<文件>?ref=main" > <文件>
+   #           git hash-object --no-filters <文件>   # 必须等于清单里的 sha
+   ```
+   兜底（没有 gh 时）：
    ```bash
    curl -s "https://api.github.com/repos/hejunhao12366/hejunhao0512.github.io/contents/service-worker.js?ref=main" | python -c "import json,sys,base64;print(base64.b64decode(json.load(sys.stdin)['content']).decode())" | grep cacheName
    ```
-   若远程版本 > 本地：先拉远程文件对齐（`curl ... contents/<文件>?ref=main` 逐个对比覆盖本地），再开始改。
 2. **bump 版本必须是独立命令，禁止与验证 && 串联**：
    ```bash
    # ✅ 正确：分开执行，各自确认输出
@@ -87,7 +98,7 @@
    curl -s "https://hejunhao12366.github.io/hejunhao0512.github.io/service-worker.js" | grep -o "mobile-ledger-v[0-9]*"
    ```
    显示新版本号才算推送完成。
-5. **更新 AGENTS.md「当前版本」+ 变更日志**，并推送（AGENTS.md 写入需用户批准弹窗，批准后正常推）。
+5. **更新 AGENTS.md「当前版本」+ 变更日志**，并推送（AGENTS.md 写入无需批准，见修改规则第 6 条）。
 6. **告知用户刷新方式**：设置页底部「当前版本」是诊断入口；旧缓存需 iOS Safari 清除历史记录与网站数据；SW 更新需完全关闭 App 重开（首开下载、二开激活）。
 
 ## iOS Safari 已知坑（务必避免）
@@ -151,6 +162,7 @@ pen（画笔）、rectangle、circle、line（直线）、arrow、text、select�
 
 | 日期 | Commit | 内容 |
 |------|--------|------|
+| 2026-11-30 | `—` | **AGENTS.md：确立「GitHub 远程 = 唯一进度真相源」**（用户指定，纯文档变更无代码）：多机多 AI 并行维护后本地严重落后（本机停在 v91，远程已 V1.20，文件数 11→17）。SOP 开头改为「GitHub 远程 = 唯一进度真相源」，第 1 步改为「每次开工先对齐远程」并给出 gh api 命令（匿名 curl 连查会 403）、全量下载 + `git hash-object --no-filters` 校验、按远程目录清单对齐。本机已同步到 V1.20（17/17 blob 一致）。顺手修正两处过时描述：「HTML asset 版本 ?v=114」实为 120；SOP 第 5 步「AGENTS.md 写入需批准弹窗」与修改规则第 6 条矛盾，改为无需批准 |
 | 2026-11-29 | `79c3ac6` | **编辑网址弹窗清理 + 图标获取增强（V1.20）**：用户反馈编辑弹窗丑、平板上输入文字黑色看不清。根因：弹窗借用 repay 的玻璃拟态（--glass 半透明+模糊），浅色下透出深色遮罩成脏灰，输入框字色随主题变黑压在脏灰上。修法（.link-modal 专属覆盖，还款弹窗不动）：实色 var(--card) 面、去模糊、四角圆角 22px 浮起卡、补内边距、标签左对齐加粗、输入框中性灰底+双主题边框。图标获取：候选链 3→6（加 precomposed/favicon.png/favicon.svg，favicon.ico 的 min 16→1），probeIcon 加 referrerPolicy=no-referrer 绕防盗链。注意：良心云控制台域名（xn--9kqz23b19z.com）根目录图标经实测全 404，该站大概率仍抓不到（站方未放根图标+备用 Google 源平板直连不通），属站点问题。线上确认 SW v120 |
 | 2026-11-29 | `8c1853c` | **布局全部回滚（V1.19）**：用户明确否掉整个质感包的视觉改动（「布局也全部改回原来那样子」）。index/styles/app 三文件直接取 V1.15 提交（668ba15）原样恢复：卡片顺序、--gap 14px、卡片 padding 20px、原数字字号、原动效（V1.11 套）全部回归；V1.16 的重排/留白/大数字/层叠/六项新动效与 V1.17/V1.18 的倒计时折腾一并撤销。唯一保留的新东西是布局版本门（LAYOUT_KEY 升 v3 + LAYOUT_VER=3 门控），防止今晚保存过的 v2 顺序把旧布局又顶回来；整理模式（V1.15 功能）保留。线上确认 SW v119、--gap 14px、原卡片顺序 |
 | 2026-11-29 | `89084dd` | **倒计时恢复原布局（V1.18）**：用户否掉层叠片（V1.16 压字、V1.17 留白口袋也不满意），明确要求改回原来那样子。倒计时卡移回高亮块下方恢复整条卡（原 CSS 规则未动、自动生效），删除 V1.16/V1.17 的层叠相关覆盖（highlight 定位/留白、chip absolute/字号）；大数字主导（50–68px）保留——那是质感包里他点头的部分。线上确认 SW v118、倒计时位置与 chip 规则清零 |
