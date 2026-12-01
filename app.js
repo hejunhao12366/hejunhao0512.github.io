@@ -2141,7 +2141,7 @@ function applyTheme(mode, rerender = true) {
   themeMode = mode === "dark" ? "dark" : "light";
   document.documentElement.dataset.theme = themeMode;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", themeMode === "dark" ? "#0C1210" : "#F7FAF8");
+  if (meta) meta.setAttribute("content", themeMode === "dark" ? "#101211" : "#F7FAF8");
   try { localStorage.setItem("mobile-ledger-theme-v1", themeMode); } catch (e) {}
   document.querySelectorAll(".theme-opt").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.themeOpt === themeMode);

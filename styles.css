@@ -2494,12 +2494,12 @@ body[data-mode="holiday"] .school-only { display: none; }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0C1210;
-  --bg-2: #131B17;
-  --card: #182420;
-  --card-hover: #182420;
-  --card-solid: #182420;
-  --card-elevated: #1F2E27;
+  --bg: #101211;
+  --bg-2: #161817;
+  --card: #1C201E;
+  --card-hover: #1C201E;
+  --card-solid: #1C201E;
+  --card-elevated: #262A28;
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.18);
   --divider: rgba(255, 255, 255, 0.07);
@@ -2507,13 +2507,13 @@ body[data-mode="holiday"] .school-only { display: none; }
   --text-2: #C4D4CB;
   --muted: #8FA398;
   --muted-2: #5F7268;
-  --mint: #3ED598;
-  --mint-soft: rgba(62, 213, 152, 0.16);
-  --mint-glow: rgba(62, 213, 152, 0.10);
-  --blue: #3ED598;
-  --blue-soft: rgba(62, 213, 152, 0.16);
-  --purple: #2FBF9B;
-  --purple-soft: rgba(47, 191, 155, 0.18);
+  --mint: #34C98B;
+  --mint-soft: rgba(52, 201, 139, 0.16);
+  --mint-glow: rgba(52, 201, 139, 0.10);
+  --blue: #34C98B;
+  --blue-soft: rgba(52, 201, 139, 0.16);
+  --purple: #A78BDB;
+  --purple-soft: rgba(167, 139, 219, 0.18);
   --red: #FF6B64;
   --red-soft: rgba(255, 107, 100, 0.18);
   --yellow: #FFB340;
@@ -2521,8 +2521,8 @@ body[data-mode="holiday"] .school-only { display: none; }
   --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.4);
   --shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 10px 34px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 24px rgba(62, 213, 152, 0.18);
-  --drawing-toolbar-bg: rgba(24, 36, 32, 0.92);
+  --shadow-glow: 0 0 24px rgba(52, 201, 139, 0.18);
+  --drawing-toolbar-bg: rgba(28, 32, 30, 0.92);
   --drawing-tool-btn: rgba(255, 255, 255, 0.08);
   --drawing-tool-btn-hover: rgba(255, 255, 255, 0.15);
 }
@@ -2848,3 +2848,7 @@ body.organizing .app-view.organizing .app-card {
 .recent-delta.up { color: var(--mint); }
 .recent-delta.down { color: var(--red); }
 .recent-delta.flat { color: var(--muted); }
+
+/* ── Mint Finance 2.0 · dark restraint: data numbers in white, green kept for accents ── */
+[data-theme="dark"] .balance-card .tag { color: var(--text); }
+[data-theme="dark"] .total-strip .tag { color: var(--text); }

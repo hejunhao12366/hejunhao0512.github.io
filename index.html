@@ -10,7 +10,7 @@
       try {
         if (localStorage.getItem("mobile-ledger-theme-v1") === "dark") {
           document.documentElement.dataset.theme = "dark";
-          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0C1210");
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#101211");
         }
       } catch (e) {}
     </script>
@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=124" />
+    <link rel="stylesheet" href="./styles.css?v=125" />
   </head>
   <body data-mode="school">
     <main class="app-shell">
@@ -410,8 +410,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=124"></script>
-    <script src="./drawing.js?v=124"></script>
+    <script src="./app.js?v=125"></script>
+    <script src="./drawing.js?v=125"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first
