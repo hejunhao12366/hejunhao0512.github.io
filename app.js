@@ -1093,11 +1093,38 @@ function renderHomeRecent() {
   }).join("");
 }
 
+function renderMonthStats(records) {
+  const wrap = $("#monthStats");
+  if (!wrap) return;
+  const ym = getLocalDateStr(new Date()).slice(0, 7);
+  const monthRecords = records.filter((r) => r.date.startsWith(ym));
+  if (!monthRecords.length) {
+    wrap.innerHTML = `<div class="empty-state">本月还没有记录。今晚保存一条，这里会汇总本月的变化。</div>`;
+    return;
+  }
+  const latest = monthRecords[0];
+  const earliest = monthRecords[monthRecords.length - 1];
+  const change = Math.round((Number(latest.totalBalance || 0) - Number(earliest.totalBalance || 0)) * 100) / 100;
+  const avgDaily = monthRecords.reduce((sum, r) => sum + Number(r.dailyCanUse || 0), 0) / monthRecords.length;
+  const changeHtml = monthRecords.length < 2
+    ? `<div class="stat-value">—</div>`
+    : change > 0
+      ? `<div class="stat-value up">+${fmtMoney(change)}</div>`
+      : change < 0
+        ? `<div class="stat-value down">-${fmtMoney(-change)}</div>`
+        : `<div class="stat-value">持平</div>`;
+  wrap.innerHTML = `
+    <div class="stat-cell"><div class="stat-value">${monthRecords.length}</div><div class="stat-label">记录天数</div></div>
+    <div class="stat-cell">${changeHtml}<div class="stat-label">本月余额变化</div></div>
+    <div class="stat-cell"><div class="stat-value">${fmtMoney(avgDaily)}</div><div class="stat-label">平均每日可用</div></div>`;
+}
+
 function renderDailyRecords() {
   const recordsList = $("#dailyRecordsList");
   if (!recordsList) return;
 
   const records = state.dailyRecords.slice().sort((a, b) => b.date.localeCompare(a.date));
+  renderMonthStats(records);
   $("#recordSummary").innerHTML = records.length
     ? `<span class="tag mint">${records.length}</span><span>条记录</span><span class="tag purple">最新 ${money(records[0].totalBalance)}</span>`
     : `<span>还没有保存记录</span>`;

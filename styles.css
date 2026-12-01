@@ -2852,3 +2852,13 @@ body.organizing .app-view.organizing .app-card {
 /* ── Mint Finance 2.0 · dark restraint: data numbers in white, green kept for accents ── */
 [data-theme="dark"] .balance-card .tag { color: var(--text); }
 [data-theme="dark"] .total-strip .tag { color: var(--text); }
+
+/* ── Mint Finance 2.0 · stage 3 stats overview ── */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 12px; }
+.stat-cell { background: rgba(0, 0, 0, 0.04); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 8px; text-align: center; }
+[data-theme="dark"] .stat-cell { background: rgba(255, 255, 255, 0.05); }
+.stat-value { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; overflow: hidden; }
+.stat-value.up { color: var(--mint); }
+.stat-value.down { color: var(--red); }
+.stat-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.stats-grid .empty-state { grid-column: 1 / -1; }
