@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=131" />
+    <link rel="stylesheet" href="./styles.css?v=132" />
   </head>
   <body data-mode="school">
     <main class="app-shell">
@@ -126,7 +126,7 @@
       </div>
 
       <div id="debtView" class="app-view">
-        <section class="summary-section app-card hero-card" data-card-key="debt" aria-labelledby="debtTitle">
+        <section class="summary-section app-card hero-card debt-hero" data-card-key="debt" aria-labelledby="debtTitle">
           <div class="section-kicker">欠款总览</div>
           <div class="debt-title-row">
             <h1 id="debtTitle">总欠</h1>
@@ -424,8 +424,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=131"></script>
-    <script src="./drawing.js?v=131"></script>
+    <script src="./app.js?v=132"></script>
+    <script src="./drawing.js?v=132"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first

@@ -2883,3 +2883,23 @@ body.organizing .app-view.organizing .app-card {
 .savings-target .editable-value { color: var(--text-2); font-weight: 600; }
 .savings-left { color: var(--text-2); font-size: 13px; margin-top: 6px; }
 .savings-left b { color: var(--text); }
+
+/* ── Mint Finance 2.0 · debt hero (Ditch reference: deep green header card) ── */
+.debt-hero { background: #1B7A55; border-color: transparent; }
+.debt-hero .section-kicker { color: rgba(255, 255, 255, 0.72); }
+.debt-hero h1 { color: #fff; }
+.debt-hero .privacy-eye { color: #fff; }
+.debt-hero .formula-label { color: rgba(255, 255, 255, 0.8); }
+.debt-hero .formula-item-label { color: rgba(255, 255, 255, 0.85); }
+.debt-hero .formula-op { color: rgba(255, 255, 255, 0.7); }
+.debt-hero .formula-main { color: #fff; }
+.debt-hero .tag { color: #fff; }
+.debt-hero #debtFormula .formula-main .tag:last-child { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; }
+.debt-hero .debt-manage-bar { border-top-color: rgba(255, 255, 255, 0.25); }
+.debt-hero .debt-manage-bar button { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); color: #fff; }
+.debt-hero .debt-chip-x { color: rgba(255, 255, 255, 0.75); }
+.debt-hero .repay-progress-label { color: rgba(255, 255, 255, 0.88); }
+.debt-hero .repay-progress-bar { background: rgba(255, 255, 255, 0.25); }
+.debt-hero .repay-progress-fill { background: #fff; }
+.debt-hero .repay-progress-amounts { color: rgba(255, 255, 255, 0.8); }
+.debt-hero .repay-plan-btn { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.35); color: #fff; }
