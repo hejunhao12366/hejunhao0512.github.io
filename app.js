@@ -2877,10 +2877,10 @@ function renderTasksView() {
     const end = new Date(stage.targetDate + "T00:00:00");
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const days = Math.round((end - today) / 86400000);
-    stageDateEl.textContent = `📅 ${stage.targetDate}`;
+    stageDateEl.textContent = stage.targetDate;
     stageDateTip.textContent = days > 0 ? `剩 ${days} 天` : days === 0 ? "就是今天" : `已过 ${-days} 天`;
   } else {
-    stageDateEl.textContent = "📅 设目标日期";
+    stageDateEl.textContent = "设目标日期";
     stageDateTip.textContent = "";
   }
   const statusEl = document.getElementById("tasksStageStatus");
