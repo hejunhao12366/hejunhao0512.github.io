@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=126" />
+    <link rel="stylesheet" href="./styles.css?v=127" />
   </head>
   <body data-mode="school">
     <main class="app-shell">
@@ -144,7 +144,8 @@
             <div class="repay-progress-bar">
               <div class="repay-progress-fill" id="repayProgressFill"></div>
             </div>
-            <button class="repay-plan-btn" type="button" onclick="openRepayPlanModal()">📅 还款计划</button>
+            <div class="repay-progress-amounts" id="repayProgressAmounts"></div>
+            <button class="repay-plan-btn" type="button" onclick="openRepayPlanModal()">还款计划</button>
           </div>
         </section>
 
@@ -411,8 +412,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=126"></script>
-    <script src="./drawing.js?v=126"></script>
+    <script src="./app.js?v=127"></script>
+    <script src="./drawing.js?v=127"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first

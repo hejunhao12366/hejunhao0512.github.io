@@ -260,6 +260,8 @@ function renderDebt() {
   const pct = $("#repayProgressPercent");
   if (fill) fill.style.width = percent + "%";
   if (pct) pct.textContent = percent + "%";
+  const amounts = $("#repayProgressAmounts");
+  if (amounts) amounts.textContent = totalPlan > 0 ? `已还 ${fmtMoney(totalPaid)} · 共 ${fmtMoney(totalPlan)}` : "还没有还款计划，点下面按钮添加";
 
   renderDebtManage();
 }
