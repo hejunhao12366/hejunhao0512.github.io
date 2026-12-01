@@ -1246,16 +1246,22 @@ function renderSyncSettings() {
   if (!status) return;
   const loggedOut = $("#authLoggedOut");
   const loggedIn = $("#authLoggedIn");
+  const headName = $("#accountHeadName");
+  const headSub = $("#accountHeadSub");
   if (sbUser) {
     if (loggedOut) loggedOut.style.display = "none";
     if (loggedIn) loggedIn.style.display = "";
     const emailEl = $("#accountEmailText");
     if (emailEl) emailEl.textContent = sbUser.email || "";
+    if (headName) headName.textContent = sbUser.email || "已登录";
+    if (headSub) headSub.textContent = "账号同步 · 已登录";
     status.textContent = `本机 ${formatSyncTime(state.sync.updatedAt)}`;
     status.classList.add("connected");
   } else {
     if (loggedOut) loggedOut.style.display = "";
     if (loggedIn) loggedIn.style.display = "none";
+    if (headName) headName.textContent = "未登录";
+    if (headSub) headSub.textContent = "登录后，数据自动同步到云端";
     status.textContent = "未登录";
     status.classList.remove("connected");
   }
@@ -1975,6 +1981,13 @@ function importBackupFile(file) {
 }
 
 $("#exportBackupBtn")?.addEventListener("click", exportBackup);
+$("#accountCard")?.addEventListener("click", () => {
+  $("#syncExpand")?.classList.add("open");
+  document.querySelector('[data-card-key="settingsGroup"]')?.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("#syncRowToggle")?.addEventListener("click", () => {
+  $("#syncExpand")?.classList.toggle("open");
+});
 $("#importBackupBtn")?.addEventListener("click", () => $("#importBackupInput")?.click());
 $("#importBackupInput")?.addEventListener("change", (e) => {
   const f = e.target.files?.[0];

@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=133" />
+    <link rel="stylesheet" href="./styles.css?v=134" />
   </head>
   <body data-mode="school">
     <main class="app-shell">
@@ -125,6 +125,17 @@
 
       </div>
 
+
+<section class="app-card links-hero" data-card-key="linksHero">
+          <div class="section-kicker">快捷入口</div>
+          <h1>网址导航</h1>
+          <p class="settings-copy">像手机桌面一样，点图标直接跳转网站。长按拖动可给图标排序，点「+」添加你的常用网址。</p>
+        </section>
+
+<section class="app-card links-card" data-card-key="linksMain">
+          <div id="linksGrid" class="links-grid"></div>
+        </section>
+
       <div id="debtView" class="app-view">
         <section class="summary-section app-card hero-card debt-hero" data-card-key="debt" aria-labelledby="debtTitle">
           <div class="section-kicker">欠款总览</div>
@@ -215,50 +226,39 @@
       </div>
 
       <div id="linksView" class="app-view">
-        <section class="app-card links-hero" data-card-key="linksHero">
-          <div class="section-kicker">快捷入口</div>
-          <h1>网址导航</h1>
-          <p class="settings-copy">像手机桌面一样，点图标直接跳转网站。长按拖动可给图标排序，点「+」添加你的常用网址。</p>
-        </section>
+        <h1 class="view-title">我的</h1>
 
-        <section class="app-card links-card" data-card-key="linksMain">
-          <div id="linksGrid" class="links-grid"></div>
-        </section>
-
-        <section class="app-card settings-hero" data-card-key="setHero">
-          <div class="set-profile">
-            <span class="set-icon big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h12A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-12A2.5 2.5 0 0 1 3 16.5v-9z"/><circle cx="16.6" cy="13.2" r="1.2" fill="currentColor" stroke="none"/></svg></span>
-            <div>
-              <div class="section-kicker">设置</div>
-              <h1>数据中心</h1>
-            </div>
+        <section class="app-card account-card" data-card-key="setHero" id="accountCard">
+          <span class="account-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg></span>
+          <div class="account-meta">
+            <div class="account-name" id="accountHeadName">未登录</div>
+            <div class="account-sub" id="accountHeadSub">登录后，数据自动同步到云端</div>
           </div>
-          <p class="settings-copy">输入、备注和同步都集中在这里。计算页只看结果，会更清爽一点。</p>
-          <p class="settings-version" id="appVersionTag" style="font-size:12px;color:var(--muted-2);margin-top:8px;">版本检查中…</p>
+          <span class="set-chevron">›</span>
         </section>
 
-        <section class="app-card settings-card" data-card-key="mode">
-          <div class="section-header set-row-head">
-            <span class="set-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="10" rx="5"/><circle cx="15.5" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg></span>
-            <h2>模式</h2>
-            <div class="mode-switch" id="modeSwitch">
+        <section class="app-card settings-group" data-card-key="settingsGroup">
+          <div class="set-row">
+            <div class="set-row-head2">
+              <span class="set-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="10" rx="5"/><circle cx="15.5" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg></span>
+              <span class="set-row-label">模式</span>
+              <div class="mode-switch" id="modeSwitch">
               <button class="mode-opt active" type="button" data-mode="school">在校</button>
               <button class="mode-opt" type="button" data-mode="holiday">假期</button>
             </div>
-          </div>
-          <p class="sync-help" style="margin-top:10px;">在校按每月发生活费日算每天可用，假期按假期结束日期算。放假、开学时来这里切一次就行；外观（浅色/深色）在首页顶部切。</p>
-        </section>
-
-        <section class="app-card settings-card sync-card" data-card-key="sync">
-          <div class="sync-head set-row-head">
-            <span class="set-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 18.5a4 4 0 1 1 .6-7.95A5.5 5.5 0 0 1 17.8 12 3.8 3.8 0 0 1 17 18.5H6.5z"/></svg></span>
-            <div>
-              <div class="section-kicker">同步助手</div>
-              <h2>账号同步</h2>
             </div>
-            <span id="syncStatus">未登录</span>
+            <p class="sync-help" style="margin-top:10px;">在校按每月发生活费日算每天可用，假期按假期结束日期算。放假、开学时来这里切一次就行；外观（浅色/深色）在首页顶部切。</p>
           </div>
-          <div id="authLoggedOut">
+
+          <div class="set-row">
+            <button class="set-row-head2" id="syncRowToggle" type="button">
+              <span class="set-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 18.5a4 4 0 1 1 .6-7.95A5.5 5.5 0 0 1 17.8 12 3.8 3.8 0 0 1 17 18.5H6.5z"/></svg></span>
+              <span class="set-row-label">账号同步</span>
+              <span id="syncStatus">未登录</span>
+              <span class="set-chevron">›</span>
+            </button>
+            <div class="set-expand open" id="syncExpand">
+<div id="authLoggedOut">
             <p class="sync-help">用邮箱注册一个账号，登录后这台设备的账会自动同步到云端；在另一台设备登录同一个账号，账就过来了。</p>
             <div class="sync-login">
               <label>
@@ -297,27 +297,28 @@
               <button id="logoutButton" class="ghost-button" type="button">退出登录</button>
             </div>
           </div>
-        </section>
-
-        <section class="app-card settings-card" data-card-key="backup">
-          <div class="section-header set-row-head">
-            <span class="set-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="5" rx="1"/><path d="M5 9.5v9A1.5 1.5 0 0 0 6.5 20h11A1.5 1.5 0 0 0 19 18.5v-9"/><path d="M10 13.5h4"/></svg></span>
-            <h2>数据备份</h2>
+            </div>
           </div>
-          <p class="sync-help">把全部数据（余额、记录、欠款、任务、网址）存成一个文件，云同步之外多一层保险。导入会覆盖当前数据，导入前会再确认一次。画板内容不在备份里。</p>
-          <div class="backup-actions">
+
+          <div class="set-row">
+            <div class="set-row-head2">
+              <span class="set-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="5" rx="1"/><path d="M5 9.5v9A1.5 1.5 0 0 0 6.5 20h11A1.5 1.5 0 0 0 19 18.5v-9"/><path d="M10 13.5h4"/></svg></span>
+              <span class="set-row-label">数据备份</span>
+            </div>
+            <p class="sync-help">把全部数据（余额、记录、欠款、任务、网址）存成一个文件，云同步之外多一层保险。导入会覆盖当前数据，导入前会再确认一次。画板内容不在备份里。</p>
+            <div class="backup-actions">
             <button class="repay-plan-btn" id="exportBackupBtn" type="button">导出备份</button>
             <button class="repay-plan-btn" id="importBackupBtn" type="button">导入恢复</button>
           </div>
-          <input type="file" id="importBackupInput" accept=".json,application/json" hidden>
-        </section>
-
-        <section class="app-card settings-card" data-card-key="cycle">
-          <div class="section-header set-row-head">
-            <span class="set-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></svg></span>
-            <h2>周期设置</h2>
+            <input type="file" id="importBackupInput" accept=".json,application/json" hidden>
           </div>
-          <form id="debtForm" class="settings-form">
+
+          <div class="set-row">
+            <div class="set-row-head2">
+              <span class="set-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></svg></span>
+              <span class="set-row-label">周期设置</span>
+            </div>
+            <form id="debtForm" class="settings-form">
             <div class="form-group">
               <label class="school-only">
                 每月发生活费日
@@ -330,39 +331,12 @@
             </div>
             <button class="primary wide" type="submit">保存</button>
           </form>
+          </div>
         </section>
+
+        <p class="settings-version" id="appVersionTag" style="font-size:12px;color:var(--muted-2);margin:2px 4px 0;">版本检查中…</p>
       </div>
 
-      <!-- 网址导航：添加/编辑弹窗 -->
-            <div id="linkModalOverlay" class="repay-plan-overlay hidden">
-        <div class="repay-plan-modal link-modal">
-          <h3 id="linkModalTitle">添加网址</h3>
-          <div class="plan-hint">点图标跳转 · 长按图标可编辑/删除</div>
-          <div class="link-form">
-            <label class="link-label" for="linkNameInput">名称</label>
-            <input id="linkNameInput" type="text" placeholder="例如：哔哩哔哩" />
-            <label class="link-label" for="linkUrlInput">网址</label>
-            <input id="linkUrlInput" type="url" placeholder="https://…" />
-            <label class="link-label">网站图标</label>
-            <div class="link-icon-fetch-row">
-              <div class="link-icon-preview" id="linkIconPreview">?</div>
-              <button id="linkFetchIconBtn" class="ghost-button" type="button">获取网站图标</button>
-              <button id="linkClearIconBtn" class="ghost-button hidden" type="button">清除</button>
-            </div>
-            <p class="link-icon-hint" id="linkIconHint">填好网址后点「获取网站图标」，自动抓取该网站的真实图标；抓不到会提示失败，继续用表情/首字。</p>
-            <label class="link-label" for="linkEmojiInput">图标表情</label>
-            <input id="linkEmojiInput" type="text" placeholder="例如：📺（可留空用首字）" maxlength="4" />
-            <div class="link-color-row" id="linkColorRow"></div>
-          </div>
-          <div class="link-modal-actions">
-            <button id="linkDeleteBtn" class="ghost-button danger hidden" type="button">删除</button>
-            <span style="flex:1"></span>
-            <button id="linkSaveBtn" class="primary" type="button">保存</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 任务工作台：阶段 + 任务清单 -->
       <div id="tasksView" class="app-view">
         <section class="app-card tasks-hero" data-card-key="tasksHero">
           <div class="section-kicker">工作台</div>
@@ -433,8 +407,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=133"></script>
-    <script src="./drawing.js?v=133"></script>
+    <script src="./app.js?v=134"></script>
+    <script src="./drawing.js?v=134"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first
