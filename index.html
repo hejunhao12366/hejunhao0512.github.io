@@ -4,13 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>理财</title>
-    <meta name="theme-color" content="#f2f2f7" />
+    <meta name="theme-color" content="#F7FAF8" />
     <script>
       // 外观主题：CSS 加载前先定好，避免深色用户打开闪白（与 app.js 的 applyTheme 同一 key）
       try {
         if (localStorage.getItem("mobile-ledger-theme-v1") === "dark") {
           document.documentElement.dataset.theme = "dark";
-          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#000000");
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0C1210");
         }
       } catch (e) {}
     </script>
@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=121" />
+    <link rel="stylesheet" href="./styles.css?v=122" />
   </head>
   <body data-mode="school">
     <main class="app-shell">
@@ -382,8 +382,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=121"></script>
-    <script src="./drawing.js?v=121"></script>
+    <script src="./app.js?v=122"></script>
+    <script src="./drawing.js?v=122"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first

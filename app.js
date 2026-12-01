@@ -720,7 +720,7 @@ function renderForecastChart(forecast, daysLeft, badgeClass) {
   const yFor = (v) => PAD_T + plotH - (v / maxV) * plotH;
   const zeroY = yFor(0);
 
-  const projColor = badgeClass === "forecast-danger" ? "#ff3b30" : badgeClass === "forecast-warn" ? "#ff9500" : "#34c759";
+  const projColor = badgeClass === "forecast-danger" ? "#E35D5B" : badgeClass === "forecast-warn" ? "#F09A26" : "#36B98A";
   const targetLabel = state.mode === "holiday" ? "假期结束" : "发钱日";
 
   let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
@@ -742,8 +742,8 @@ function renderForecastChart(forecast, daysLeft, badgeClass) {
   // 发钱日竖线（紫）
   const paydayDate = addDays(today, daysLeft);
   const paydayX = xFor(paydayDate);
-  svg += `<line x1="${paydayX.toFixed(1)}" y1="${PAD_T}" x2="${paydayX.toFixed(1)}" y2="${zeroY.toFixed(1)}" stroke="#af52de" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>`;
-  svg += `<text x="${Math.min(Math.max(paydayX, PAD_L + 24), W - PAD_R - 24).toFixed(1)}" y="${PAD_T - 6}" text-anchor="middle" fill="#af52de" font-size="9.5" font-weight="600">${targetLabel} ${mdLabel(paydayDate)}</text>`;
+  svg += `<line x1="${paydayX.toFixed(1)}" y1="${PAD_T}" x2="${paydayX.toFixed(1)}" y2="${zeroY.toFixed(1)}" stroke="#1F8A70" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>`;
+  svg += `<text x="${Math.min(Math.max(paydayX, PAD_L + 24), W - PAD_R - 24).toFixed(1)}" y="${PAD_T - 6}" text-anchor="middle" fill="#1F8A70" font-size="9.5" font-weight="600">${targetLabel} ${mdLabel(paydayDate)}</text>`;
 
   // 预计花完竖线 + 标签（靠右缘时标签改放线内侧上方，避免与轴尾日期相撞）
   const showRunout = forecast.runway <= horizonDays;
@@ -807,15 +807,15 @@ function renderForecastChart(forecast, daysLeft, badgeClass) {
   }
 
   // 实际平滑曲线 + 数据点
-  svg += `<path d="${linePath}" fill="none" stroke="#007aff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  svg += `<path d="${linePath}" fill="none" stroke="#36B98A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
   pts.forEach((p, i) => {
     const isLast = i === pts.length - 1;
     if (isLast) {
-      svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="#007aff" opacity="0.2"/>`;
-      svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#007aff"/>`;
+      svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="#36B98A" opacity="0.2"/>`;
+      svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#36B98A"/>`;
       svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2" fill="#ffffff"/>`;
     } else {
-      svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="${gridC.dotFill}" stroke="#007aff" stroke-width="2"/>`;
+      svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="${gridC.dotFill}" stroke="#36B98A" stroke-width="2"/>`;
     }
   });
 
@@ -1329,7 +1329,7 @@ function renderTrendChart(records) {
 
   // Determine color based on trend (up=mint, down=red, flat=mint)
   const trend = points[n - 1].value - points[0].value;
-  const lineColor = trend < -0.01 ? "#ff3b30" : "#34c759";
+  const lineColor = trend < -0.01 ? "#E35D5B" : "#36B98A";
   const glowColor = trend < -0.01 ? "rgba(255,59,48,0.30)" : "rgba(52,199,89,0.30)";
 
   let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
@@ -2096,7 +2096,7 @@ function applyTheme(mode, rerender = true) {
   themeMode = mode === "dark" ? "dark" : "light";
   document.documentElement.dataset.theme = themeMode;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", themeMode === "dark" ? "#000000" : "#f2f2f7");
+  if (meta) meta.setAttribute("content", themeMode === "dark" ? "#0C1210" : "#F7FAF8");
   try { localStorage.setItem("mobile-ledger-theme-v1", themeMode); } catch (e) {}
   document.querySelectorAll(".theme-opt").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.themeOpt === themeMode);
@@ -2193,9 +2193,9 @@ const DEFAULT_LINKS = [
 ];
 
 const LINK_COLORS = [
-  "#007aff", "#5ac8fa", "#ff6482", "#ff9500", "#34c759",
-  "#007aff", "#ff9500", "#af52de", "#ff3b30", "#5ac8fa",
-  "#af52de", "#34c759",
+  "#36B98A", "#5ac8fa", "#ff6482", "#F09A26", "#36B98A",
+  "#36B98A", "#F09A26", "#1F8A70", "#E35D5B", "#5ac8fa",
+  "#1F8A70", "#36B98A",
 ];
 
 let navLinks = [];
@@ -2236,7 +2236,7 @@ function renderLinksGrid() {
 
     const icon = document.createElement("div");
     icon.className = "link-icon";
-    icon.style.background = LINK_COLORS[link.color % LINK_COLORS.length] || "#007aff";
+    icon.style.background = LINK_COLORS[link.color % LINK_COLORS.length] || "#36B98A";
     const glyph = (link.emoji && link.emoji.trim()) || (link.name || "?").slice(0, 1);
     if (link.icon) {
       const img = document.createElement("img");
