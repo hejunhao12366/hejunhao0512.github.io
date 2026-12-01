@@ -862,20 +862,14 @@ function renderSavings() {
       <button class="savings-name" type="button" onclick="renameSavingsGoal()" title="点击改名">${escapeHtml(goal.name)}</button>
       <button class="savings-del" type="button" onclick="removeSavingsGoal()" title="删除目标">✕</button>
     </div>
-    <div class="savings-amounts">
-      <span>已存 <span class="tag mint editable-value" data-path="savingsGoal.saved">${fmtMoney(saved)}</span></span>
-      <span>目标 <span class="tag purple editable-value" data-path="savingsGoal.target">${fmtMoney(target)}</span></span>
-      <span>还差 <span class="tag ${left > 0 ? "yellow" : "mint"}">${fmtMoney(left)}</span></span>
+    <div class="repay-progress-bar savings-bar">
+      <div class="repay-progress-fill" style="width: ${percent}%"></div>
     </div>
-    <div class="repay-progress">
-      <div class="repay-progress-label">
-        <span>进度</span>
-        <span>${percent}%</span>
-      </div>
-      <div class="repay-progress-bar">
-        <div class="repay-progress-fill" style="width: ${percent}%"></div>
-      </div>
+    <div class="savings-figures">
+      <span class="savings-saved editable-value" data-path="savingsGoal.saved">${fmtMoney(saved)}</span>
+      <span class="savings-target">目标 <span class="editable-value" data-path="savingsGoal.target">${fmtMoney(target)}</span></span>
     </div>
+    <div class="savings-left">${left > 0 ? `还差 <b>${fmtMoney(left)}</b> · 已完成 ${percent}%` : `已完成 ${percent}%`}</div>
     <div class="note-pill">${left > 0 ? "点金额就能改 · 已存和目标都行" : "🎉 目标达成，钱攒够了！"}</div>
   `;
 }

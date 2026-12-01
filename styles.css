@@ -2869,3 +2869,17 @@ body.organizing .app-view.organizing .app-card {
 /* ── Mint Finance 2.0 · stage 3 backup actions ── */
 .backup-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .backup-actions .repay-plan-btn { margin-top: 0; }
+
+/* ── Mint Finance 2.0 · tasks page flows as one page scroll (no cramped inner scroll) ── */
+#tasksView { height: auto; min-height: 0; }
+#tasksView .tasks-card { flex: none; margin-bottom: var(--gap); }
+#tasksView .tasks-layout { flex: none; overflow: visible; }
+
+/* ── Mint Finance 2.0 · savings goal figures (Goals reference layout) ── */
+.savings-bar { height: 10px; margin: 12px 0 10px; }
+.savings-figures { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.savings-saved { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; color: var(--text); font-variant-numeric: tabular-nums; }
+.savings-target { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.savings-target .editable-value { color: var(--text-2); font-weight: 600; }
+.savings-left { color: var(--text-2); font-size: 13px; margin-top: 6px; }
+.savings-left b { color: var(--text); }
