@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=135" />
+    <link rel="stylesheet" href="./styles.css?v=136" />
   </head>
   <body data-mode="school">
     <main class="app-shell">
@@ -227,6 +227,7 @@
 
       <div id="linksView" class="app-view">
         <h1 class="view-title">我的</h1>
+        <p class="settings-version" id="appVersionTag" style="font-size:12px;color:var(--muted-2);margin:-8px 4px 14px;">版本检查中…</p>
 
         <section class="app-card account-card" data-card-key="setHero" id="accountCard">
           <span class="account-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg></span>
@@ -334,7 +335,6 @@
           </div>
         </section>
 
-        <p class="settings-version" id="appVersionTag" style="font-size:12px;color:var(--muted-2);margin:2px 4px 0;">版本检查中…</p>
       </div>
 
       <div id="tasksView" class="app-view">
@@ -407,8 +407,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=135"></script>
-    <script src="./drawing.js?v=135"></script>
+    <script src="./app.js?v=136"></script>
+    <script src="./drawing.js?v=136"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first
