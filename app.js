@@ -561,11 +561,11 @@ function renderDaily() {
 
   if (isHoliday) {
     $("#dailyKicker").textContent = "假期";
-    $("#dailyTitle").textContent = "每天可用";
+    $("#dailyTitle").textContent = "我的生活费";
     $("#daysLabel").textContent = "假期剩余";
   } else {
     $("#dailyKicker").textContent = "今天";
-    $("#dailyTitle").textContent = "每天可用";
+    $("#dailyTitle").textContent = "我的生活费";
     $("#daysLabel").textContent = "距发生活费";
   }
 
