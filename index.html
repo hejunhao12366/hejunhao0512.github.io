@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=129" />
+    <link rel="stylesheet" href="./styles.css?v=130" />
   </head>
   <body data-mode="school">
     <main class="app-shell">
@@ -292,6 +292,18 @@
           </div>
         </section>
 
+        <section class="app-card settings-card" data-card-key="backup">
+          <div class="section-header">
+            <h2>数据备份</h2>
+          </div>
+          <p class="sync-help">把全部数据（余额、记录、欠款、任务、网址）存成一个文件，云同步之外多一层保险。导入会覆盖当前数据，导入前会再确认一次。画板内容不在备份里。</p>
+          <div class="backup-actions">
+            <button class="repay-plan-btn" id="exportBackupBtn" type="button">导出备份</button>
+            <button class="repay-plan-btn" id="importBackupBtn" type="button">导入恢复</button>
+          </div>
+          <input type="file" id="importBackupInput" accept=".json,application/json" hidden>
+        </section>
+
         <section class="app-card settings-card" data-card-key="cycle">
           <div class="section-header">
             <h2>周期设置</h2>
@@ -412,8 +424,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=129"></script>
-    <script src="./drawing.js?v=129"></script>
+    <script src="./app.js?v=130"></script>
+    <script src="./drawing.js?v=130"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first

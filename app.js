@@ -1941,6 +1941,53 @@ function applyCloudState(cloudState, rawCloud) {
   renderAll();
 }
 
+function exportBackup() {
+  const payload = {
+    app: "mobile-ledger",
+    kind: "backup",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    bundle: exportCloudState(),
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `licai-backup-${getLocalDateStr(new Date())}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+function importBackupFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    let bundle = null;
+    try {
+      const parsed = JSON.parse(String(reader.result || ""));
+      if (parsed && parsed.app === "mobile-ledger" && parsed.bundle && typeof parsed.bundle === "object") bundle = parsed.bundle;
+      else if (parsed && typeof parsed === "object" && (parsed.balances || parsed.dailyRecords)) bundle = parsed;
+    } catch (e) {}
+    if (!bundle) { alert("这个文件不是有效的备份文件。"); return; }
+    if (!window.confirm("导入会覆盖当前全部数据（余额、记录、欠款、任务、网址），确定恢复这份备份吗？")) return;
+    applyCloudState(bundle, bundle);
+    state.sync.updatedAt = Date.now();
+    try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch (e) {}
+    queueCloudUpload();
+    alert("备份已恢复。");
+  };
+  reader.readAsText(file);
+}
+
+$("#exportBackupBtn")?.addEventListener("click", exportBackup);
+$("#importBackupBtn")?.addEventListener("click", () => $("#importBackupInput")?.click());
+$("#importBackupInput")?.addEventListener("change", (e) => {
+  const f = e.target.files?.[0];
+  e.target.value = "";
+  if (f) importBackupFile(f);
+});
+
 function queueCloudUpload() {
   if (applyingCloudState || !canUseCloud()) return;
   window.clearTimeout(syncTimer);

@@ -2865,3 +2865,7 @@ body.organizing .app-view.organizing .app-card {
 
 /* ── Mint Finance 2.0 · stage 3 debt progress amounts ── */
 .repay-progress-amounts { font-size: 12px; color: var(--muted); margin-top: 8px; font-variant-numeric: tabular-nums; }
+
+/* ── Mint Finance 2.0 · stage 3 backup actions ── */
+.backup-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.backup-actions .repay-plan-btn { margin-top: 0; }
