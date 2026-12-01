@@ -213,6 +213,7 @@ function renderAll() {
   renderDashboard();
   renderForms();
   renderDailyRecords();
+  renderHomeRecent();
   updateHistoryButtons();
 }
 
@@ -1062,6 +1063,36 @@ function autoSaveFromForm(formSelector, sync) {
   });
 }
 
+function renderHomeRecent() {
+  const wrap = $("#homeRecentList");
+  if (!wrap) return;
+  const records = state.dailyRecords.slice().sort((a, b) => b.date.localeCompare(a.date));
+  if (!records.length) {
+    wrap.innerHTML = `<div class="empty-state">还没有记录。今晚填完余额点「保存今日记录」，最近几天的余额变化会显示在这里。</div>`;
+    return;
+  }
+  wrap.innerHTML = records.slice(0, 4).map((r, i) => {
+    const prev = records[i + 1];
+    let delta = "";
+    if (prev) {
+      const d = Math.round((Number(r.totalBalance || 0) - Number(prev.totalBalance || 0)) * 100) / 100;
+      if (d > 0) delta = `<div class="recent-delta up">+${fmtMoney(d)}</div>`;
+      else if (d < 0) delta = `<div class="recent-delta down">-${fmtMoney(-d)}</div>`;
+      else delta = `<div class="recent-delta flat">与昨日持平</div>`;
+    }
+    return `<div class="recent-row">
+      <div>
+        <div class="recent-date">${formatRecordDate(r.date)}</div>
+        <div class="recent-sub">每天可用 ${fmtMoney(r.dailyCanUse)} · ${r.mode === "holiday" ? "假期" : "在校"}</div>
+      </div>
+      <div class="recent-side">
+        <div class="recent-total">${fmtMoney(r.totalBalance)}</div>
+        ${delta}
+      </div>
+    </div>`;
+  }).join("");
+}
+
 function renderDailyRecords() {
   const recordsList = $("#dailyRecordsList");
   if (!recordsList) return;
@@ -1512,6 +1543,20 @@ document.querySelectorAll(".nav-item").forEach((button) => {
     switchView(button.dataset.view);
   });
 });
+
+document.querySelectorAll("[data-goto]").forEach((button) => {
+  button.addEventListener("click", () => {
+    switchView(button.dataset.goto);
+  });
+});
+
+const shortcutSaveBtn = $("#shortcutSaveBtn");
+if (shortcutSaveBtn) {
+  shortcutSaveBtn.addEventListener("click", () => {
+    const saveBtn = $("#saveDailyRecordButton");
+    if (saveBtn) saveBtn.click();
+  });
+}
 
 // ── Trend month navigation ──
 $("#trendMonthPrev")?.addEventListener("click", () => {

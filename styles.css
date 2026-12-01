@@ -2806,3 +2806,45 @@ body.organizing .app-view.organizing .app-card {
 .daily-highlight-unit { color: rgba(255, 255, 255, 0.88); }
 .daily-highlight.warning .daily-highlight-head { color: var(--muted); }
 .daily-highlight.warning .daily-highlight-unit { color: var(--muted); }
+
+/* ── Mint Finance 2.0 · Stage 2: homepage (reference layout) ── */
+.daily-panel h2 { font-size: 25px; font-weight: 800; letter-spacing: -0.3px; }
+.daily-highlight { position: relative; overflow: hidden; }
+.daily-highlight::before { content: ""; position: absolute; width: 190px; height: 190px; right: -64px; top: -78px; border-radius: 50%; background: rgba(255, 255, 255, 0.10); pointer-events: none; }
+.daily-highlight::after { content: ""; position: absolute; width: 112px; height: 112px; right: 34px; bottom: -64px; border-radius: 50%; background: rgba(255, 255, 255, 0.07); pointer-events: none; }
+.daily-highlight.warning::before, .daily-highlight.warning::after { display: none; }
+.daily-highlight > * { position: relative; z-index: 1; }
+.daily-highlight-number { font-weight: 800; letter-spacing: -1px; }
+.daily-highlight .countdown-card { margin: 4px 0 0; padding: 12px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.28); }
+.daily-highlight .countdown-label { color: rgba(255, 255, 255, 0.88); }
+.daily-highlight .countdown-number { color: #ffffff; font-size: 34px; font-weight: 700; letter-spacing: -0.5px; }
+.daily-highlight .countdown-unit { color: rgba(255, 255, 255, 0.85); opacity: 1; }
+.daily-highlight .countdown-card.holiday .countdown-number, .daily-highlight .countdown-card.holiday .countdown-unit { color: #ffffff; }
+.daily-highlight .countdown-card.urgent .countdown-number, .daily-highlight .countdown-card.urgent .countdown-unit { color: #FFE9B0; }
+.daily-highlight .countdown-card.holiday.urgent .countdown-number, .daily-highlight .countdown-card.holiday.urgent .countdown-unit { color: #FFE9B0; }
+.daily-highlight.warning .countdown-card { background: rgba(227, 93, 91, 0.08); border-color: rgba(227, 93, 91, 0.25); }
+.daily-highlight.warning .countdown-label { color: var(--muted); }
+.daily-highlight.warning .countdown-number { color: var(--red); }
+.daily-highlight.warning .countdown-unit { color: var(--red); opacity: 0.75; }
+.daily-highlight.warning .countdown-card.urgent .countdown-number, .daily-highlight.warning .countdown-card.urgent .countdown-unit { color: var(--red); }
+.daily-highlight.warning .countdown-card.holiday .countdown-number, .daily-highlight.warning .countdown-card.holiday .countdown-unit { color: var(--red); }
+
+.home-shortcuts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0 6px; }
+.shortcut-btn { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 4px 0 2px; background: none; border: none; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--text-2); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.shortcut-icon { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: var(--mint-soft); color: var(--mint); transition: transform 0.15s var(--ease); }
+.shortcut-icon svg { width: 24px; height: 24px; }
+.shortcut-btn:active .shortcut-icon { transform: scale(0.93); }
+.shortcut-btn.primary-action .shortcut-icon { background: var(--mint); color: #ffffff; }
+
+.recent-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.recent-all-btn { padding: 6px 12px; font-size: 13px; }
+.recent-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--divider); }
+.recent-row:first-child { border-top: none; padding-top: 6px; }
+.recent-date { font-size: 15px; font-weight: 600; color: var(--text); }
+.recent-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.recent-side { text-align: right; }
+.recent-total { font-size: 15.5px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.recent-delta { font-size: 12.5px; font-weight: 600; margin-top: 2px; }
+.recent-delta.up { color: var(--mint); }
+.recent-delta.down { color: var(--red); }
+.recent-delta.flat { color: var(--muted); }
