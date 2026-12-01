@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=120" />
+    <link rel="stylesheet" href="./styles.css?v=121" />
   </head>
   <body data-mode="school">
     <main class="app-shell">
@@ -92,6 +92,12 @@
           <div id="forecastChart" class="trend-chart-container"></div>
         </section>
 
+
+
+
+      </div>
+
+      <div id="debtView" class="app-view">
         <section class="summary-section app-card hero-card" data-card-key="debt" aria-labelledby="debtTitle">
           <div class="section-kicker">欠款总览</div>
           <div class="debt-title-row">
@@ -140,13 +146,6 @@
           <button class="add-split-btn" type="button" onclick="addCustomSplit()">+ 添加自定义分期</button>
           <div class="note-pill" id="installmentNote"></div>
         </section>
-
-        <section class="savings-panel app-card" data-card-key="savings" aria-labelledby="savingsTitle">
-          <div class="section-kicker">存钱目标</div>
-          <h2 id="savingsTitle">存钱目标</h2>
-          <div id="savingsBody"></div>
-        </section>
-
       </div>
 
       <div id="recordsView" class="app-view">
@@ -195,90 +194,13 @@
         <section class="app-card links-card" data-card-key="linksMain">
           <div id="linksGrid" class="links-grid"></div>
         </section>
-      </div>
 
-      <!-- 网址导航：添加/编辑弹窗 -->
-            <div id="linkModalOverlay" class="repay-plan-overlay hidden">
-        <div class="repay-plan-modal link-modal">
-          <h3 id="linkModalTitle">添加网址</h3>
-          <div class="plan-hint">点图标跳转 · 长按图标可编辑/删除</div>
-          <div class="link-form">
-            <label class="link-label" for="linkNameInput">名称</label>
-            <input id="linkNameInput" type="text" placeholder="例如：哔哩哔哩" />
-            <label class="link-label" for="linkUrlInput">网址</label>
-            <input id="linkUrlInput" type="url" placeholder="https://…" />
-            <label class="link-label">网站图标</label>
-            <div class="link-icon-fetch-row">
-              <div class="link-icon-preview" id="linkIconPreview">?</div>
-              <button id="linkFetchIconBtn" class="ghost-button" type="button">获取网站图标</button>
-              <button id="linkClearIconBtn" class="ghost-button hidden" type="button">清除</button>
-            </div>
-            <p class="link-icon-hint" id="linkIconHint">填好网址后点「获取网站图标」，自动抓取该网站的真实图标；抓不到会提示失败，继续用表情/首字。</p>
-            <label class="link-label" for="linkEmojiInput">图标表情</label>
-            <input id="linkEmojiInput" type="text" placeholder="例如：📺（可留空用首字）" maxlength="4" />
-            <div class="link-color-row" id="linkColorRow"></div>
-          </div>
-          <div class="link-modal-actions">
-            <button id="linkDeleteBtn" class="ghost-button danger hidden" type="button">删除</button>
-            <span style="flex:1"></span>
-            <button id="linkSaveBtn" class="primary" type="button">保存</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 任务工作台：阶段 + 任务清单 -->
-      <div id="tasksView" class="app-view">
-        <section class="app-card tasks-hero" data-card-key="tasksHero">
-          <div class="section-kicker">工作台</div>
-          <h1>任务阶段</h1>
-          <div class="tasks-plan-list" id="tasksPlanList"></div>
-          <div class="tasks-progress-wrap">
-            <div class="tasks-progress-info">
-              <span id="tasksStageLabel">阶段 1 / 1</span>
-              <span id="tasksPercentText">0%</span>
-            </div>
-            <div class="tasks-progress-bar"><div class="tasks-progress-fill" id="tasksProgressFill"></div></div>
-          </div>
-        </section>
-
-        <section class="app-card tasks-card" data-card-key="tasksMain">
-          <div class="tasks-layout">
-            <div class="tasks-stage-list" id="tasksStageList"></div>
-            <div class="tasks-detail">
-              <div class="tasks-detail-head">
-                <div>
-                  <div class="section-kicker" id="tasksStageKicker">阶段 1</div>
-                  <h2 id="tasksStageTitle">—</h2>
-                </div>
-                <span class="tasks-status" id="tasksStageStatus">未开始</span>
-              </div>
-              <p class="tasks-desc" id="tasksStageDesc"></p>
-              <div class="tasks-meta">
-                <button class="tasks-meta-item tasks-meta-date" id="tasksStageDate" type="button">📅 设目标日期</button>
-                <span class="tasks-meta-item" id="tasksStageDateTip"></span>
-              </div>
-              <div class="tasks-checklist" id="tasksChecklist"></div>
-              <button class="tasks-add-btn" id="tasksAddBtn" type="button">＋ 添加任务</button>
-              <div class="tasks-stage-manage">
-                <button class="tasks-manage-btn" id="tasksAddStageBtn" type="button">＋ 新阶段</button>
-                <button class="tasks-manage-btn" id="tasksRenameStageBtn" type="button">✎ 改阶段名</button>
-                <button class="tasks-manage-btn danger" id="tasksDeleteStageBtn" type="button">🗑 删此阶段</button>
-                <button class="tasks-manage-btn" id="tasksRenamePlanBtn" type="button">✎ 改计划名</button>
-                <button class="tasks-manage-btn danger" id="tasksDeletePlanBtn" type="button">🗑 删此计划</button>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div id="settingsView" class="app-view">
         <section class="app-card settings-hero" data-card-key="setHero">
           <div class="section-kicker">设置</div>
           <h1>数据中心</h1>
           <p class="settings-copy">输入、备注和同步都集中在这里。计算页只看结果，会更清爽一点。</p>
           <p class="settings-version" id="appVersionTag" style="font-size:12px;color:var(--muted-2);margin-top:8px;">版本检查中…</p>
         </section>
-
 
         <section class="app-card settings-card" data-card-key="mode">
           <div class="section-header">
@@ -358,11 +280,88 @@
             <button class="primary wide" type="submit">保存</button>
           </form>
         </section>
-
-
-
-
       </div>
+
+      <!-- 网址导航：添加/编辑弹窗 -->
+            <div id="linkModalOverlay" class="repay-plan-overlay hidden">
+        <div class="repay-plan-modal link-modal">
+          <h3 id="linkModalTitle">添加网址</h3>
+          <div class="plan-hint">点图标跳转 · 长按图标可编辑/删除</div>
+          <div class="link-form">
+            <label class="link-label" for="linkNameInput">名称</label>
+            <input id="linkNameInput" type="text" placeholder="例如：哔哩哔哩" />
+            <label class="link-label" for="linkUrlInput">网址</label>
+            <input id="linkUrlInput" type="url" placeholder="https://…" />
+            <label class="link-label">网站图标</label>
+            <div class="link-icon-fetch-row">
+              <div class="link-icon-preview" id="linkIconPreview">?</div>
+              <button id="linkFetchIconBtn" class="ghost-button" type="button">获取网站图标</button>
+              <button id="linkClearIconBtn" class="ghost-button hidden" type="button">清除</button>
+            </div>
+            <p class="link-icon-hint" id="linkIconHint">填好网址后点「获取网站图标」，自动抓取该网站的真实图标；抓不到会提示失败，继续用表情/首字。</p>
+            <label class="link-label" for="linkEmojiInput">图标表情</label>
+            <input id="linkEmojiInput" type="text" placeholder="例如：📺（可留空用首字）" maxlength="4" />
+            <div class="link-color-row" id="linkColorRow"></div>
+          </div>
+          <div class="link-modal-actions">
+            <button id="linkDeleteBtn" class="ghost-button danger hidden" type="button">删除</button>
+            <span style="flex:1"></span>
+            <button id="linkSaveBtn" class="primary" type="button">保存</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 任务工作台：阶段 + 任务清单 -->
+      <div id="tasksView" class="app-view">
+        <section class="app-card tasks-hero" data-card-key="tasksHero">
+          <div class="section-kicker">工作台</div>
+          <h1>任务阶段</h1>
+          <div class="tasks-plan-list" id="tasksPlanList"></div>
+          <div class="tasks-progress-wrap">
+            <div class="tasks-progress-info">
+              <span id="tasksStageLabel">阶段 1 / 1</span>
+              <span id="tasksPercentText">0%</span>
+            </div>
+            <div class="tasks-progress-bar"><div class="tasks-progress-fill" id="tasksProgressFill"></div></div>
+          </div>
+        </section>
+
+        <section class="app-card tasks-card" data-card-key="tasksMain">
+          <div class="tasks-layout">
+            <div class="tasks-stage-list" id="tasksStageList"></div>
+            <div class="tasks-detail">
+              <div class="tasks-detail-head">
+                <div>
+                  <div class="section-kicker" id="tasksStageKicker">阶段 1</div>
+                  <h2 id="tasksStageTitle">—</h2>
+                </div>
+                <span class="tasks-status" id="tasksStageStatus">未开始</span>
+              </div>
+              <p class="tasks-desc" id="tasksStageDesc"></p>
+              <div class="tasks-meta">
+                <button class="tasks-meta-item tasks-meta-date" id="tasksStageDate" type="button">📅 设目标日期</button>
+                <span class="tasks-meta-item" id="tasksStageDateTip"></span>
+              </div>
+              <div class="tasks-checklist" id="tasksChecklist"></div>
+              <button class="tasks-add-btn" id="tasksAddBtn" type="button">＋ 添加任务</button>
+              <div class="tasks-stage-manage">
+                <button class="tasks-manage-btn" id="tasksAddStageBtn" type="button">＋ 新阶段</button>
+                <button class="tasks-manage-btn" id="tasksRenameStageBtn" type="button">✎ 改阶段名</button>
+                <button class="tasks-manage-btn danger" id="tasksDeleteStageBtn" type="button">🗑 删此阶段</button>
+                <button class="tasks-manage-btn" id="tasksRenamePlanBtn" type="button">✎ 改计划名</button>
+                <button class="tasks-manage-btn danger" id="tasksDeletePlanBtn" type="button">🗑 删此计划</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="savings-panel app-card" data-card-key="savings" aria-labelledby="savingsTitle">
+          <div class="section-kicker">存钱目标</div>
+          <h2 id="savingsTitle">存钱目标</h2>
+          <div id="savingsBody"></div>
+        </section>
+      </div>
+
 
       <div id="organizeBar" class="organize-bar" style="display:none">
         <span>整理模式：拖住卡片右上角手柄上下移动</span>
@@ -370,15 +369,11 @@
       </div>
 
       <nav class="bottom-nav" aria-label="主导航">
-        <button class="nav-item active" type="button" data-view="calculatorView">计算</button>
-        <button class="nav-item" type="button" data-view="recordsView">记录</button>
-        <button class="nav-item nav-item-fab" type="button" data-view="tasksView" aria-label="任务工作台" title="任务工作台">
-          <span class="nav-fab-circle">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="4"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
-          </span>
-        </button>
-        <button class="nav-item" type="button" data-view="linksView">导航</button>
-        <button class="nav-item" type="button" data-view="settingsView">设置</button>
+        <button class="nav-item active" type="button" data-view="calculatorView">首页</button>
+        <button class="nav-item" type="button" data-view="debtView">欠款</button>
+        <button class="nav-item" type="button" data-view="recordsView">统计</button>
+        <button class="nav-item" type="button" data-view="tasksView">目标</button>
+        <button class="nav-item" type="button" data-view="linksView">我的</button>
       </nav>
     </main>
 
@@ -387,8 +382,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=120"></script>
-    <script src="./drawing.js?v=120"></script>
+    <script src="./app.js?v=121"></script>
+    <script src="./drawing.js?v=121"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first

@@ -1855,14 +1855,6 @@ label {
   color: var(--mint);
   font-weight: 700;
 }
-/* 中间圆钮激活态：光圈强调（不铺满胶囊底） */
-.nav-item.nav-item-fab.active {
-  background: transparent;
-}
-.nav-item.nav-item-fab.active .nav-fab-circle {
-  box-shadow: 0 6px 18px rgba(0, 122, 255, 0.65), 0 0 0 3px rgba(0, 122, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.35);
-}
-
 /* ============================================================
    Mode visibility
    ============================================================ */
@@ -2102,45 +2094,8 @@ body[data-mode="holiday"] .school-only { display: none; }
 }
 
 /* ════════════════════════════════════════════
-   任务工作台 + 中间凸出圆钮
+   任务工作台
    ════════════════════════════════════════════ */
-
-/* 中间凸出圆形按钮：真实圆容器 + flex 居中（数学上保证图标同心）*/
-.nav-item-fab {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  align-self: center;
-  min-height: 0;
-  padding: 0;
-  background: transparent;
-  position: relative;
-}
-.nav-fab-circle {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #5ac8fa, #007aff);
-  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  display: flex;           /* 图标在圆内 flex 居中 —— 绝对同心 */
-  align-items: center;
-  justify-content: center;
-  margin-top: 0;           /* v98：不再凸出导航栏，圆心与导航栏居中对齐（用户要求） */
-  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
-  flex-shrink: 0;
-}
-.nav-fab-circle svg {
-  display: block;   /* 保险：杜绝任何行内基线间隙（iOS 残留行为） */
-  color: #ffffff;
-  pointer-events: none;
-}
-.nav-item-fab:active .nav-fab-circle {
-  transform: scale(0.92);
-  box-shadow: 0 3px 10px rgba(0, 122, 255, 0.35);
-}
 
 /* 任务页 */
 .tasks-hero { margin-bottom: 4px; }
