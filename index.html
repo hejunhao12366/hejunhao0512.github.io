@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=137" />
+    <link rel="stylesheet" href="./styles.css?v=138" />
   </head>
   <body data-mode="school">
     <main class="app-shell">
@@ -258,48 +258,7 @@
               <span id="syncStatus">未登录</span>
               <span class="set-chevron">›</span>
             </button>
-            <div class="set-expand" id="syncExpand">
-<div id="authLoggedOut">
-            <p class="sync-help">用邮箱注册一个账号，登录后这台设备的账会自动同步到云端；在另一台设备登录同一个账号，账就过来了。</p>
-            <div class="sync-login">
-              <label>
-                邮箱
-                <input id="authEmailInput" type="email" placeholder="you@example.com" autocomplete="email" />
-              </label>
-              <label>
-                密码
-                <input id="authPasswordInput" type="password" placeholder="8-32 位，含字母和数字" autocomplete="current-password" />
-              </label>
-            </div>
-            <div class="sync-actions">
-              <button id="loginButton" class="primary" type="button">登录</button>
-              <button id="signupButton" class="ghost-button" type="button">注册</button>
-              <button id="forgotPasswordButton" class="ghost-button" type="button">忘记密码</button>
-            </div>
-            <div id="authResetBlock" style="display:none">
-              <p class="sync-help">从重置密码邮件的链接回来后，在这里设新密码。</p>
-              <div class="sync-login">
-                <label>
-                  新密码
-                  <input id="authNewPasswordInput" type="password" placeholder="至少 8 位，含字母和数字" autocomplete="new-password" />
-                </label>
-              </div>
-              <div class="sync-actions">
-                <button id="setNewPasswordButton" class="primary" type="button">设置新密码</button>
-                <button id="resetCancelButton" class="ghost-button" type="button">取消</button>
-              </div>
-            </div>
-          </div>
-          <div id="authLoggedIn" style="display:none">
-            <p class="sync-help">已登录：<span id="accountEmailText"></span>。改动会自动同步；数据正确的入口点"用这台覆盖云端"，其他入口点"用云端恢复这台"。</p>
-            <div class="sync-actions">
-              <button id="pushCloudButton" class="primary" type="button">用这台覆盖云端</button>
-              <button id="pullCloudButton" class="ghost-button" type="button">用云端恢复这台</button>
-              <button id="logoutButton" class="ghost-button" type="button">退出登录</button>
-            </div>
-          </div>
-            </div>
-          </div>
+                      </div>
 
           <div class="set-row">
             <div class="set-row-head2">
@@ -407,8 +366,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=137"></script>
-    <script src="./drawing.js?v=137"></script>
+    <script src="./app.js?v=138"></script>
+    <script src="./drawing.js?v=138"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first
@@ -441,6 +400,56 @@
         <div class="repay-plan-body">
           <div id="repayPlanSections"></div>
           <p class="repay-plan-hint">填写每月计划还款金额，点「未还」标记为已还，进度条自动按已还月份累计。</p>
+        </div>
+      </div>
+    </div>
+    <!-- 账号同步弹窗 -->
+    <div id="accountModal" class="repay-plan-overlay hidden">
+      <div class="repay-plan-modal">
+        <div class="repay-plan-header">
+          <h3>账号同步</h3>
+          <button class="repay-plan-close" onclick="closeAccountModal()">✕</button>
+        </div>
+        <div class="repay-plan-body">
+<div id="authLoggedOut">
+            <p class="sync-help">用邮箱注册一个账号，登录后这台设备的账会自动同步到云端；在另一台设备登录同一个账号，账就过来了。</p>
+            <div class="sync-login">
+              <label>
+                邮箱
+                <input id="authEmailInput" type="email" placeholder="you@example.com" autocomplete="email" />
+              </label>
+              <label>
+                密码
+                <input id="authPasswordInput" type="password" placeholder="8-32 位，含字母和数字" autocomplete="current-password" />
+              </label>
+            </div>
+            <div class="sync-actions">
+              <button id="loginButton" class="primary" type="button">登录</button>
+              <button id="signupButton" class="ghost-button" type="button">注册</button>
+              <button id="forgotPasswordButton" class="ghost-button" type="button">忘记密码</button>
+            </div>
+            <div id="authResetBlock" style="display:none">
+              <p class="sync-help">从重置密码邮件的链接回来后，在这里设新密码。</p>
+              <div class="sync-login">
+                <label>
+                  新密码
+                  <input id="authNewPasswordInput" type="password" placeholder="至少 8 位，含字母和数字" autocomplete="new-password" />
+                </label>
+              </div>
+              <div class="sync-actions">
+                <button id="setNewPasswordButton" class="primary" type="button">设置新密码</button>
+                <button id="resetCancelButton" class="ghost-button" type="button">取消</button>
+              </div>
+            </div>
+          </div>
+          <div id="authLoggedIn" style="display:none">
+            <p class="sync-help">已登录：<span id="accountEmailText"></span>。改动会自动同步；数据正确的入口点"用这台覆盖云端"，其他入口点"用云端恢复这台"。</p>
+            <div class="sync-actions">
+              <button id="pushCloudButton" class="primary" type="button">用这台覆盖云端</button>
+              <button id="pullCloudButton" class="ghost-button" type="button">用云端恢复这台</button>
+              <button id="logoutButton" class="ghost-button" type="button">退出登录</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>

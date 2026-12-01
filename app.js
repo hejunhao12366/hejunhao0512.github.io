@@ -452,6 +452,16 @@ function closeRepayPlanModal() {
   if (modal) modal.classList.add("hidden");
 }
 
+function openAccountModal() {
+  const modal = $("#accountModal");
+  if (modal) modal.classList.remove("hidden");
+}
+
+function closeAccountModal() {
+  const modal = $("#accountModal");
+  if (modal) modal.classList.add("hidden");
+}
+
 // 点击遮罩关闭弹窗
 document.addEventListener("click", (e) => {
   const overlay = $("#repayPlanModal");
@@ -1981,14 +1991,13 @@ function importBackupFile(file) {
 }
 
 $("#exportBackupBtn")?.addEventListener("click", exportBackup);
-$("#accountCard")?.addEventListener("click", () => {
-  $("#syncExpand")?.classList.add("open");
-  $("#syncRowToggle")?.classList.add("open");
-  document.querySelector('[data-card-key="settingsGroup"]')?.scrollIntoView({ behavior: "smooth", block: "start" });
-});
-$("#syncRowToggle")?.addEventListener("click", (e) => {
-  $("#syncExpand")?.classList.toggle("open");
-  e.currentTarget.classList.toggle("open");
+$("#accountCard")?.addEventListener("click", () => openAccountModal());
+$("#syncRowToggle")?.addEventListener("click", () => openAccountModal());
+document.addEventListener("click", (e) => {
+  const overlay = $("#accountModal");
+  if (overlay && !overlay.classList.contains("hidden") && e.target === overlay) {
+    closeAccountModal();
+  }
 });
 $("#importBackupBtn")?.addEventListener("click", () => $("#importBackupInput")?.click());
 $("#importBackupInput")?.addEventListener("change", (e) => {
