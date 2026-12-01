@@ -2903,3 +2903,13 @@ body.organizing .app-view.organizing .app-card {
 .debt-hero .repay-progress-fill { background: #fff; }
 .debt-hero .repay-progress-amounts { color: rgba(255, 255, 255, 0.8); }
 .debt-hero .repay-plan-btn { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.35); color: #fff; }
+
+/* ── Mint Finance 2.0 · settings-style rows (More/Settings reference) ── */
+.set-icon { width: 34px; height: 34px; border-radius: 50%; background: var(--mint-soft); color: var(--mint); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.set-icon svg { width: 18px; height: 18px; }
+.set-icon.big { width: 46px; height: 46px; }
+.set-icon.big svg { width: 24px; height: 24px; }
+.set-row-head { align-items: center; }
+.set-row-head h2 { flex: 1; }
+.sync-head.set-row-head > div { flex: 1; }
+.set-profile { display: flex; align-items: center; gap: 12px; }
