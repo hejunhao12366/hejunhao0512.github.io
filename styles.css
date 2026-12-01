@@ -2933,6 +2933,8 @@ button.set-row-head2 { cursor: pointer; -webkit-tap-highlight-color: transparent
 #syncStatus { font-size: 13px; color: var(--muted); white-space: nowrap; }
 #syncStatus.connected { color: var(--mint); font-weight: 600; }
 .set-expand { display: none; margin-top: 12px; }
+#syncRowToggle .set-chevron { transition: transform 0.2s ease; }
+#syncRowToggle.open .set-chevron { transform: rotate(90deg); }
 .set-expand.open { display: block; }
 .settings-group .backup-actions { margin-top: 10px; }
 .settings-group .settings-form { margin-top: 10px; }

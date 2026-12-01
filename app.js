@@ -1983,10 +1983,12 @@ function importBackupFile(file) {
 $("#exportBackupBtn")?.addEventListener("click", exportBackup);
 $("#accountCard")?.addEventListener("click", () => {
   $("#syncExpand")?.classList.add("open");
+  $("#syncRowToggle")?.classList.add("open");
   document.querySelector('[data-card-key="settingsGroup"]')?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
-$("#syncRowToggle")?.addEventListener("click", () => {
+$("#syncRowToggle")?.addEventListener("click", (e) => {
   $("#syncExpand")?.classList.toggle("open");
+  e.currentTarget.classList.toggle("open");
 });
 $("#importBackupBtn")?.addEventListener("click", () => $("#importBackupInput")?.click());
 $("#importBackupInput")?.addEventListener("change", (e) => {
