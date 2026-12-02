@@ -20,9 +20,9 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=141" />
+    <link rel="stylesheet" href="./styles.css?v=142" />
   </head>
-  <body data-mode="school">
+  <body data-mode="school" data-view="calculatorView">
     <main class="app-shell">
       <header class="topbar">
         <div>
@@ -50,6 +50,9 @@
               </svg>
             </button>
           </div>
+          <button class="nav-grid-btn" type="button" data-goto="navView" aria-label="网址导航">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="3.5" y="3.5" width="4.6" height="4.6" rx="1.4"/><rect x="9.7" y="3.5" width="4.6" height="4.6" rx="1.4"/><rect x="15.9" y="3.5" width="4.6" height="4.6" rx="1.4"/><rect x="3.5" y="9.7" width="4.6" height="4.6" rx="1.4"/><rect x="9.7" y="9.7" width="4.6" height="4.6" rx="1.4"/><rect x="15.9" y="9.7" width="4.6" height="4.6" rx="1.4"/><rect x="3.5" y="15.9" width="4.6" height="4.6" rx="1.4"/><rect x="9.7" y="15.9" width="4.6" height="4.6" rx="1.4"/><rect x="15.9" y="15.9" width="4.6" height="4.6" rx="1.4"/></svg>
+          </button>
         </div>
       </header>
 
@@ -125,15 +128,6 @@
 
 
 
-<section class="app-card links-hero" data-card-key="linksHero">
-          <div class="section-kicker">快捷入口</div>
-          <h1>网址导航</h1>
-          <p class="settings-copy">像手机桌面一样，点图标直接跳转网站。长按拖动可给图标排序，点「+」添加你的常用网址。</p>
-        </section>
-
-<section class="app-card links-card" data-card-key="linksMain">
-          <div id="linksGrid" class="links-grid"></div>
-        </section>
       </div>
 
       <div id="debtView" class="app-view">
@@ -287,6 +281,22 @@
 
       </div>
 
+      <div id="navView" class="app-view">
+        <div class="view-head">
+          <button class="back-btn" type="button" data-goto="calculatorView">‹ 返回</button>
+        </div>
+
+<section class="app-card links-hero" data-card-key="linksHero">
+          <div class="section-kicker">快捷入口</div>
+          <h1>网址导航</h1>
+          <p class="settings-copy">像手机桌面一样，点图标直接跳转网站。长按拖动可给图标排序，点「+」添加你的常用网址。</p>
+        </section>
+
+<section class="app-card links-card" data-card-key="linksMain">
+          <div id="linksGrid" class="links-grid"></div>
+        </section>
+      </div>
+
       <div id="tasksView" class="app-view">
         <section class="app-card tasks-hero" data-card-key="tasksHero">
           <div class="section-kicker">工作台</div>
@@ -357,8 +367,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=141"></script>
-    <script src="./drawing.js?v=141"></script>
+    <script src="./app.js?v=142"></script>
+    <script src="./drawing.js?v=142"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first

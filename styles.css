@@ -2938,3 +2938,10 @@ button.set-row-head2 { cursor: pointer; -webkit-tap-highlight-color: transparent
 #syncStatus.connected { color: var(--mint); font-weight: 600; }
 .settings-group .backup-actions { margin-top: 10px; }
 .settings-group .settings-form { margin-top: 10px; }
+
+/* ── Mint Finance 2.0 · 网址导航独立页入口（首页右上九宫格） ── */
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.nav-grid-btn { width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--mint); display: none; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+body[data-view="calculatorView"] .nav-grid-btn { display: inline-flex; }
+.view-head { margin: 2px 4px 10px; }
+.back-btn { background: none; border: 0; color: var(--mint); font-size: 15px; font-weight: 600; cursor: pointer; padding: 4px 0; -webkit-tap-highlight-color: transparent; }
