@@ -1653,27 +1653,27 @@ function switchView(viewId) {
 
 autoSaveFromForm("#debtForm", syncDebtForm);
 
-$("#loginButton").addEventListener("click", async () => {
+$("#loginButton")?.addEventListener("click", async () => {
   await sbSignIn();
 });
 
-$("#signupButton").addEventListener("click", async () => {
+$("#signupButton")?.addEventListener("click", async () => {
   await sbSignUp();
 });
 
-$("#forgotPasswordButton").addEventListener("click", async () => {
+$("#forgotPasswordButton")?.addEventListener("click", async () => {
   await sbResetPassword();
 });
 
-$("#logoutButton").addEventListener("click", async () => {
+$("#logoutButton")?.addEventListener("click", async () => {
   await sbSignOut();
 });
 
-$("#setNewPasswordButton").addEventListener("click", async () => {
+$("#setNewPasswordButton")?.addEventListener("click", async () => {
   await sbSetNewPassword();
 });
 
-$("#resetCancelButton").addEventListener("click", () => {
+$("#resetCancelButton")?.addEventListener("click", () => {
   hideResetBlock();
   setSyncStatus("已取消", false);
 });
@@ -1687,12 +1687,12 @@ $("#installmentNote").addEventListener("click", () => {
   renderAll();
 });
 
-$("#pullCloudButton").addEventListener("click", async () => {
+$("#pullCloudButton")?.addEventListener("click", async () => {
   saveState({ upload: false, touch: false });
   await pullCloudState({ force: true });
 });
 
-$("#pushCloudButton").addEventListener("click", async () => {
+$("#pushCloudButton")?.addEventListener("click", async () => {
   saveState({ upload: false, touch: false });
   await pushCloudState({ immediate: true });
 });
