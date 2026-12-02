@@ -444,22 +444,26 @@ function openRepayPlanModal() {
   const modal = $("#repayPlanModal");
   if (!modal) return;
   modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
   renderRepayPlanModal();
 }
 
 function closeRepayPlanModal() {
   const modal = $("#repayPlanModal");
   if (modal) modal.classList.add("hidden");
+  document.body.style.overflow = "";
 }
 
 function openAccountModal() {
   const modal = $("#accountModal");
   if (modal) modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
 }
 
 function closeAccountModal() {
   const modal = $("#accountModal");
   if (modal) modal.classList.add("hidden");
+  document.body.style.overflow = "";
 }
 
 // 点击遮罩关闭弹窗
@@ -1253,7 +1257,6 @@ function renderTrendChartForMonth() {
 
 function renderSyncSettings() {
   const status = $("#syncStatus");
-  if (!status) return;
   const loggedOut = $("#authLoggedOut");
   const loggedIn = $("#authLoggedIn");
   const headName = $("#accountHeadName");
@@ -1265,15 +1268,19 @@ function renderSyncSettings() {
     if (emailEl) emailEl.textContent = sbUser.email || "";
     if (headName) headName.textContent = sbUser.email || "已登录";
     if (headSub) headSub.textContent = "账号同步 · 已登录";
-    status.textContent = `本机 ${formatSyncTime(state.sync.updatedAt)}`;
-    status.classList.add("connected");
+    if (status) {
+      status.textContent = `本机 ${formatSyncTime(state.sync.updatedAt)}`;
+      status.classList.add("connected");
+    }
   } else {
     if (loggedOut) loggedOut.style.display = "";
     if (loggedIn) loggedIn.style.display = "none";
     if (headName) headName.textContent = "未登录";
     if (headSub) headSub.textContent = "登录后，数据自动同步到云端";
-    status.textContent = "未登录";
-    status.classList.remove("connected");
+    if (status) {
+      status.textContent = "未登录";
+      status.classList.remove("connected");
+    }
   }
 }
 
@@ -1992,7 +1999,6 @@ function importBackupFile(file) {
 
 $("#exportBackupBtn")?.addEventListener("click", exportBackup);
 $("#accountCard")?.addEventListener("click", () => openAccountModal());
-$("#syncRowToggle")?.addEventListener("click", () => openAccountModal());
 document.addEventListener("click", (e) => {
   const overlay = $("#accountModal");
   if (overlay && !overlay.classList.contains("hidden") && e.target === overlay) {
