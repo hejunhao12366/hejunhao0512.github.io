@@ -2949,3 +2949,13 @@ button.set-row-head2 { cursor: pointer; -webkit-tap-highlight-color: transparent
 body[data-view="calculatorView"] .nav-grid-btn { display: inline-flex; }
 .view-head { margin: 2px 4px 10px; }
 .back-btn { background: none; border: 0; color: var(--mint); font-size: 15px; font-weight: 600; cursor: pointer; padding: 4px 0; -webkit-tap-highlight-color: transparent; }
+
+/* ── Mint Finance 2.0 · 欠款总额独立区 + 还款计划分项折叠 ── */
+.debt-total-zone { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 1px dashed rgba(255, 255, 255, 0.35); margin-top: 14px; padding-top: 12px; }
+.debt-total-label { color: rgba(255, 255, 255, 0.85); font-size: 14px; font-weight: 600; }
+.debt-total-value { color: #fff; font-size: 32px; font-weight: 800; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+.repay-plan-title { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.repay-plan-chevron { margin-left: 4px; color: var(--muted); font-size: 18px; font-weight: 700; transition: transform 0.2s ease; }
+.repay-plan-section .plan-rows { display: none; }
+.repay-plan-section.open .plan-rows { display: block; }
+.repay-plan-section.open .repay-plan-chevron { transform: rotate(90deg); }

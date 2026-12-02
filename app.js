@@ -249,7 +249,9 @@ function renderDebt() {
     color: item.color,
     value: item.total,
     path: `debtItems.${i}.total`,
-  })));
+  })), { hideTotal: true });
+  const debtTotalEl = $("#debtTotalValue");
+  if (debtTotalEl) debtTotalEl.textContent = fmtMoney(state.debtItems.reduce((sum, item) => sum + Number(item.total || 0), 0));
 
   // 总进度 = 全部欠款还款计划的加权平均
   const totalPaid = state.debtItems.reduce((s, item) => s + getRepayProgress(item.id).paid, 0);
@@ -478,7 +480,10 @@ document.addEventListener("click", (e) => {
   }
 });
 
+const repayOpenSections = new Set();
+
 function renderRepayPlanModal() {
+  if (repayOpenSections.size === 0 && state.debtItems.length) repayOpenSections.add(state.debtItems[0].id);
   const currentYM = getCurrentYM();
   const sections = $("#repayPlanSections");
   if (!sections) return;
@@ -486,15 +491,21 @@ function renderRepayPlanModal() {
 
   state.debtItems.forEach(({ id, name, color }) => {
     const section = document.createElement("div");
-    section.className = "repay-plan-section";
+    section.className = "repay-plan-section" + (repayOpenSections.has(id) ? " open" : "");
     section.innerHTML = `
       <div class="repay-plan-title">
         <span class="dot ${color}"></span>${escapeHtml(name)}
         <span class="repay-plan-progress" id="planProgress_${id}"></span>
+        <span class="repay-plan-chevron">›</span>
       </div>
       <div class="plan-rows" id="planRows_${id}"></div>
     `;
     sections.appendChild(section);
+    section.querySelector(".repay-plan-title").addEventListener("click", () => {
+      if (repayOpenSections.has(id)) repayOpenSections.delete(id);
+      else repayOpenSections.add(id);
+      section.classList.toggle("open", repayOpenSections.has(id));
+    });
 
     const container = section.querySelector(".plan-rows");
     const plan = state.debtItems.find((i) => i.id === id).plan || [];
@@ -991,7 +1002,7 @@ function getTotalBalance() {
   return Object.values(state.balances).reduce((sum, value) => sum + Number(value || 0), 0);
 }
 
-function renderFormula(selector, label, items) {
+function renderFormula(selector, label, items, options = {}) {
   const formula = $(selector);
   formula.innerHTML = "";
 
@@ -1023,11 +1034,13 @@ function renderFormula(selector, label, items) {
     }
   });
 
-  expression.append(textSpan("="));
-  const total = document.createElement("span");
-  total.className = "tag purple";
-  total.textContent = fmtMoney(items.reduce((sum, item) => sum + Number(item.value || 0), 0));
-  expression.append(total);
+  if (!options.hideTotal) {
+    expression.append(textSpan("="));
+    const total = document.createElement("span");
+    total.className = "tag purple";
+    total.textContent = fmtMoney(items.reduce((sum, item) => sum + Number(item.value || 0), 0));
+    expression.append(total);
+  }
   formula.append(expression);
 }
 
