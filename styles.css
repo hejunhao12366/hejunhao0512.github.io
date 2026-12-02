@@ -2954,7 +2954,7 @@ body[data-view="calculatorView"] .nav-grid-btn { display: inline-flex; }
 .debt-total-zone { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 1px dashed rgba(255, 255, 255, 0.35); margin-top: 14px; padding-top: 12px; }
 .debt-total-label { color: rgba(255, 255, 255, 0.85); font-size: 14px; font-weight: 600; }
 .debt-total-value { color: #fff; font-size: 32px; font-weight: 800; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
-.repay-plan-title { cursor: pointer; -webkit-tap-highlight-color: transparent; position: sticky; top: 0; z-index: 6; background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 10px 4px; }
+.repay-plan-title { cursor: pointer; -webkit-tap-highlight-color: transparent; position: sticky; top: 0; z-index: 6; background: var(--card); padding: 10px 4px; }
 .repay-plan-chevron { margin-left: 4px; color: var(--muted); font-size: 18px; font-weight: 700; transition: transform 0.2s ease; }
 .repay-plan-section .plan-rows { display: none; }
 .repay-plan-section.open .plan-rows { display: block; }
