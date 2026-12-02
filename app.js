@@ -445,6 +445,7 @@ function openRepayPlanModal() {
   if (!modal) return;
   modal.classList.remove("hidden");
   document.body.style.overflow = "hidden";
+  document.documentElement.style.overflow = "hidden";
   renderRepayPlanModal();
 }
 
@@ -452,18 +453,21 @@ function closeRepayPlanModal() {
   const modal = $("#repayPlanModal");
   if (modal) modal.classList.add("hidden");
   document.body.style.overflow = "";
+  document.documentElement.style.overflow = "";
 }
 
 function openAccountModal() {
   const modal = $("#accountModal");
   if (modal) modal.classList.remove("hidden");
   document.body.style.overflow = "hidden";
+  document.documentElement.style.overflow = "hidden";
 }
 
 function closeAccountModal() {
   const modal = $("#accountModal");
   if (modal) modal.classList.add("hidden");
   document.body.style.overflow = "";
+  document.documentElement.style.overflow = "";
 }
 
 // 点击遮罩关闭弹窗

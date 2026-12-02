@@ -1099,6 +1099,7 @@ h2 {
 
 /* ── 还款计划弹窗 ── */
 .repay-plan-overlay {
+  touch-action: none;
   overscroll-behavior: contain;
   position: fixed;
   inset: 0;
@@ -1127,6 +1128,7 @@ h2 {
 }
 
 .repay-plan-modal {
+  touch-action: pan-y;
   overscroll-behavior: contain;
   width: 100%;
   max-width: 480px;
