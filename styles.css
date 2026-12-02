@@ -2897,8 +2897,12 @@ body.organizing .app-view.organizing .app-card {
 .debt-hero .formula-item-label { color: rgba(255, 255, 255, 0.85); }
 .debt-hero .formula-op { color: rgba(255, 255, 255, 0.7); }
 .debt-hero .formula-main { color: #fff; }
-.debt-hero .tag { color: #fff; }
-.debt-hero #debtFormula .formula-main .tag:last-child { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; }
+.debt-hero .tag.red { color: #FFA79E; }
+.debt-hero .tag.blue { color: #93E6C4; }
+.debt-hero .tag.mint { color: #93E6C4; }
+.debt-hero .tag.purple { color: #D6BCFF; }
+.debt-hero .tag.yellow { color: #FFD97A; }
+.debt-hero #debtFormula .formula-main .tag:last-child { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; color: #fff; }
 .debt-hero .debt-manage-bar { border-top-color: rgba(255, 255, 255, 0.25); }
 .debt-hero .debt-manage-bar button { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); color: #fff; }
 .debt-hero .debt-chip-x { color: rgba(255, 255, 255, 0.75); }
