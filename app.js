@@ -458,8 +458,8 @@ function renderColorPicker() {
   }
   picker.className = "debt-color-picker open";
   picker.innerHTML = `<span class="debt-color-picker-label">「${escapeHtml(item.name)}」的颜色</span>` +
-    DEBT_PALETTE.map(c => `<button type="button" class="color-swatch ${c}${c === item.color ? " selected" : ""}" data-color="${c}" aria-label="颜色 ${c}"></button>`).join("");
-  picker.querySelectorAll(".color-swatch").forEach(btn => {
+    DEBT_PALETTE.map(c => `<button type="button" class="debt-swatch ${c}${c === item.color ? " selected" : ""}" data-color="${c}" aria-label="颜色 ${c}"></button>`).join("");
+  picker.querySelectorAll(".debt-swatch").forEach(btn => {
     btn.addEventListener("click", () => {
       const target = state.debtItems.find(i => i.id === colorPickerItemId);
       if (target) target.color = btn.dataset.color;

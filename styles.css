@@ -2990,3 +2990,15 @@ body[data-view="calculatorView"] .nav-grid-btn { opacity: 1; transform: scale(1)
 .plan-bar-label { font-size: 10px; color: var(--muted); white-space: nowrap; }
 .plan-bar-col.current .plan-bar-label { color: var(--mint); font-weight: 700; }
 .plan-chart-empty { font-size: 12px; color: var(--muted); border: 1px dashed var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+
+/* ── Mint Finance 2.0 · 欠款自定义颜色 ── */
+.debt-color-picker { display: none; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.debt-color-picker.open { display: flex; }
+.debt-color-picker-label { color: rgba(255, 255, 255, 0.85); font-size: 13px; font-weight: 600; }
+.debt-swatch { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.debt-swatch.red { background: var(--red); }
+.debt-swatch.blue { background: var(--blue); }
+.debt-swatch.mint { background: var(--mint); }
+.debt-swatch.purple { background: var(--purple); }
+.debt-swatch.yellow { background: var(--yellow); }
+.debt-swatch.selected { border-color: #fff; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35); }
