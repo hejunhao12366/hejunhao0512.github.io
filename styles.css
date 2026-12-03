@@ -7,46 +7,46 @@
   color-scheme: light;
 
   /* ── Base palette ── */
-  --bg: #f2f2f7;
-  --bg-2: #e9e9ee;
+  --bg: #F7FAF8;
+  --bg-2: #E5F5ED;
   --card: #ffffff;
   --card-hover: #ffffff;
   --card-solid: #ffffff;
   --card-elevated: #ffffff;
-  --line: rgba(0, 0, 0, 0.07);
-  --line-strong: rgba(0, 0, 0, 0.14);
-  --divider: rgba(0, 0, 0, 0.05);
+  --line: rgba(32, 43, 39, 0.08);
+  --line-strong: rgba(32, 43, 39, 0.16);
+  --divider: rgba(32, 43, 39, 0.06);
 
   /* ── Text ── */
-  --text: #1c1c1e;
-  --text-2: #3a3a3c;
-  --muted: #8e8e93;
-  --muted-2: #aeaeb2;
+  --text: #202B27;
+  --text-2: #43524B;
+  --muted: #89938E;
+  --muted-2: #A9B4AE;
 
   /* ── Accents (restrained, not rainbow) ── */
-  --mint: #007aff;
-  --mint-soft: rgba(0, 122, 255, 0.10);
-  --mint-glow: rgba(0, 122, 255, 0.05);
-  --blue: #007aff;
-  --blue-soft: rgba(0, 122, 255, 0.10);
-  --purple: #af52de;
-  --purple-soft: rgba(175, 82, 222, 0.10);
-  --red: #ff3b30;
-  --red-soft: rgba(255, 59, 48, 0.10);
-  --yellow: #ff9500;
-  --yellow-soft: rgba(255, 149, 0, 0.12);
+  --mint: #36B98A;
+  --mint-soft: #E5F5ED;
+  --mint-glow: rgba(54, 185, 138, 0.10);
+  --blue: #36B98A;
+  --blue-soft: #E5F5ED;
+  --purple: #1F8A70;
+  --purple-soft: rgba(31, 138, 112, 0.12);
+  --red: #E35D5B;
+  --red-soft: rgba(227, 93, 91, 0.12);
+  --yellow: #F09A26;
+  --yellow-soft: rgba(240, 154, 38, 0.14);
 
   /* ── Shadows ── */
-  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.05);
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 34px rgba(0, 0, 0, 0.12);
-  --shadow-glow: 0 0 24px rgba(0, 122, 255, 0.10);
+  --shadow-sm: 0 1px 4px rgba(32, 43, 39, 0.05);
+  --shadow: 0 4px 20px rgba(32, 43, 39, 0.06);
+  --shadow-lg: 0 10px 34px rgba(32, 43, 39, 0.10);
+  --shadow-glow: 0 0 24px rgba(54, 185, 138, 0.12);
 
   /* ── Radii ── */
   --r-sm: 10px;
-  --r-md: 14px;
+  --r-md: 16px;
   --r-lg: 20px;
-  --r-xl: 28px;
+  --r-xl: 22px;
   --r-full: 999px;
 
   /* ── Drawing module ── */
@@ -136,7 +136,7 @@
 .tool-btn.active {
   background: var(--mint);
   color: var(--bg);
-  box-shadow: 0 0 10px rgba(0, 122, 255, 0.35);
+  box-shadow: 0 0 10px rgba(54, 185, 138, 0.35);
 }
 
 .tool-btn svg {
@@ -173,7 +173,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #007aff;
+  background: #36B98A;
   border: 2px solid rgba(0, 0, 0, 0.15);
 }
 
@@ -255,7 +255,7 @@
   backdrop-filter: blur(20px) saturate(1.5);
   -webkit-backdrop-filter: blur(20px) saturate(1.5);
   border-radius: var(--r-full);
-  border: 1px solid rgba(0, 122, 255, 0.2);
+  border: 1px solid rgba(54, 185, 138, 0.2);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   z-index: 15;
   opacity: 0;
@@ -360,7 +360,7 @@ input::placeholder, textarea::placeholder {
 input:focus, textarea:focus, select:focus {
   outline: none;
   border-color: var(--mint) !important;
-  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(54, 185, 138, 0.12);
 }
 
 input[type="date"] {
@@ -493,7 +493,7 @@ textarea {
 }
 
 .mode-opt.active {
-  background: rgba(0, 122, 255, 0.15);
+  background: rgba(54, 185, 138, 0.15);
   color: var(--mint);
 }
 
@@ -562,10 +562,8 @@ h2 {
   margin: 14px 0 16px;
   padding: 24px;
   border-radius: var(--r-xl);
-  background:
-    linear-gradient(135deg, rgba(0, 122, 255, 0.08), rgba(0, 122, 255, 0.02)),
-    #f5f8ff;
-  border: 1px solid rgba(0, 122, 255, 0.1);
+  background: #36B98A;
+  border: 1px solid #36B98A;
   transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
 }
 
@@ -623,8 +621,8 @@ h2 {
   margin: 14px 0;
   padding: 16px 20px;
   border-radius: var(--r-md);
-  background: linear-gradient(135deg, rgba(0, 122, 255, 0.12), rgba(0, 122, 255, 0.04));
-  border: 1px solid rgba(0, 122, 255, 0.25);
+  background: linear-gradient(135deg, rgba(54, 185, 138, 0.12), rgba(54, 185, 138, 0.04));
+  border: 1px solid rgba(54, 185, 138, 0.25);
 }
 
 .countdown-label {
@@ -1074,7 +1072,7 @@ h2 {
 .repay-progress-fill {
   height: 100%;
   border-radius: var(--r-full);
-  background: linear-gradient(90deg, var(--mint), #5ac8fa);
+  background: linear-gradient(90deg, var(--mint), #7BDDB2);
   transition: width 0.5s var(--ease);
 }
 
@@ -1082,9 +1080,9 @@ h2 {
   width: 100%;
   margin-top: 12px;
   padding: 10px;
-  border: 1px solid rgba(0, 122, 255, 0.2);
+  border: 1px solid rgba(54, 185, 138, 0.2);
   border-radius: var(--r-sm);
-  background: rgba(0, 122, 255, 0.06);
+  background: rgba(54, 185, 138, 0.06);
   color: var(--mint);
   font-size: 14px;
   font-weight: 600;
@@ -1095,12 +1093,14 @@ h2 {
 }
 
 .repay-plan-btn:active {
-  background: rgba(0, 122, 255, 0.2);
+  background: rgba(54, 185, 138, 0.2);
   transform: scale(0.98);
 }
 
 /* ── 还款计划弹窗 ── */
 .repay-plan-overlay {
+  touch-action: none;
+  overscroll-behavior: contain;
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -1128,11 +1128,13 @@ h2 {
 }
 
 .repay-plan-modal {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
   width: 100%;
   max-width: 480px;
   max-height: 80vh;
   overflow-y: auto;
-  background: var(--glass);
+  background: var(--card);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border);
@@ -1232,8 +1234,8 @@ h2 {
 }
 
 .plan-row.current {
-  border-color: rgba(0, 122, 255, 0.3);
-  background: rgba(0, 122, 255, 0.06);
+  border-color: rgba(54, 185, 138, 0.3);
+  background: rgba(54, 185, 138, 0.06);
 }
 
 .plan-row.paid {
@@ -1303,7 +1305,7 @@ h2 {
 
 .plan-paid-toggle.done {
   border-color: var(--mint);
-  background: rgba(0, 122, 255, 0.15);
+  background: rgba(54, 185, 138, 0.15);
   color: var(--mint);
 }
 
@@ -1319,7 +1321,7 @@ h2 {
   width: 100%;
   margin-top: 8px;
   padding: 10px;
-  border: 1px dashed rgba(0, 122, 255, 0.3);
+  border: 1px dashed rgba(54, 185, 138, 0.3);
   border-radius: var(--r-sm);
   background: transparent;
   color: var(--mint);
@@ -1332,7 +1334,7 @@ h2 {
 }
 
 .add-split-btn:active {
-  background: rgba(0, 122, 255, 0.08);
+  background: rgba(54, 185, 138, 0.08);
   transform: scale(0.98);
 }
 
@@ -1377,7 +1379,7 @@ h2 {
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.2px;
-  box-shadow: 0 4px 16px rgba(0, 122, 255, 0.2);
+  box-shadow: 0 4px 16px rgba(54, 185, 138, 0.2);
 }
 
 .ghost-button {
@@ -1855,14 +1857,6 @@ label {
   color: var(--mint);
   font-weight: 700;
 }
-/* 中间圆钮激活态：光圈强调（不铺满胶囊底） */
-.nav-item.nav-item-fab.active {
-  background: transparent;
-}
-.nav-item.nav-item-fab.active .nav-fab-circle {
-  box-shadow: 0 6px 18px rgba(0, 122, 255, 0.65), 0 0 0 3px rgba(0, 122, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.35);
-}
-
 /* ============================================================
    Mode visibility
    ============================================================ */
@@ -2102,45 +2096,8 @@ body[data-mode="holiday"] .school-only { display: none; }
 }
 
 /* ════════════════════════════════════════════
-   任务工作台 + 中间凸出圆钮
+   任务工作台
    ════════════════════════════════════════════ */
-
-/* 中间凸出圆形按钮：真实圆容器 + flex 居中（数学上保证图标同心）*/
-.nav-item-fab {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  align-self: center;
-  min-height: 0;
-  padding: 0;
-  background: transparent;
-  position: relative;
-}
-.nav-fab-circle {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #5ac8fa, #007aff);
-  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  display: flex;           /* 图标在圆内 flex 居中 —— 绝对同心 */
-  align-items: center;
-  justify-content: center;
-  margin-top: 0;           /* v98：不再凸出导航栏，圆心与导航栏居中对齐（用户要求） */
-  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
-  flex-shrink: 0;
-}
-.nav-fab-circle svg {
-  display: block;   /* 保险：杜绝任何行内基线间隙（iOS 残留行为） */
-  color: #ffffff;
-  pointer-events: none;
-}
-.nav-item-fab:active .nav-fab-circle {
-  transform: scale(0.92);
-  box-shadow: 0 3px 10px rgba(0, 122, 255, 0.35);
-}
 
 /* 任务页 */
 .tasks-hero { margin-bottom: 4px; }
@@ -2162,8 +2119,8 @@ body[data-mode="holiday"] .school-only { display: none; }
 .tasks-progress-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #007aff, #007aff);
-  box-shadow: 0 0 10px rgba(0, 122, 255, 0.4);
+  background: linear-gradient(90deg, #36B98A, #36B98A);
+  box-shadow: 0 0 10px rgba(54, 185, 138, 0.4);
   transition: width 0.3s var(--ease);
   width: 0;
 }
@@ -2197,8 +2154,8 @@ body[data-mode="holiday"] .school-only { display: none; }
   transition: all 0.15s var(--ease);
 }
 .tasks-stage-item.current {
-  background: rgba(0, 122, 255, 0.12);
-  border-color: rgba(0, 122, 255, 0.4);
+  background: rgba(54, 185, 138, 0.12);
+  border-color: rgba(54, 185, 138, 0.4);
   color: var(--mint);
 }
 .tasks-stage-item.complete { opacity: 0.6; }
@@ -2242,7 +2199,7 @@ body[data-mode="holiday"] .school-only { display: none; }
   color: #ff9500;
 }
 .tasks-status.done {
-  background: rgba(0, 122, 255, 0.15);
+  background: rgba(54, 185, 138, 0.15);
   color: var(--mint);
 }
 .tasks-desc {
@@ -2300,15 +2257,15 @@ body[data-mode="holiday"] .school-only { display: none; }
   transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease);
 }
 .tasks-check-item input[type="checkbox"]:checked {
-  background-color: #007aff;
-  border-color: #007aff;
+  background-color: #36B98A;
+  border-color: #36B98A;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: center;
   background-size: 13px 13px;
 }
 .tasks-check-item input[type="checkbox"]:focus-visible {
-  outline: 2px solid #007aff;
+  outline: 2px solid #36B98A;
   outline-offset: 2px;
 }
 .tasks-check-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
@@ -2327,15 +2284,15 @@ body[data-mode="holiday"] .school-only { display: none; }
   margin-top: 10px;
   padding: 11px;
   border-radius: var(--r-sm);
-  border: 1.5px dashed rgba(0, 122, 255, 0.35);
-  background: rgba(0, 122, 255, 0.06);
+  border: 1.5px dashed rgba(54, 185, 138, 0.35);
+  background: rgba(54, 185, 138, 0.06);
   color: var(--mint);
   font-size: 14px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: all 0.15s var(--ease);
 }
-.tasks-add-btn:active { background: rgba(0, 122, 255, 0.15); transform: scale(0.98); }
+.tasks-add-btn:active { background: rgba(54, 185, 138, 0.15); transform: scale(0.98); }
 
 .tasks-stage-manage {
   display: flex;
@@ -2438,14 +2395,14 @@ body[data-mode="holiday"] .school-only { display: none; }
   transition: all 0.15s var(--ease);
 }
 .tasks-plan-chip.current {
-  background: linear-gradient(145deg, #5ac8fa, #007aff);
+  background: linear-gradient(145deg, #7BDDB2, #36B98A);
   color: #ffffff;
   border-color: transparent;
 }
 .tasks-plan-chip.add {
   border-style: dashed;
   color: var(--mint);
-  background: rgba(0, 122, 255, 0.06);
+  background: rgba(54, 185, 138, 0.06);
 }
 .tasks-plan-chip:active { transform: scale(0.94); }
 
@@ -2453,12 +2410,12 @@ body[data-mode="holiday"] .school-only { display: none; }
 
 /* 任务：目标日期按钮 + ↑↓ 移动按钮 */
 .tasks-meta-date {
-  border: 1px solid rgba(0, 122, 255, 0.25);
+  border: 1px solid rgba(54, 185, 138, 0.25);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   font-family: inherit;
 }
-.tasks-meta-date:active { background: rgba(0, 122, 255, 0.12); }
+.tasks-meta-date:active { background: rgba(54, 185, 138, 0.12); }
 .tasks-item-move {
   width: 24px;
   height: 24px;
@@ -2477,7 +2434,7 @@ body[data-mode="holiday"] .school-only { display: none; }
   padding: 0;
   align-self: center;
 }
-.tasks-item-move:active:not(:disabled) { background: rgba(0, 122, 255, 0.25); color: var(--mint); }
+.tasks-item-move:active:not(:disabled) { background: rgba(54, 185, 138, 0.25); color: var(--mint); }
 .tasks-item-move:disabled { opacity: 0.25; }
 .tasks-check-body { cursor: pointer; }
 
@@ -2541,35 +2498,35 @@ body[data-mode="holiday"] .school-only { display: none; }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #000000;
-  --bg-2: #1c1c1e;
-  --card: #1c1c1e;
-  --card-hover: #1c1c1e;
-  --card-solid: #1c1c1e;
-  --card-elevated: #2c2c2e;
+  --bg: #101211;
+  --bg-2: #161817;
+  --card: #1C201E;
+  --card-hover: #1C201E;
+  --card-solid: #1C201E;
+  --card-elevated: #262A28;
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.18);
   --divider: rgba(255, 255, 255, 0.07);
-  --text: #f2f2f7;
-  --text-2: #d1d1d6;
-  --muted: #8e8e93;
-  --muted-2: #636366;
-  --mint: #0a84ff;
-  --mint-soft: rgba(10, 132, 255, 0.20);
-  --mint-glow: rgba(10, 132, 255, 0.10);
-  --blue: #0a84ff;
-  --blue-soft: rgba(10, 132, 255, 0.20);
-  --purple: #bf5af2;
-  --purple-soft: rgba(191, 90, 242, 0.18);
-  --red: #ff453a;
-  --red-soft: rgba(255, 69, 58, 0.18);
-  --yellow: #ff9f0a;
-  --yellow-soft: rgba(255, 159, 10, 0.18);
+  --text: #EAF4EE;
+  --text-2: #C4D4CB;
+  --muted: #8FA398;
+  --muted-2: #5F7268;
+  --mint: #34C98B;
+  --mint-soft: rgba(52, 201, 139, 0.16);
+  --mint-glow: rgba(52, 201, 139, 0.10);
+  --blue: #34C98B;
+  --blue-soft: rgba(52, 201, 139, 0.16);
+  --purple: #A78BDB;
+  --purple-soft: rgba(167, 139, 219, 0.18);
+  --red: #FF6B64;
+  --red-soft: rgba(255, 107, 100, 0.18);
+  --yellow: #FFB340;
+  --yellow-soft: rgba(255, 179, 64, 0.18);
   --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.4);
   --shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 10px 34px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 24px rgba(10, 132, 255, 0.18);
-  --drawing-toolbar-bg: rgba(28, 28, 30, 0.92);
+  --shadow-glow: 0 0 24px rgba(52, 201, 139, 0.18);
+  --drawing-toolbar-bg: rgba(28, 32, 30, 0.92);
   --drawing-tool-btn: rgba(255, 255, 255, 0.08);
   --drawing-tool-btn-hover: rgba(255, 255, 255, 0.15);
 }
@@ -2591,10 +2548,8 @@ body[data-mode="holiday"] .school-only { display: none; }
 }
 
 [data-theme="dark"] .daily-highlight {
-  background:
-    linear-gradient(135deg, rgba(10, 132, 255, 0.18), rgba(10, 132, 255, 0.05)),
-    #1c1c1e;
-  border-color: rgba(10, 132, 255, 0.28);
+  background: #36B98A;
+  border-color: #36B98A;
 }
 
 [data-theme="dark"] .daily-highlight.warning {
@@ -2605,8 +2560,8 @@ body[data-mode="holiday"] .school-only { display: none; }
 }
 
 [data-theme="dark"] .countdown-card {
-  background: linear-gradient(135deg, rgba(10, 132, 255, 0.20), rgba(10, 132, 255, 0.06));
-  border-color: rgba(10, 132, 255, 0.35);
+  background: linear-gradient(135deg, rgba(62, 213, 152, 0.20), rgba(62, 213, 152, 0.06));
+  border-color: rgba(62, 213, 152, 0.35);
 }
 
 [data-theme="dark"] .bottom-nav {
@@ -2633,7 +2588,7 @@ body[data-mode="holiday"] .school-only { display: none; }
 
 [data-theme="dark"] .tool-btn.active {
   color: #ffffff;
-  box-shadow: 0 0 10px rgba(10, 132, 255, 0.4);
+  box-shadow: 0 0 10px rgba(62, 213, 152, 0.4);
 }
 
 [data-theme="dark"] .color-swatch {
@@ -2847,3 +2802,209 @@ body.organizing .app-view.organizing .app-card {
   border-color: rgba(120, 120, 128, 0.25);
 }
 .link-modal-actions { margin-top: 16px; }
+
+/* ── Mint Finance 2.0 · Stage 1 hero (Option A): white text on solid mint ── */
+.daily-highlight-head { color: rgba(255, 255, 255, 0.88); }
+.daily-highlight-value { color: #ffffff; }
+.daily-highlight-number { color: #ffffff; }
+.daily-highlight-unit { color: rgba(255, 255, 255, 0.88); }
+.daily-highlight.warning .daily-highlight-head { color: var(--muted); }
+.daily-highlight.warning .daily-highlight-unit { color: var(--muted); }
+
+/* ── Mint Finance 2.0 · Stage 2: homepage (reference layout) ── */
+.daily-panel h2 { font-size: 25px; font-weight: 800; letter-spacing: -0.3px; }
+.daily-highlight { position: relative; overflow: hidden; }
+.daily-highlight::before { content: ""; position: absolute; width: 190px; height: 190px; right: -64px; top: -78px; border-radius: 50%; background: rgba(255, 255, 255, 0.10); pointer-events: none; }
+.daily-highlight::after { content: ""; position: absolute; width: 112px; height: 112px; right: 34px; bottom: -64px; border-radius: 50%; background: rgba(255, 255, 255, 0.07); pointer-events: none; }
+.daily-highlight.warning::before, .daily-highlight.warning::after { display: none; }
+.daily-highlight > * { position: relative; z-index: 1; }
+.daily-highlight-number { font-weight: 800; letter-spacing: -1px; }
+.daily-highlight .countdown-card { margin: 4px 0 0; padding: 12px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.28); }
+.daily-highlight .countdown-label { color: rgba(255, 255, 255, 0.88); }
+.daily-highlight .countdown-number { color: #ffffff; font-size: 34px; font-weight: 700; letter-spacing: -0.5px; }
+.daily-highlight .countdown-unit { color: rgba(255, 255, 255, 0.85); opacity: 1; }
+.daily-highlight .countdown-card.holiday .countdown-number, .daily-highlight .countdown-card.holiday .countdown-unit { color: #ffffff; }
+.daily-highlight .countdown-card.urgent .countdown-number, .daily-highlight .countdown-card.urgent .countdown-unit { color: #FFE9B0; }
+.daily-highlight .countdown-card.holiday.urgent .countdown-number, .daily-highlight .countdown-card.holiday.urgent .countdown-unit { color: #FFE9B0; }
+.daily-highlight.warning .countdown-card { background: rgba(227, 93, 91, 0.08); border-color: rgba(227, 93, 91, 0.25); }
+.daily-highlight.warning .countdown-label { color: var(--muted); }
+.daily-highlight.warning .countdown-number { color: var(--red); }
+.daily-highlight.warning .countdown-unit { color: var(--red); opacity: 0.75; }
+.daily-highlight.warning .countdown-card.urgent .countdown-number, .daily-highlight.warning .countdown-card.urgent .countdown-unit { color: var(--red); }
+.daily-highlight.warning .countdown-card.holiday .countdown-number, .daily-highlight.warning .countdown-card.holiday .countdown-unit { color: var(--red); }
+
+.home-shortcuts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0 6px; }
+.shortcut-btn { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 4px 0 2px; background: none; border: none; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--text-2); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.shortcut-icon { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: var(--mint-soft); color: var(--mint); transition: transform 0.15s var(--ease); }
+.shortcut-icon svg { width: 24px; height: 24px; }
+.shortcut-btn:active .shortcut-icon { transform: scale(0.93); }
+.shortcut-btn.primary-action .shortcut-icon { background: var(--mint); color: #ffffff; }
+
+.recent-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.recent-all-btn { padding: 6px 12px; font-size: 13px; }
+.recent-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--divider); }
+.recent-row:first-child { border-top: none; padding-top: 6px; }
+.recent-date { font-size: 15px; font-weight: 600; color: var(--text); }
+.recent-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.recent-side { text-align: right; }
+.recent-total { font-size: 15.5px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.recent-delta { font-size: 12.5px; font-weight: 600; margin-top: 2px; }
+.recent-delta.up { color: var(--mint); }
+.recent-delta.down { color: var(--red); }
+.recent-delta.flat { color: var(--muted); }
+
+/* ── Mint Finance 2.0 · dark restraint: data numbers in white, green kept for accents ── */
+[data-theme="dark"] .balance-card .tag { color: var(--text); }
+[data-theme="dark"] .total-strip .tag { color: var(--text); }
+
+/* ── Mint Finance 2.0 · stage 3 stats overview ── */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 12px; }
+.stat-cell { background: rgba(0, 0, 0, 0.04); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 8px; text-align: center; }
+[data-theme="dark"] .stat-cell { background: rgba(255, 255, 255, 0.05); }
+.stat-value { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; overflow: hidden; }
+.stat-value.up { color: var(--mint); }
+.stat-value.down { color: var(--red); }
+.stat-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.stats-grid .empty-state { grid-column: 1 / -1; }
+
+/* ── Mint Finance 2.0 · stage 3 debt progress amounts ── */
+.repay-progress-amounts { font-size: 12px; color: var(--muted); margin-top: 8px; font-variant-numeric: tabular-nums; }
+
+/* ── Mint Finance 2.0 · stage 3 backup actions ── */
+.backup-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.backup-actions .repay-plan-btn { margin-top: 0; }
+
+/* ── Mint Finance 2.0 · tasks page flows as one page scroll (no cramped inner scroll) ── */
+#tasksView { height: auto; min-height: 0; }
+#tasksView .tasks-card { flex: none; margin-bottom: var(--gap); }
+#tasksView .tasks-layout { flex: none; overflow: visible; }
+
+/* ── Mint Finance 2.0 · savings goal figures (Goals reference layout) ── */
+.savings-bar { height: 10px; margin: 12px 0 10px; }
+.savings-figures { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.savings-saved { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; color: var(--text); font-variant-numeric: tabular-nums; }
+.savings-target { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.savings-target .editable-value { color: var(--text-2); font-weight: 600; }
+.savings-left { color: var(--text-2); font-size: 13px; margin-top: 6px; }
+.savings-left b { color: var(--text); }
+
+/* ── Mint Finance 2.0 · debt hero (Ditch reference: deep green header card) ── */
+.debt-hero { background: #1B7A55; border-color: transparent; }
+.debt-hero .section-kicker { color: rgba(255, 255, 255, 0.72); }
+.debt-hero h1 { color: #fff; }
+.debt-hero .privacy-eye { color: #fff; }
+.debt-hero .formula-label { color: rgba(255, 255, 255, 0.8); }
+.debt-hero .formula-item-label { color: rgba(255, 255, 255, 0.85); }
+.debt-hero .formula-op { color: rgba(255, 255, 255, 0.7); }
+.debt-hero .formula-main { color: #fff; }
+.debt-hero .tag.red { color: #FFA79E; }
+.debt-hero .tag.blue { color: #93E6C4; }
+.debt-hero .tag.mint { color: #93E6C4; }
+.debt-hero .tag.purple { color: #D6BCFF; }
+.debt-hero .tag.yellow { color: #FFD97A; }
+.debt-hero #debtFormula .formula-main > .tag:last-child { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; color: #fff; }
+.debt-hero .debt-manage-bar { border-top-color: rgba(255, 255, 255, 0.25); }
+.debt-hero .debt-manage-bar button { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); color: #fff; }
+.debt-hero .debt-chip-x { color: rgba(255, 255, 255, 0.75); }
+.debt-hero .repay-progress-label { color: rgba(255, 255, 255, 0.88); }
+.debt-hero .repay-progress-bar { background: rgba(255, 255, 255, 0.25); }
+.debt-hero .repay-progress-fill { background: #fff; }
+.debt-hero .repay-progress-amounts { color: rgba(255, 255, 255, 0.8); }
+.debt-hero .repay-plan-btn { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.35); color: #fff; }
+
+/* ── Mint Finance 2.0 · settings-style rows (More/Settings reference) ── */
+.set-icon { width: 34px; height: 34px; border-radius: 50%; background: var(--mint-soft); color: var(--mint); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.set-icon svg { width: 18px; height: 18px; }
+.set-icon.big { width: 46px; height: 46px; }
+.set-icon.big svg { width: 24px; height: 24px; }
+.set-row-head { align-items: center; }
+.set-row-head h2 { flex: 1; }
+.sync-head.set-row-head > div { flex: 1; }
+.set-profile { display: flex; align-items: center; gap: 12px; }
+
+/* ── Mint Finance 2.0 · profile + settings list (iOS Settings pattern) ── */
+.view-title { font-size: 25px; font-weight: 800; letter-spacing: -0.3px; margin: 2px 4px 14px; }
+.account-card { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+#authLoggedOut, #authLoggedIn {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.account-avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--mint-soft); color: var(--mint); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.account-avatar svg { width: 28px; height: 28px; }
+.account-meta { flex: 1; min-width: 0; }
+.account-name { font-size: 17px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.account-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.set-chevron { color: var(--muted-2); font-size: 20px; font-weight: 600; flex-shrink: 0; line-height: 1; }
+.settings-group { padding: 6px 20px; }
+.set-row { padding: 14px 0; }
+.set-row + .set-row { border-top: 1px solid var(--line); }
+.set-row-head2 { display: flex; align-items: center; gap: 10px; width: 100%; background: none; border: 0; padding: 0; color: var(--text); font: inherit; text-align: left; }
+button.set-row-head2 { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.set-row-label { flex: 1; font-size: 16px; font-weight: 600; }
+.set-row .sync-help { margin-top: 10px; }
+#syncStatus { font-size: 13px; color: var(--muted); white-space: nowrap; }
+#syncStatus.connected { color: var(--mint); font-weight: 600; }
+.settings-group .backup-actions { margin-top: 10px; }
+.settings-group .settings-form { margin-top: 10px; }
+
+/* ── Mint Finance 2.0 · 网址导航独立页入口（首页右上九宫格） ── */
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.nav-grid-btn { width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--mint); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; flex: none; overflow: hidden; opacity: 0; transform: scale(0.5); max-width: 0; margin-left: -8px; border-width: 0; pointer-events: none; transition: max-width 0.24s ease, margin-left 0.24s ease, border-width 0.24s ease, opacity 0.2s ease, transform 0.24s ease; }
+body[data-view="calculatorView"] .nav-grid-btn { opacity: 1; transform: scale(1); max-width: 38px; margin-left: 0; border-width: 1px; pointer-events: auto; }
+.view-head { margin: 2px 4px 10px; }
+.back-btn { background: none; border: 0; color: var(--mint); font-size: 15px; font-weight: 600; cursor: pointer; padding: 4px 0; -webkit-tap-highlight-color: transparent; }
+
+/* ── Mint Finance 2.0 · 欠款总额独立区 + 还款计划分项折叠 ── */
+.debt-total-zone { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 1px dashed rgba(255, 255, 255, 0.35); margin-top: 14px; padding-top: 12px; }
+.debt-total-label { color: rgba(255, 255, 255, 0.85); font-size: 14px; font-weight: 600; }
+.debt-total-value { color: #fff; font-size: 32px; font-weight: 800; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+.repay-plan-title { cursor: pointer; -webkit-tap-highlight-color: transparent; position: sticky; top: 0; z-index: 6; background: var(--card); padding: 10px 4px; }
+.repay-plan-chevron { margin-left: 4px; color: var(--muted); font-size: 18px; font-weight: 700; transition: transform 0.2s ease; }
+.repay-plan-section .plan-rows { display: none; }
+.repay-plan-section.open .plan-rows { display: block; }
+.repay-plan-section.open .repay-plan-chevron { transform: rotate(90deg); }
+
+/* ── Mint Finance 2.0 · 本月待还并入欠款总览卡 ── */
+.debt-month-due { border-top: 1px dashed rgba(255, 255, 255, 0.35); margin-top: 14px; padding-top: 12px; }
+.debt-month-due-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.debt-month-due-head > span:first-child { color: rgba(255, 255, 255, 0.85); font-size: 14px; font-weight: 600; }
+.debt-month-due-value { color: #fff; font-size: 24px; font-weight: 800; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; }
+.debt-month-due-formula { margin-top: 6px; }
+.debt-month-due-formula .tag { font-size: 17px; min-height: 24px; }
+.debt-month-due-formula .formula-item-label { font-size: 13px; }
+.debt-month-due-sub { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; color: rgba(255, 255, 255, 0.75); font-size: 13px; }
+.debt-month-due-sub #livingFeeText, .debt-month-due-sub #normalLeftText { color: #fff; font-weight: 700; }
+
+/* ── Mint Finance 2.0 · 还款计划柱形图 ── */
+.plan-chart { margin-top: 12px; }
+.plan-chart-card .plan-chart { margin-bottom: 4px; }
+.plan-chart-title { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+.plan-chart-bars { display: flex; align-items: flex-end; gap: 4px; }
+.plan-bar-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.plan-bar-value { font-size: 9px; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; min-height: 11px; }
+.plan-bar-col.current .plan-bar-value { color: var(--mint); }
+.plan-bar-track { width: 100%; max-width: 22px; height: 104px; display: flex; flex-direction: column; justify-content: flex-end; gap: 1px; }
+.plan-bar-seg { width: 100%; border-radius: 3px; }
+.plan-bar-seg.red { background: var(--red); }
+.plan-bar-seg.blue { background: var(--blue); }
+.plan-bar-seg.mint { background: var(--mint); }
+.plan-bar-seg.purple { background: var(--purple); }
+.plan-bar-seg.yellow { background: var(--yellow); }
+.plan-bar-seg.paid { opacity: 0.35; }
+.plan-bar-label { font-size: 10px; color: var(--muted); white-space: nowrap; }
+.plan-bar-col.current .plan-bar-label { color: var(--mint); font-weight: 700; }
+.plan-chart-empty { font-size: 12px; color: var(--muted); border: 1px dashed var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+
+/* ── Mint Finance 2.0 · 欠款自定义颜色 ── */
+.debt-color-picker { display: none; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.debt-color-picker.open { display: flex; }
+.debt-color-picker-label { color: rgba(255, 255, 255, 0.85); font-size: 13px; font-weight: 600; }
+.debt-swatch { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.debt-swatch.red { background: var(--red); }
+.debt-swatch.blue { background: var(--blue); }
+.debt-swatch.mint { background: var(--mint); }
+.debt-swatch.purple { background: var(--purple); }
+.debt-swatch.yellow { background: var(--yellow); }
+.debt-swatch.selected { border-color: #fff; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35); }

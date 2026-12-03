@@ -213,6 +213,7 @@ function renderAll() {
   renderDashboard();
   renderForms();
   renderDailyRecords();
+  renderHomeRecent();
   updateHistoryButtons();
 }
 
@@ -248,7 +249,9 @@ function renderDebt() {
     color: item.color,
     value: item.total,
     path: `debtItems.${i}.total`,
-  })));
+  })), { hideTotal: true });
+  const debtTotalEl = $("#debtTotalValue");
+  if (debtTotalEl) debtTotalEl.textContent = fmtMoney(state.debtItems.reduce((sum, item) => sum + Number(item.total || 0), 0));
 
   // 总进度 = 全部欠款还款计划的加权平均
   const totalPaid = state.debtItems.reduce((s, item) => s + getRepayProgress(item.id).paid, 0);
@@ -259,31 +262,28 @@ function renderDebt() {
   const pct = $("#repayProgressPercent");
   if (fill) fill.style.width = percent + "%";
   if (pct) pct.textContent = percent + "%";
+  const amounts = $("#repayProgressAmounts");
+  if (amounts) amounts.textContent = totalPlan > 0 ? `已还 ${fmtMoney(totalPaid)} · 共 ${fmtMoney(totalPlan)}` : "还没有还款计划，点下面按钮添加";
 
   renderDebtManage();
+  renderRepayChart();
 }
 
 function renderMonth() {
   const normalRepay = state.debtItems.reduce((s, item) => s + Number(item.monthlyDue || 0), 0);
-  const installmentPerMonth = state.installmentAmount / state.installmentMonths;
-  const splitRepay = Math.max(0, normalRepay - state.installmentAmount + installmentPerMonth);
 
-  renderFormula("#repayFormula", "本月待还：", state.debtItems.map((item, i) => ({
+  renderFormula("#repayFormula", "", state.debtItems.map((item, i) => ({
     label: item.name,
     color: item.color,
     value: item.monthlyDue,
     path: `debtItems.${i}.monthlyDue`,
-  })));
+  })), { hideTotal: true });
 
+  const dueEl = $("#debtMonthDueValue");
+  if (dueEl) dueEl.textContent = fmtMoney(normalRepay);
   renderEditableText("#livingFeeText", state.livingFee, "livingFee");
-  renderEditableText("#livingFeeSplitText", state.livingFee, "livingFee");
-  $("#normalRepayText").textContent = fmtMoney(normalRepay);
-  $("#normalLeftText").textContent = fmtMoney(state.livingFee - normalRepay);
-  $("#splitRepayText").textContent = fmtMoney(splitRepay);
-  $("#splitLeftText").textContent = fmtMoney(state.livingFee - splitRepay);
-  $("#installmentNote").textContent = state.installmentNote || `分期：${fmtMoney(state.installmentAmount)} / ${state.installmentMonths} = ${fmtMoney(installmentPerMonth)}，突发情况时用`;
-
-  renderCustomSplits();
+  const leftEl = $("#normalLeftText");
+  if (leftEl) leftEl.textContent = fmtMoney(state.livingFee - normalRepay);
 }
 
 function renderCustomSplits() {
@@ -412,9 +412,9 @@ function renderDebtManage() {
     const chip = document.createElement("button");
     chip.type = "button";
     chip.className = "debt-chip";
-    chip.title = "点击改名";
+    chip.title = "点名字改名，点圆点换颜色";
     chip.innerHTML = `
-      <span class="dot ${item.color}"></span>
+      <span class="dot ${item.color}" title="换颜色"></span>
       <span class="debt-chip-name">${escapeHtml(item.name)}</span>
       <span class="debt-chip-x" role="button" title="删除">✕</span>
     `;
@@ -422,6 +422,8 @@ function renderDebtManage() {
       if (e.target.classList.contains("debt-chip-x")) {
         e.stopPropagation();
         removeDebtItem(item.id);
+      } else if (e.target.classList.contains("dot")) {
+        toggleColorPicker(item.id);
       } else {
         renameDebtItem(item.id);
       }
@@ -435,18 +437,67 @@ function renderDebtManage() {
   addBtn.textContent = "＋ 添加欠款";
   addBtn.addEventListener("click", addDebtItem);
   bar.appendChild(addBtn);
+  renderColorPicker();
+}
+
+let colorPickerItemId = null;
+
+function toggleColorPicker(itemId) {
+  colorPickerItemId = colorPickerItemId === itemId ? null : itemId;
+  renderColorPicker();
+}
+
+function renderColorPicker() {
+  const picker = $("#debtColorPicker");
+  if (!picker) return;
+  const item = state.debtItems.find(i => i.id === colorPickerItemId);
+  if (!item) {
+    picker.className = "debt-color-picker";
+    picker.innerHTML = "";
+    return;
+  }
+  picker.className = "debt-color-picker open";
+  picker.innerHTML = `<span class="debt-color-picker-label">「${escapeHtml(item.name)}」的颜色</span>` +
+    DEBT_PALETTE.map(c => `<button type="button" class="debt-swatch ${c}${c === item.color ? " selected" : ""}" data-color="${c}" aria-label="颜色 ${c}"></button>`).join("");
+  picker.querySelectorAll(".debt-swatch").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = state.debtItems.find(i => i.id === colorPickerItemId);
+      if (target) target.color = btn.dataset.color;
+      colorPickerItemId = null;
+      saveState();
+      renderAll();
+    });
+  });
 }
 
 function openRepayPlanModal() {
   const modal = $("#repayPlanModal");
   if (!modal) return;
   modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  document.documentElement.style.overflow = "hidden";
   renderRepayPlanModal();
 }
 
 function closeRepayPlanModal() {
   const modal = $("#repayPlanModal");
   if (modal) modal.classList.add("hidden");
+  document.body.style.overflow = "";
+  document.documentElement.style.overflow = "";
+}
+
+function openAccountModal() {
+  const modal = $("#accountModal");
+  if (modal) modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  document.documentElement.style.overflow = "hidden";
+}
+
+function closeAccountModal() {
+  const modal = $("#accountModal");
+  if (modal) modal.classList.add("hidden");
+  document.body.style.overflow = "";
+  document.documentElement.style.overflow = "";
 }
 
 // 点击遮罩关闭弹窗
@@ -457,7 +508,46 @@ document.addEventListener("click", (e) => {
   }
 });
 
+function renderRepayChart() {
+  const wrap = $("#repayChart");
+  if (!wrap) return;
+  const currentYM = getCurrentYM();
+  const months = [];
+  for (let i = 0; i < 12; i++) months.push(addMonthToYM(currentYM, i));
+  const perMonth = months.map(ym => {
+    const segs = [];
+    let total = 0;
+    state.debtItems.forEach(item => {
+      const entry = (item.plan || []).find(e => e.month === ym);
+      const amount = entry ? Number(entry.amount || 0) : 0;
+      if (amount > 0) {
+        segs.push({ color: item.color, amount, paid: Boolean(entry.paid) });
+        total += amount;
+      }
+    });
+    return { ym, segs, total };
+  });
+  const maxTotal = Math.max(...perMonth.map(m => m.total), 0);
+  if (maxTotal <= 0) {
+    wrap.innerHTML = `<div class="plan-chart-empty">还没有还款计划，点上方「还款计划」填入每月金额后，这里会按月画出柱形图</div>`;
+    return;
+  }
+  const fmtBar = (v) => v >= 100 ? String(Math.round(v)) : String(Math.round(v * 10) / 10);
+  wrap.innerHTML = `
+    <div class="plan-chart-bars">
+      ${perMonth.map(({ ym, segs, total }) => `
+      <div class="plan-bar-col${ym === currentYM ? " current" : ""}">
+        <div class="plan-bar-value">${total > 0 ? (privacyMode ? "••••" : fmtBar(total)) : ""}</div>
+        <div class="plan-bar-track">${segs.map(seg => `<div class="plan-bar-seg ${seg.color}${seg.paid ? " paid" : ""}" style="height:${Math.max(2, Math.round(seg.amount / maxTotal * 104))}px"></div>`).join("")}</div>
+        <div class="plan-bar-label">${Number(ym.split("-")[1])}月</div>
+      </div>`).join("")}
+    </div>`;
+}
+
+const repayOpenSections = new Set();
+
 function renderRepayPlanModal() {
+  if (repayOpenSections.size === 0 && state.debtItems.length) repayOpenSections.add(state.debtItems[0].id);
   const currentYM = getCurrentYM();
   const sections = $("#repayPlanSections");
   if (!sections) return;
@@ -465,15 +555,21 @@ function renderRepayPlanModal() {
 
   state.debtItems.forEach(({ id, name, color }) => {
     const section = document.createElement("div");
-    section.className = "repay-plan-section";
+    section.className = "repay-plan-section" + (repayOpenSections.has(id) ? " open" : "");
     section.innerHTML = `
       <div class="repay-plan-title">
         <span class="dot ${color}"></span>${escapeHtml(name)}
         <span class="repay-plan-progress" id="planProgress_${id}"></span>
+        <span class="repay-plan-chevron">›</span>
       </div>
       <div class="plan-rows" id="planRows_${id}"></div>
     `;
     sections.appendChild(section);
+    section.querySelector(".repay-plan-title").addEventListener("click", () => {
+      if (repayOpenSections.has(id)) repayOpenSections.delete(id);
+      else repayOpenSections.add(id);
+      section.classList.toggle("open", repayOpenSections.has(id));
+    });
 
     const container = section.querySelector(".plan-rows");
     const plan = state.debtItems.find((i) => i.id === id).plan || [];
@@ -560,11 +656,11 @@ function renderDaily() {
 
   if (isHoliday) {
     $("#dailyKicker").textContent = "假期";
-    $("#dailyTitle").textContent = "每天可用";
+    $("#dailyTitle").textContent = "我的生活费";
     $("#daysLabel").textContent = "假期剩余";
   } else {
     $("#dailyKicker").textContent = "今天";
-    $("#dailyTitle").textContent = "每天可用";
+    $("#dailyTitle").textContent = "我的生活费";
     $("#daysLabel").textContent = "距发生活费";
   }
 
@@ -720,7 +816,7 @@ function renderForecastChart(forecast, daysLeft, badgeClass) {
   const yFor = (v) => PAD_T + plotH - (v / maxV) * plotH;
   const zeroY = yFor(0);
 
-  const projColor = badgeClass === "forecast-danger" ? "#ff3b30" : badgeClass === "forecast-warn" ? "#ff9500" : "#34c759";
+  const projColor = badgeClass === "forecast-danger" ? "#E35D5B" : badgeClass === "forecast-warn" ? "#F09A26" : "#36B98A";
   const targetLabel = state.mode === "holiday" ? "假期结束" : "发钱日";
 
   let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
@@ -742,8 +838,8 @@ function renderForecastChart(forecast, daysLeft, badgeClass) {
   // 发钱日竖线（紫）
   const paydayDate = addDays(today, daysLeft);
   const paydayX = xFor(paydayDate);
-  svg += `<line x1="${paydayX.toFixed(1)}" y1="${PAD_T}" x2="${paydayX.toFixed(1)}" y2="${zeroY.toFixed(1)}" stroke="#af52de" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>`;
-  svg += `<text x="${Math.min(Math.max(paydayX, PAD_L + 24), W - PAD_R - 24).toFixed(1)}" y="${PAD_T - 6}" text-anchor="middle" fill="#af52de" font-size="9.5" font-weight="600">${targetLabel} ${mdLabel(paydayDate)}</text>`;
+  svg += `<line x1="${paydayX.toFixed(1)}" y1="${PAD_T}" x2="${paydayX.toFixed(1)}" y2="${zeroY.toFixed(1)}" stroke="#1F8A70" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>`;
+  svg += `<text x="${Math.min(Math.max(paydayX, PAD_L + 24), W - PAD_R - 24).toFixed(1)}" y="${PAD_T - 6}" text-anchor="middle" fill="#1F8A70" font-size="9.5" font-weight="600">${targetLabel} ${mdLabel(paydayDate)}</text>`;
 
   // 预计花完竖线 + 标签（靠右缘时标签改放线内侧上方，避免与轴尾日期相撞）
   const showRunout = forecast.runway <= horizonDays;
@@ -807,15 +903,15 @@ function renderForecastChart(forecast, daysLeft, badgeClass) {
   }
 
   // 实际平滑曲线 + 数据点
-  svg += `<path d="${linePath}" fill="none" stroke="#007aff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  svg += `<path d="${linePath}" fill="none" stroke="#36B98A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
   pts.forEach((p, i) => {
     const isLast = i === pts.length - 1;
     if (isLast) {
-      svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="#007aff" opacity="0.2"/>`;
-      svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#007aff"/>`;
+      svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="#36B98A" opacity="0.2"/>`;
+      svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#36B98A"/>`;
       svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2" fill="#ffffff"/>`;
     } else {
-      svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="${gridC.dotFill}" stroke="#007aff" stroke-width="2"/>`;
+      svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="${gridC.dotFill}" stroke="#36B98A" stroke-width="2"/>`;
     }
   });
 
@@ -859,20 +955,14 @@ function renderSavings() {
       <button class="savings-name" type="button" onclick="renameSavingsGoal()" title="点击改名">${escapeHtml(goal.name)}</button>
       <button class="savings-del" type="button" onclick="removeSavingsGoal()" title="删除目标">✕</button>
     </div>
-    <div class="savings-amounts">
-      <span>已存 <span class="tag mint editable-value" data-path="savingsGoal.saved">${fmtMoney(saved)}</span></span>
-      <span>目标 <span class="tag purple editable-value" data-path="savingsGoal.target">${fmtMoney(target)}</span></span>
-      <span>还差 <span class="tag ${left > 0 ? "yellow" : "mint"}">${fmtMoney(left)}</span></span>
+    <div class="repay-progress-bar savings-bar">
+      <div class="repay-progress-fill" style="width: ${percent}%"></div>
     </div>
-    <div class="repay-progress">
-      <div class="repay-progress-label">
-        <span>进度</span>
-        <span>${percent}%</span>
-      </div>
-      <div class="repay-progress-bar">
-        <div class="repay-progress-fill" style="width: ${percent}%"></div>
-      </div>
+    <div class="savings-figures">
+      <span class="savings-saved editable-value" data-path="savingsGoal.saved">${fmtMoney(saved)}</span>
+      <span class="savings-target">目标 <span class="editable-value" data-path="savingsGoal.target">${fmtMoney(target)}</span></span>
     </div>
+    <div class="savings-left">${left > 0 ? `还差 <b>${fmtMoney(left)}</b> · 已完成 ${percent}%` : `已完成 ${percent}%`}</div>
     <div class="note-pill">${left > 0 ? "点金额就能改 · 已存和目标都行" : "🎉 目标达成，钱攒够了！"}</div>
   `;
 }
@@ -976,7 +1066,7 @@ function getTotalBalance() {
   return Object.values(state.balances).reduce((sum, value) => sum + Number(value || 0), 0);
 }
 
-function renderFormula(selector, label, items) {
+function renderFormula(selector, label, items, options = {}) {
   const formula = $(selector);
   formula.innerHTML = "";
 
@@ -1008,11 +1098,13 @@ function renderFormula(selector, label, items) {
     }
   });
 
-  expression.append(textSpan("="));
-  const total = document.createElement("span");
-  total.className = "tag purple";
-  total.textContent = fmtMoney(items.reduce((sum, item) => sum + Number(item.value || 0), 0));
-  expression.append(total);
+  if (!options.hideTotal) {
+    expression.append(textSpan("="));
+    const total = document.createElement("span");
+    total.className = "tag purple";
+    total.textContent = fmtMoney(items.reduce((sum, item) => sum + Number(item.value || 0), 0));
+    expression.append(total);
+  }
   formula.append(expression);
 }
 
@@ -1062,11 +1154,68 @@ function autoSaveFromForm(formSelector, sync) {
   });
 }
 
+function renderHomeRecent() {
+  const wrap = $("#homeRecentList");
+  if (!wrap) return;
+  const records = state.dailyRecords.slice().sort((a, b) => b.date.localeCompare(a.date));
+  if (!records.length) {
+    wrap.innerHTML = `<div class="empty-state">还没有记录。今晚填完余额点「保存今日记录」，最近几天的余额变化会显示在这里。</div>`;
+    return;
+  }
+  wrap.innerHTML = records.slice(0, 4).map((r, i) => {
+    const prev = records[i + 1];
+    let delta = "";
+    if (prev) {
+      const d = Math.round((Number(r.totalBalance || 0) - Number(prev.totalBalance || 0)) * 100) / 100;
+      if (d > 0) delta = `<div class="recent-delta up">+${fmtMoney(d)}</div>`;
+      else if (d < 0) delta = `<div class="recent-delta down">-${fmtMoney(-d)}</div>`;
+      else delta = `<div class="recent-delta flat">与昨日持平</div>`;
+    }
+    return `<div class="recent-row">
+      <div>
+        <div class="recent-date">${formatRecordDate(r.date)}</div>
+        <div class="recent-sub">每天可用 ${fmtMoney(r.dailyCanUse)} · ${r.mode === "holiday" ? "假期" : "在校"}</div>
+      </div>
+      <div class="recent-side">
+        <div class="recent-total">${fmtMoney(r.totalBalance)}</div>
+        ${delta}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function renderMonthStats(records) {
+  const wrap = $("#monthStats");
+  if (!wrap) return;
+  const ym = getLocalDateStr(new Date()).slice(0, 7);
+  const monthRecords = records.filter((r) => r.date.startsWith(ym));
+  if (!monthRecords.length) {
+    wrap.innerHTML = `<div class="empty-state">本月还没有记录。今晚保存一条，这里会汇总本月的变化。</div>`;
+    return;
+  }
+  const latest = monthRecords[0];
+  const earliest = monthRecords[monthRecords.length - 1];
+  const change = Math.round((Number(latest.totalBalance || 0) - Number(earliest.totalBalance || 0)) * 100) / 100;
+  const avgDaily = monthRecords.reduce((sum, r) => sum + Number(r.dailyCanUse || 0), 0) / monthRecords.length;
+  const changeHtml = monthRecords.length < 2
+    ? `<div class="stat-value">—</div>`
+    : change > 0
+      ? `<div class="stat-value up">+${fmtMoney(change)}</div>`
+      : change < 0
+        ? `<div class="stat-value down">-${fmtMoney(-change)}</div>`
+        : `<div class="stat-value">持平</div>`;
+  wrap.innerHTML = `
+    <div class="stat-cell"><div class="stat-value">${monthRecords.length}</div><div class="stat-label">记录天数</div></div>
+    <div class="stat-cell">${changeHtml}<div class="stat-label">本月余额变化</div></div>
+    <div class="stat-cell"><div class="stat-value">${fmtMoney(avgDaily)}</div><div class="stat-label">平均每日可用</div></div>`;
+}
+
 function renderDailyRecords() {
   const recordsList = $("#dailyRecordsList");
   if (!recordsList) return;
 
   const records = state.dailyRecords.slice().sort((a, b) => b.date.localeCompare(a.date));
+  renderMonthStats(records);
   $("#recordSummary").innerHTML = records.length
     ? `<span class="tag mint">${records.length}</span><span>条记录</span><span class="tag purple">最新 ${money(records[0].totalBalance)}</span>`
     : `<span>还没有保存记录</span>`;
@@ -1189,21 +1338,30 @@ function renderTrendChartForMonth() {
 
 function renderSyncSettings() {
   const status = $("#syncStatus");
-  if (!status) return;
   const loggedOut = $("#authLoggedOut");
   const loggedIn = $("#authLoggedIn");
+  const headName = $("#accountHeadName");
+  const headSub = $("#accountHeadSub");
   if (sbUser) {
     if (loggedOut) loggedOut.style.display = "none";
     if (loggedIn) loggedIn.style.display = "";
     const emailEl = $("#accountEmailText");
     if (emailEl) emailEl.textContent = sbUser.email || "";
-    status.textContent = `本机 ${formatSyncTime(state.sync.updatedAt)}`;
-    status.classList.add("connected");
+    if (headName) headName.textContent = sbUser.email || "已登录";
+    if (headSub) headSub.textContent = "账号同步 · 已登录";
+    if (status) {
+      status.textContent = `本机 ${formatSyncTime(state.sync.updatedAt)}`;
+      status.classList.add("connected");
+    }
   } else {
     if (loggedOut) loggedOut.style.display = "";
     if (loggedIn) loggedIn.style.display = "none";
-    status.textContent = "未登录";
-    status.classList.remove("connected");
+    if (headName) headName.textContent = "未登录";
+    if (headSub) headSub.textContent = "登录后，数据自动同步到云端";
+    if (status) {
+      status.textContent = "未登录";
+      status.classList.remove("connected");
+    }
   }
 }
 
@@ -1329,7 +1487,7 @@ function renderTrendChart(records) {
 
   // Determine color based on trend (up=mint, down=red, flat=mint)
   const trend = points[n - 1].value - points[0].value;
-  const lineColor = trend < -0.01 ? "#ff3b30" : "#34c759";
+  const lineColor = trend < -0.01 ? "#E35D5B" : "#36B98A";
   const glowColor = trend < -0.01 ? "rgba(255,59,48,0.30)" : "rgba(52,199,89,0.30)";
 
   let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
@@ -1513,6 +1671,20 @@ document.querySelectorAll(".nav-item").forEach((button) => {
   });
 });
 
+document.querySelectorAll("[data-goto]").forEach((button) => {
+  button.addEventListener("click", () => {
+    switchView(button.dataset.goto);
+  });
+});
+
+const shortcutSaveBtn = $("#shortcutSaveBtn");
+if (shortcutSaveBtn) {
+  shortcutSaveBtn.addEventListener("click", () => {
+    const saveBtn = $("#saveDailyRecordButton");
+    if (saveBtn) saveBtn.click();
+  });
+}
+
 // ── Trend month navigation ──
 $("#trendMonthPrev")?.addEventListener("click", () => {
   trendMonthOffset--;
@@ -1569,46 +1741,37 @@ function switchView(viewId) {
 
 autoSaveFromForm("#debtForm", syncDebtForm);
 
-$("#loginButton").addEventListener("click", async () => {
+$("#loginButton")?.addEventListener("click", async () => {
   await sbSignIn();
 });
 
-$("#signupButton").addEventListener("click", async () => {
+$("#signupButton")?.addEventListener("click", async () => {
   await sbSignUp();
 });
 
-$("#forgotPasswordButton").addEventListener("click", async () => {
+$("#forgotPasswordButton")?.addEventListener("click", async () => {
   await sbResetPassword();
 });
 
-$("#logoutButton").addEventListener("click", async () => {
+$("#logoutButton")?.addEventListener("click", async () => {
   await sbSignOut();
 });
 
-$("#setNewPasswordButton").addEventListener("click", async () => {
+$("#setNewPasswordButton")?.addEventListener("click", async () => {
   await sbSetNewPassword();
 });
 
-$("#resetCancelButton").addEventListener("click", () => {
+$("#resetCancelButton")?.addEventListener("click", () => {
   hideResetBlock();
   setSyncStatus("已取消", false);
 });
 
-$("#installmentNote").addEventListener("click", () => {
-  const nextNote = window.prompt("修改分期说明", state.installmentNote || $("#installmentNote").textContent);
-  if (nextNote === null) return;
-  rememberState();
-  state.installmentNote = nextNote.trim();
-  saveState();
-  renderAll();
-});
-
-$("#pullCloudButton").addEventListener("click", async () => {
+$("#pullCloudButton")?.addEventListener("click", async () => {
   saveState({ upload: false, touch: false });
   await pullCloudState({ force: true });
 });
 
-$("#pushCloudButton").addEventListener("click", async () => {
+$("#pushCloudButton")?.addEventListener("click", async () => {
   saveState({ upload: false, touch: false });
   await pushCloudState({ immediate: true });
 });
@@ -1867,6 +2030,60 @@ function applyCloudState(cloudState, rawCloud) {
   renderAll();
 }
 
+function exportBackup() {
+  const payload = {
+    app: "mobile-ledger",
+    kind: "backup",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    bundle: exportCloudState(),
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `licai-backup-${getLocalDateStr(new Date())}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+function importBackupFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    let bundle = null;
+    try {
+      const parsed = JSON.parse(String(reader.result || ""));
+      if (parsed && parsed.app === "mobile-ledger" && parsed.bundle && typeof parsed.bundle === "object") bundle = parsed.bundle;
+      else if (parsed && typeof parsed === "object" && (parsed.balances || parsed.dailyRecords)) bundle = parsed;
+    } catch (e) {}
+    if (!bundle) { alert("这个文件不是有效的备份文件。"); return; }
+    if (!window.confirm("导入会覆盖当前全部数据（余额、记录、欠款、任务、网址），确定恢复这份备份吗？")) return;
+    applyCloudState(bundle, bundle);
+    state.sync.updatedAt = Date.now();
+    try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch (e) {}
+    queueCloudUpload();
+    alert("备份已恢复。");
+  };
+  reader.readAsText(file);
+}
+
+$("#exportBackupBtn")?.addEventListener("click", exportBackup);
+$("#accountCard")?.addEventListener("click", () => openAccountModal());
+document.addEventListener("click", (e) => {
+  const overlay = $("#accountModal");
+  if (overlay && !overlay.classList.contains("hidden") && e.target === overlay) {
+    closeAccountModal();
+  }
+});
+$("#importBackupBtn")?.addEventListener("click", () => $("#importBackupInput")?.click());
+$("#importBackupInput")?.addEventListener("change", (e) => {
+  const f = e.target.files?.[0];
+  e.target.value = "";
+  if (f) importBackupFile(f);
+});
+
 function queueCloudUpload() {
   if (applyingCloudState || !canUseCloud()) return;
   window.clearTimeout(syncTimer);
@@ -2096,7 +2313,7 @@ function applyTheme(mode, rerender = true) {
   themeMode = mode === "dark" ? "dark" : "light";
   document.documentElement.dataset.theme = themeMode;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", themeMode === "dark" ? "#000000" : "#f2f2f7");
+  if (meta) meta.setAttribute("content", themeMode === "dark" ? "#101211" : "#F7FAF8");
   try { localStorage.setItem("mobile-ledger-theme-v1", themeMode); } catch (e) {}
   document.querySelectorAll(".theme-opt").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.themeOpt === themeMode);
@@ -2193,9 +2410,9 @@ const DEFAULT_LINKS = [
 ];
 
 const LINK_COLORS = [
-  "#007aff", "#5ac8fa", "#ff6482", "#ff9500", "#34c759",
-  "#007aff", "#ff9500", "#af52de", "#ff3b30", "#5ac8fa",
-  "#af52de", "#34c759",
+  "#36B98A", "#5ac8fa", "#ff6482", "#F09A26", "#36B98A",
+  "#36B98A", "#F09A26", "#1F8A70", "#E35D5B", "#5ac8fa",
+  "#1F8A70", "#36B98A",
 ];
 
 let navLinks = [];
@@ -2236,7 +2453,7 @@ function renderLinksGrid() {
 
     const icon = document.createElement("div");
     icon.className = "link-icon";
-    icon.style.background = LINK_COLORS[link.color % LINK_COLORS.length] || "#007aff";
+    icon.style.background = LINK_COLORS[link.color % LINK_COLORS.length] || "#36B98A";
     const glyph = (link.emoji && link.emoji.trim()) || (link.name || "?").slice(0, 1);
     if (link.icon) {
       const img = document.createElement("img");
@@ -2803,10 +3020,10 @@ function renderTasksView() {
     const end = new Date(stage.targetDate + "T00:00:00");
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const days = Math.round((end - today) / 86400000);
-    stageDateEl.textContent = `📅 ${stage.targetDate}`;
+    stageDateEl.textContent = stage.targetDate;
     stageDateTip.textContent = days > 0 ? `剩 ${days} 天` : days === 0 ? "就是今天" : `已过 ${-days} 天`;
   } else {
-    stageDateEl.textContent = "📅 设目标日期";
+    stageDateEl.textContent = "设目标日期";
     stageDateTip.textContent = "";
   }
   const statusEl = document.getElementById("tasksStageStatus");
