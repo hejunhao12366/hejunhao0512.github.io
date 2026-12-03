@@ -1773,6 +1773,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   $("#pushCloudButton")?.addEventListener("click", async () => {
+    if (!confirm("会用本机当前的数据覆盖云端，云端原来的数据将被替换。确定要上传吗？")) return;
     saveState({ upload: false, touch: false });
     await pushCloudState({ immediate: true });
   });
