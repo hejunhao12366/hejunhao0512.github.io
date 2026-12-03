@@ -2925,6 +2925,14 @@ body.organizing .app-view.organizing .app-card {
 /* ── Mint Finance 2.0 · profile + settings list (iOS Settings pattern) ── */
 .view-title { font-size: 25px; font-weight: 800; letter-spacing: -0.3px; margin: 2px 4px 14px; }
 .account-card { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.sync-status {
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 18px;
+  margin: 0;
+}
+.sync-status.connected { color: #1F9D66; font-weight: 600; }
+
 #authLoggedOut, #authLoggedIn {
   display: grid;
   gap: 12px;
