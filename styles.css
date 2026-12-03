@@ -2889,7 +2889,7 @@ body.organizing .app-view.organizing .app-card {
 .savings-left b { color: var(--text); }
 
 /* ── Mint Finance 2.0 · debt hero (Ditch reference: deep green header card) ── */
-.debt-hero { background: #1B7A55; border-color: transparent; }
+.debt-hero { background: var(--mint); border-color: transparent; }
 .debt-hero .section-kicker { color: rgba(255, 255, 255, 0.72); }
 .debt-hero h1 { color: #fff; }
 .debt-hero .privacy-eye { color: #fff; }
