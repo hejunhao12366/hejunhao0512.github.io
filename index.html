@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=154" />
+    <link rel="stylesheet" href="./styles.css?v=155" />
   </head>
   <body data-mode="school" data-view="calculatorView">
     <main class="app-shell">
@@ -106,12 +106,7 @@
           <button id="saveDailyRecordButton" class="primary wide record-save-button" type="button">保存今日记录</button>
         </section>
 
-        <section class="forecast-panel app-card" data-card-key="forecast" aria-labelledby="forecastTitle">
-          <div class="section-kicker">花完预警</div>
-          <h2 id="forecastTitle">照这个速度花</h2>
-          <div id="forecastBody"></div>
-          <div id="forecastChart" class="trend-chart-container"></div>
-        </section>
+        
         <section class="recent-panel app-card" data-card-key="recent" aria-labelledby="recentTitle">
           <div class="recent-head">
             <div>
@@ -365,8 +360,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=154"></script>
-    <script src="./drawing.js?v=154"></script>
+    <script src="./app.js?v=155"></script>
+    <script src="./drawing.js?v=155"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first
