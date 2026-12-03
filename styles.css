@@ -2972,7 +2972,8 @@ body[data-view="calculatorView"] .nav-grid-btn { display: inline-flex; }
 .debt-month-due-sub #livingFeeText, .debt-month-due-sub #normalLeftText { color: #fff; font-weight: 700; }
 
 /* ── Mint Finance 2.0 · 还款计划柱形图 ── */
-.plan-chart { margin-bottom: 16px; }
+.plan-chart { margin-top: 12px; }
+.plan-chart-card .plan-chart { margin-bottom: 4px; }
 .plan-chart-title { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
 .plan-chart-bars { display: flex; align-items: flex-end; gap: 4px; }
 .plan-bar-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }

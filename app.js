@@ -266,6 +266,7 @@ function renderDebt() {
   if (amounts) amounts.textContent = totalPlan > 0 ? `已还 ${fmtMoney(totalPaid)} · 共 ${fmtMoney(totalPlan)}` : "还没有还款计划，点下面按钮添加";
 
   renderDebtManage();
+  renderRepayChart();
 }
 
 function renderMonth() {
@@ -495,16 +496,15 @@ function renderRepayChart() {
   });
   const maxTotal = Math.max(...perMonth.map(m => m.total), 0);
   if (maxTotal <= 0) {
-    wrap.innerHTML = `<div class="plan-chart-empty">在下面填入每月还款金额后，这里会按月画出还款柱形图</div>`;
+    wrap.innerHTML = `<div class="plan-chart-empty">还没有还款计划，点上方「还款计划」填入每月金额后，这里会按月画出柱形图</div>`;
     return;
   }
   const fmtBar = (v) => v >= 100 ? String(Math.round(v)) : String(Math.round(v * 10) / 10);
   wrap.innerHTML = `
-    <div class="plan-chart-title">未来 12 个月 · 每月待还</div>
     <div class="plan-chart-bars">
       ${perMonth.map(({ ym, segs, total }) => `
       <div class="plan-bar-col${ym === currentYM ? " current" : ""}">
-        <div class="plan-bar-value">${total > 0 ? fmtBar(total) : ""}</div>
+        <div class="plan-bar-value">${total > 0 ? (privacyMode ? "••••" : fmtBar(total)) : ""}</div>
         <div class="plan-bar-track">${segs.map(seg => `<div class="plan-bar-seg ${seg.color}${seg.paid ? " paid" : ""}" style="height:${Math.max(2, Math.round(seg.amount / maxTotal * 104))}px"></div>`).join("")}</div>
         <div class="plan-bar-label">${Number(ym.split("-")[1])}月</div>
       </div>`).join("")}
@@ -563,8 +563,6 @@ function renderRepayPlanModal() {
     });
   });
 
-  renderRepayChart();
-
   // 绑定金额输入
   document.querySelectorAll(".plan-amount-input").forEach(input => {
     input.addEventListener("change", (e) => {
@@ -580,7 +578,6 @@ function renderRepayPlanModal() {
       const prog = getRepayProgress(k);
       const header = $(`#planProgress_${k}`);
       if (header) header.textContent = `${prog.paid.toFixed(2)} / ${prog.total.toFixed(2)}（${prog.percent}%）`;
-      renderRepayChart();
     });
   });
 
@@ -601,7 +598,6 @@ function renderRepayPlanModal() {
       const prog = getRepayProgress(k);
       const header = $(`#planProgress_${k}`);
       if (header) header.textContent = `${prog.paid.toFixed(2)} / ${prog.total.toFixed(2)}（${prog.percent}%）`;
-      renderRepayChart();
     });
   });
 }
