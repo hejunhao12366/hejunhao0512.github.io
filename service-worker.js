@@ -1,10 +1,10 @@
-const cacheName = "mobile-ledger-v149";
+const cacheName = "mobile-ledger-v150";
 const assets = [
   "./",
   "./index.html",
-  "./styles.css?v=149",
-  "./app.js?v=149",
-  "./drawing.js?v=149",
+  "./styles.css?v=150",
+  "./app.js?v=150",
+  "./drawing.js?v=150",
   "./manifest.webmanifest",
   "./icon-v102.svg",
 ];

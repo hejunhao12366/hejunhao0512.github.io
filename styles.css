@@ -2970,3 +2970,22 @@ body[data-view="calculatorView"] .nav-grid-btn { display: inline-flex; }
 .debt-month-due-formula .formula-item-label { font-size: 13px; }
 .debt-month-due-sub { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; color: rgba(255, 255, 255, 0.75); font-size: 13px; }
 .debt-month-due-sub #livingFeeText, .debt-month-due-sub #normalLeftText { color: #fff; font-weight: 700; }
+
+/* ── Mint Finance 2.0 · 还款计划柱形图 ── */
+.plan-chart { margin-bottom: 16px; }
+.plan-chart-title { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+.plan-chart-bars { display: flex; align-items: flex-end; gap: 4px; }
+.plan-bar-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.plan-bar-value { font-size: 9px; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; min-height: 11px; }
+.plan-bar-col.current .plan-bar-value { color: var(--mint); }
+.plan-bar-track { width: 100%; max-width: 22px; height: 104px; display: flex; flex-direction: column; justify-content: flex-end; gap: 1px; }
+.plan-bar-seg { width: 100%; border-radius: 3px; }
+.plan-bar-seg.red { background: var(--red); }
+.plan-bar-seg.blue { background: var(--blue); }
+.plan-bar-seg.mint { background: var(--mint); }
+.plan-bar-seg.purple { background: var(--purple); }
+.plan-bar-seg.yellow { background: var(--yellow); }
+.plan-bar-seg.paid { opacity: 0.35; }
+.plan-bar-label { font-size: 10px; color: var(--muted); white-space: nowrap; }
+.plan-bar-col.current .plan-bar-label { color: var(--mint); font-weight: 700; }
+.plan-chart-empty { font-size: 12px; color: var(--muted); border: 1px dashed var(--border); border-radius: 12px; padding: 12px; text-align: center; }

@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=149" />
+    <link rel="stylesheet" href="./styles.css?v=150" />
   </head>
   <body data-mode="school" data-view="calculatorView">
     <main class="app-shell">
@@ -359,8 +359,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=149"></script>
-    <script src="./drawing.js?v=149"></script>
+    <script src="./app.js?v=150"></script>
+    <script src="./drawing.js?v=150"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first
@@ -391,6 +391,7 @@
           <button class="repay-plan-close" onclick="closeRepayPlanModal()">✕</button>
         </div>
         <div class="repay-plan-body">
+          <div class="plan-chart" id="repayChart"></div>
           <div id="repayPlanSections"></div>
           <p class="repay-plan-hint">填写每月计划还款金额，点「未还」标记为已还，进度条自动按已还月份累计。</p>
         </div>

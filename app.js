@@ -474,6 +474,43 @@ document.addEventListener("click", (e) => {
   }
 });
 
+function renderRepayChart() {
+  const wrap = $("#repayChart");
+  if (!wrap) return;
+  const currentYM = getCurrentYM();
+  const months = [];
+  for (let i = 0; i < 12; i++) months.push(addMonthToYM(currentYM, i));
+  const perMonth = months.map(ym => {
+    const segs = [];
+    let total = 0;
+    state.debtItems.forEach(item => {
+      const entry = (item.plan || []).find(e => e.month === ym);
+      const amount = entry ? Number(entry.amount || 0) : 0;
+      if (amount > 0) {
+        segs.push({ color: item.color, amount, paid: Boolean(entry.paid) });
+        total += amount;
+      }
+    });
+    return { ym, segs, total };
+  });
+  const maxTotal = Math.max(...perMonth.map(m => m.total), 0);
+  if (maxTotal <= 0) {
+    wrap.innerHTML = `<div class="plan-chart-empty">在下面填入每月还款金额后，这里会按月画出还款柱形图</div>`;
+    return;
+  }
+  const fmtBar = (v) => v >= 100 ? String(Math.round(v)) : String(Math.round(v * 10) / 10);
+  wrap.innerHTML = `
+    <div class="plan-chart-title">未来 12 个月 · 每月待还</div>
+    <div class="plan-chart-bars">
+      ${perMonth.map(({ ym, segs, total }) => `
+      <div class="plan-bar-col${ym === currentYM ? " current" : ""}">
+        <div class="plan-bar-value">${total > 0 ? fmtBar(total) : ""}</div>
+        <div class="plan-bar-track">${segs.map(seg => `<div class="plan-bar-seg ${seg.color}${seg.paid ? " paid" : ""}" style="height:${Math.max(2, Math.round(seg.amount / maxTotal * 104))}px"></div>`).join("")}</div>
+        <div class="plan-bar-label">${Number(ym.split("-")[1])}月</div>
+      </div>`).join("")}
+    </div>`;
+}
+
 const repayOpenSections = new Set();
 
 function renderRepayPlanModal() {
@@ -526,6 +563,8 @@ function renderRepayPlanModal() {
     });
   });
 
+  renderRepayChart();
+
   // 绑定金额输入
   document.querySelectorAll(".plan-amount-input").forEach(input => {
     input.addEventListener("change", (e) => {
@@ -541,6 +580,7 @@ function renderRepayPlanModal() {
       const prog = getRepayProgress(k);
       const header = $(`#planProgress_${k}`);
       if (header) header.textContent = `${prog.paid.toFixed(2)} / ${prog.total.toFixed(2)}（${prog.percent}%）`;
+      renderRepayChart();
     });
   });
 
@@ -561,6 +601,7 @@ function renderRepayPlanModal() {
       const prog = getRepayProgress(k);
       const header = $(`#planProgress_${k}`);
       if (header) header.textContent = `${prog.paid.toFixed(2)} / ${prog.total.toFixed(2)}（${prog.percent}%）`;
+      renderRepayChart();
     });
   });
 }
