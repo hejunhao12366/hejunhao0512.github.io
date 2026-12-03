@@ -1741,39 +1741,41 @@ function switchView(viewId) {
 
 autoSaveFromForm("#debtForm", syncDebtForm);
 
-$("#loginButton")?.addEventListener("click", async () => {
-  await sbSignIn();
-});
+document.addEventListener("DOMContentLoaded", () => {
+  $("#loginButton")?.addEventListener("click", async () => {
+    await sbSignIn();
+  });
 
-$("#signupButton")?.addEventListener("click", async () => {
-  await sbSignUp();
-});
+  $("#signupButton")?.addEventListener("click", async () => {
+    await sbSignUp();
+  });
 
-$("#forgotPasswordButton")?.addEventListener("click", async () => {
-  await sbResetPassword();
-});
+  $("#forgotPasswordButton")?.addEventListener("click", async () => {
+    await sbResetPassword();
+  });
 
-$("#logoutButton")?.addEventListener("click", async () => {
-  await sbSignOut();
-});
+  $("#logoutButton")?.addEventListener("click", async () => {
+    await sbSignOut();
+  });
 
-$("#setNewPasswordButton")?.addEventListener("click", async () => {
-  await sbSetNewPassword();
-});
+  $("#setNewPasswordButton")?.addEventListener("click", async () => {
+    await sbSetNewPassword();
+  });
 
-$("#resetCancelButton")?.addEventListener("click", () => {
-  hideResetBlock();
-  setSyncStatus("已取消", false);
-});
+  $("#resetCancelButton")?.addEventListener("click", () => {
+    hideResetBlock();
+    setSyncStatus("已取消", false);
+  });
 
-$("#pullCloudButton")?.addEventListener("click", async () => {
-  saveState({ upload: false, touch: false });
-  await pullCloudState({ force: true });
-});
+  $("#pullCloudButton")?.addEventListener("click", async () => {
+    saveState({ upload: false, touch: false });
+    await pullCloudState({ force: true });
+  });
 
-$("#pushCloudButton")?.addEventListener("click", async () => {
-  saveState({ upload: false, touch: false });
-  await pushCloudState({ immediate: true });
+  $("#pushCloudButton")?.addEventListener("click", async () => {
+    saveState({ upload: false, touch: false });
+    await pushCloudState({ immediate: true });
+  });
 });
 
 // ── 账号同步（V1.14）：Supabase 邮箱登录 + PostgreSQL 整包同步 ──
