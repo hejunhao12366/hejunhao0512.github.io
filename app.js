@@ -412,9 +412,9 @@ function renderDebtManage() {
     const chip = document.createElement("button");
     chip.type = "button";
     chip.className = "debt-chip";
-    chip.title = "点击改名";
+    chip.title = "点名字改名，点圆点换颜色";
     chip.innerHTML = `
-      <span class="dot ${item.color}"></span>
+      <span class="dot ${item.color}" title="换颜色"></span>
       <span class="debt-chip-name">${escapeHtml(item.name)}</span>
       <span class="debt-chip-x" role="button" title="删除">✕</span>
     `;
@@ -422,6 +422,8 @@ function renderDebtManage() {
       if (e.target.classList.contains("debt-chip-x")) {
         e.stopPropagation();
         removeDebtItem(item.id);
+      } else if (e.target.classList.contains("dot")) {
+        toggleColorPicker(item.id);
       } else {
         renameDebtItem(item.id);
       }
@@ -435,6 +437,37 @@ function renderDebtManage() {
   addBtn.textContent = "＋ 添加欠款";
   addBtn.addEventListener("click", addDebtItem);
   bar.appendChild(addBtn);
+  renderColorPicker();
+}
+
+let colorPickerItemId = null;
+
+function toggleColorPicker(itemId) {
+  colorPickerItemId = colorPickerItemId === itemId ? null : itemId;
+  renderColorPicker();
+}
+
+function renderColorPicker() {
+  const picker = $("#debtColorPicker");
+  if (!picker) return;
+  const item = state.debtItems.find(i => i.id === colorPickerItemId);
+  if (!item) {
+    picker.className = "debt-color-picker";
+    picker.innerHTML = "";
+    return;
+  }
+  picker.className = "debt-color-picker open";
+  picker.innerHTML = `<span class="debt-color-picker-label">「${escapeHtml(item.name)}」的颜色</span>` +
+    DEBT_PALETTE.map(c => `<button type="button" class="color-swatch ${c}${c === item.color ? " selected" : ""}" data-color="${c}" aria-label="颜色 ${c}"></button>`).join("");
+  picker.querySelectorAll(".color-swatch").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = state.debtItems.find(i => i.id === colorPickerItemId);
+      if (target) target.color = btn.dataset.color;
+      colorPickerItemId = null;
+      saveState();
+      renderAll();
+    });
+  });
 }
 
 function openRepayPlanModal() {
