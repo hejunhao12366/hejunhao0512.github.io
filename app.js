@@ -270,25 +270,19 @@ function renderDebt() {
 
 function renderMonth() {
   const normalRepay = state.debtItems.reduce((s, item) => s + Number(item.monthlyDue || 0), 0);
-  const installmentPerMonth = state.installmentAmount / state.installmentMonths;
-  const splitRepay = Math.max(0, normalRepay - state.installmentAmount + installmentPerMonth);
 
-  renderFormula("#repayFormula", "本月待还：", state.debtItems.map((item, i) => ({
+  renderFormula("#repayFormula", "", state.debtItems.map((item, i) => ({
     label: item.name,
     color: item.color,
     value: item.monthlyDue,
     path: `debtItems.${i}.monthlyDue`,
-  })));
+  })), { hideTotal: true });
 
+  const dueEl = $("#debtMonthDueValue");
+  if (dueEl) dueEl.textContent = fmtMoney(normalRepay);
   renderEditableText("#livingFeeText", state.livingFee, "livingFee");
-  renderEditableText("#livingFeeSplitText", state.livingFee, "livingFee");
-  $("#normalRepayText").textContent = fmtMoney(normalRepay);
-  $("#normalLeftText").textContent = fmtMoney(state.livingFee - normalRepay);
-  $("#splitRepayText").textContent = fmtMoney(splitRepay);
-  $("#splitLeftText").textContent = fmtMoney(state.livingFee - splitRepay);
-  $("#installmentNote").textContent = state.installmentNote || `分期：${fmtMoney(state.installmentAmount)} / ${state.installmentMonths} = ${fmtMoney(installmentPerMonth)}，突发情况时用`;
-
-  renderCustomSplits();
+  const leftEl = $("#normalLeftText");
+  if (leftEl) leftEl.textContent = fmtMoney(state.livingFee - normalRepay);
 }
 
 function renderCustomSplits() {
@@ -1700,15 +1694,6 @@ $("#setNewPasswordButton")?.addEventListener("click", async () => {
 $("#resetCancelButton")?.addEventListener("click", () => {
   hideResetBlock();
   setSyncStatus("已取消", false);
-});
-
-$("#installmentNote").addEventListener("click", () => {
-  const nextNote = window.prompt("修改分期说明", state.installmentNote || $("#installmentNote").textContent);
-  if (nextNote === null) return;
-  rememberState();
-  state.installmentNote = nextNote.trim();
-  saveState();
-  renderAll();
 });
 
 $("#pullCloudButton")?.addEventListener("click", async () => {

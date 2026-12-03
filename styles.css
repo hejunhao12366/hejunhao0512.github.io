@@ -2959,3 +2959,14 @@ body[data-view="calculatorView"] .nav-grid-btn { display: inline-flex; }
 .repay-plan-section .plan-rows { display: none; }
 .repay-plan-section.open .plan-rows { display: block; }
 .repay-plan-section.open .repay-plan-chevron { transform: rotate(90deg); }
+
+/* ── Mint Finance 2.0 · 本月待还并入欠款总览卡 ── */
+.debt-month-due { border-top: 1px dashed rgba(255, 255, 255, 0.35); margin-top: 14px; padding-top: 12px; }
+.debt-month-due-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.debt-month-due-head > span:first-child { color: rgba(255, 255, 255, 0.85); font-size: 14px; font-weight: 600; }
+.debt-month-due-value { color: #fff; font-size: 24px; font-weight: 800; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; }
+.debt-month-due-formula { margin-top: 6px; }
+.debt-month-due-formula .tag { font-size: 17px; min-height: 24px; }
+.debt-month-due-formula .formula-item-label { font-size: 13px; }
+.debt-month-due-sub { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; color: rgba(255, 255, 255, 0.75); font-size: 13px; }
+.debt-month-due-sub #livingFeeText, .debt-month-due-sub #normalLeftText { color: #fff; font-weight: 700; }

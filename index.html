@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=148" />
+    <link rel="stylesheet" href="./styles.css?v=149" />
   </head>
   <body data-mode="school" data-view="calculatorView">
     <main class="app-shell">
@@ -154,36 +154,24 @@
               <div class="repay-progress-fill" id="repayProgressFill"></div>
             </div>
             <div class="repay-progress-amounts" id="repayProgressAmounts"></div>
+            <div class="debt-month-due">
+              <div class="debt-month-due-head">
+                <span>本月待还</span>
+                <span class="debt-month-due-value" id="debtMonthDueValue"></span>
+              </div>
+              <div class="formula-line debt-month-due-formula" id="repayFormula"></div>
+              <div class="debt-month-due-sub">
+                <span>生活费</span>
+                <span id="livingFeeText"></span>
+                <span>· 还完剩</span>
+                <span id="normalLeftText"></span>
+              </div>
+            </div>
             <button class="repay-plan-btn" type="button" onclick="openRepayPlanModal()">还款计划</button>
           </div>
         </section>
 
-        <section class="month-panel app-card school-only" data-card-key="repay" aria-labelledby="repayTitle">
-          <div class="section-kicker">本月</div>
-          <h2 id="repayTitle">还款后生活费</h2>
-          <div class="formula-line large" id="repayFormula"></div>
-
-          <div class="badge">可用余额：</div>
-          <div class="balance-row">
-            <span>- 不分期：</span>
-            <span id="livingFeeText"></span>
-            <span>-</span>
-            <span class="tag purple" id="normalRepayText"></span>
-            <span>=</span>
-            <span class="tag mint" id="normalLeftText"></span>
-          </div>
-          <div class="balance-row">
-            <span>- 分期：</span>
-            <span id="livingFeeSplitText"></span>
-            <span>-</span>
-            <span class="tag purple" id="splitRepayText"></span>
-            <span>=</span>
-            <span class="tag mint" id="splitLeftText"></span>
-          </div>
-          <div id="customSplitsContainer"></div>
-          <button class="add-split-btn" type="button" onclick="addCustomSplit()">+ 添加自定义分期</button>
-          <div class="note-pill" id="installmentNote"></div>
-        </section>
+        
       </div>
 
       <div id="recordsView" class="app-view">
@@ -371,8 +359,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=148"></script>
-    <script src="./drawing.js?v=148"></script>
+    <script src="./app.js?v=149"></script>
+    <script src="./drawing.js?v=149"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first
