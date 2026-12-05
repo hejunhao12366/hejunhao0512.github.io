@@ -14,6 +14,7 @@
   --card-solid: #ffffff;
   --card-elevated: #ffffff;
   --line: rgba(32, 43, 39, 0.08);
+  --border: var(--line);
   --line-strong: rgba(32, 43, 39, 0.16);
   --divider: rgba(32, 43, 39, 0.06);
 

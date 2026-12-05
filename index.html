@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=161" />
+    <link rel="stylesheet" href="./styles.css?v=162" />
   </head>
   <body data-mode="school" data-view="calculatorView">
     <main class="app-shell">
@@ -290,6 +290,34 @@
         </section>
       </div>
 
+      <div id="linkModalOverlay" class="repay-plan-overlay hidden">
+              <div class="repay-plan-modal link-modal">
+                <h3 id="linkModalTitle">添加网址</h3>
+                <div class="plan-hint">点图标跳转 · 长按图标可编辑/删除</div>
+                <div class="link-form">
+                  <label class="link-label" for="linkNameInput">名称</label>
+                  <input id="linkNameInput" type="text" placeholder="例如：哔哩哔哩" />
+                  <label class="link-label" for="linkUrlInput">网址</label>
+                  <input id="linkUrlInput" type="url" placeholder="https://…" />
+                  <label class="link-label">网站图标</label>
+                  <div class="link-icon-fetch-row">
+                    <div class="link-icon-preview" id="linkIconPreview">?</div>
+                    <button id="linkFetchIconBtn" class="ghost-button" type="button">获取网站图标</button>
+                    <button id="linkClearIconBtn" class="ghost-button hidden" type="button">清除</button>
+                  </div>
+                  <p class="link-icon-hint" id="linkIconHint">填好网址后点「获取网站图标」，自动抓取该网站的真实图标；抓不到会提示失败，继续用表情/首字。</p>
+                  <label class="link-label" for="linkEmojiInput">图标表情</label>
+                  <input id="linkEmojiInput" type="text" placeholder="例如：📺（可留空用首字）" maxlength="4" />
+                  <div class="link-color-row" id="linkColorRow"></div>
+                </div>
+                <div class="link-modal-actions">
+                  <button id="linkDeleteBtn" class="ghost-button danger hidden" type="button">删除</button>
+                  <span style="flex:1"></span>
+                  <button id="linkSaveBtn" class="primary" type="button">保存</button>
+                </div>
+              </div>
+            </div>
+
       <div id="tasksView" class="app-view">
         <section class="app-card tasks-hero" data-card-key="tasksHero">
           <div class="section-kicker">工作台</div>
@@ -360,8 +388,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=161"></script>
-    <script src="./drawing.js?v=161"></script>
+    <script src="./app.js?v=162"></script>
+    <script src="./drawing.js?v=162"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first
