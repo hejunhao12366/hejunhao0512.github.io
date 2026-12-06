@@ -1,0 +1,342 @@
+{
+  "skillVersion": "1.6.2",
+  "generatedAt": "2026-12-06",
+  "cards": [
+    {
+      "chapter": "第一章 极限",
+      "title": "0/0 型",
+      "template": "题型总述：$\\lim \\dfrac{f(x)}{g(x)}$，代入后分子、分母同时趋向 $0$。",
+      "essence": "未定式：结果不固定，可以是 $0$、常数或 $\\infty$，取决于分子分母谁趋于 $0$ 更快，绝不能直接当成 $0$ 或 $1$。",
+      "features": "分式形式，代入极限点后分子分母都得 $0$；常带 $\\sin x$、$e^x-1$、$\\ln(1+x)$、根式或多项式因子。",
+      "methods": "1. 等价无穷小替换（首选，快）\n2. 因式分解，消去零因子\n3. 有理化（根式差先行）\n4. 泰勒展开（加减场合的主力）\n5. 洛必达法则（兜底）",
+      "preconditions": "等价无穷小只用于乘除因子，加减里不能直接换，要改泰勒；洛必达前先确认仍是 $0/0$ 或 $\\infty/\\infty$，且导数比的极限存在。",
+      "example": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1 - x}{x^2}$。\n判型：代入 $x = 0$，分子、分母都得 $0$，是 $0/0$ 型。\n为什么不用等价无穷小：分子是加减结构，把 $e^x - 1$ 直接换成 $x$，关键的二次项就被弄丢了——加减场合改泰勒。\n泰勒展开到二阶：$e^x = 1 + x + \\dfrac{x^2}{2} + o(x^2)$，代入：\n$$\\frac{e^x - 1 - x}{x^2} = \\frac{\\dfrac{x^2}{2} + o(x^2)}{x^2} = \\frac{1}{2} + o(1) \\longrightarrow \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。\n\n例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\tan 2x}{\\sin 5x}$。\n判型：代入 $x = 0$，分子、分母都得 $0$，是 $0/0$ 型；分子分母都是单个乘除因子，没有加减。\n套路：等价无穷小替换（首选，最快）：$x \\to 0$ 时 $\\tan 2x \\sim 2x$、$\\sin 5x \\sim 5x$，直接换：\n$$\\frac{\\tan 2x}{\\sin 5x} = \\frac{2x + o(x)}{5x + o(x)} \\longrightarrow \\frac{2}{5}$$\n答案：$\\dfrac{2}{5}$。能这样秒换的前提是分子、分母整体都是乘除因子；若分子换成 $\\tan 2x - \\sin 5x$ 就不行了，加减场合改泰勒。\n\n例：求 $\\lim\\limits_{x \\to 0} \\dfrac{x - \\sin x}{x^3}$。\n判型：$0/0$ 型。分子是加减结构，等价无穷小不能直接换（换了得 $0$）；这道用洛必达演示兜底打法。\n第一步洛必达（分子分母分别求导）：\n$$\\frac{x - \\sin x}{x^3} \\longrightarrow \\frac{1 - \\cos x}{3x^2}$$\n仍是 $0/0$，第二步洛必达：\n$$\\frac{1 - \\cos x}{3x^2} \\longrightarrow \\frac{\\sin x}{6x} \\longrightarrow \\frac{1}{6}$$\n答案：$\\dfrac{1}{6}$。自检：泰勒 $x - \\sin x = \\dfrac{x^3}{6} + o(x^3)$，比值正好 $\\dfrac{1}{6}$ ✓——洛必达求了两轮，泰勒一眼读出，所以加减场合优先想泰勒，洛必达留作兜底。",
+      "pitfalls": "把等价无穷小用在加减里（如 $\\tan x - \\sin x$ 直接换成 $x - x = 0$）；洛必达没验条件就求导，越求越复杂。",
+      "mnemonic": "先等价、再约分，加减改泰勒。",
+      "source": "skill 套路库 · v1.4.0",
+      "sortOrder": 1,
+      "examples": [
+        {
+          "title": "",
+          "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1 - x}{x^2}$。\n判型：代入 $x = 0$，分子、分母都得 $0$，是 $0/0$ 型。\n为什么不用等价无穷小：分子是加减结构，把 $e^x - 1$ 直接换成 $x$，关键的二次项就被弄丢了——加减场合改泰勒。\n泰勒展开到二阶：$e^x = 1 + x + \\dfrac{x^2}{2} + o(x^2)$，代入：\n$$\\frac{e^x - 1 - x}{x^2} = \\frac{\\dfrac{x^2}{2} + o(x^2)}{x^2} = \\frac{1}{2} + o(1) \\longrightarrow \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。\n"
+        },
+        {
+          "title": "等价无穷小替换",
+          "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{\\tan 2x}{\\sin 5x}$。\n判型：代入 $x = 0$，分子、分母都得 $0$，是 $0/0$ 型；分子分母都是单个乘除因子，没有加减。\n套路：等价无穷小替换（首选，最快）：$x \\to 0$ 时 $\\tan 2x \\sim 2x$、$\\sin 5x \\sim 5x$，直接换：\n$$\\frac{\\tan 2x}{\\sin 5x} = \\frac{2x + o(x)}{5x + o(x)} \\longrightarrow \\frac{2}{5}$$\n答案：$\\dfrac{2}{5}$。能这样秒换的前提是分子、分母整体都是乘除因子；若分子换成 $\\tan 2x - \\sin 5x$ 就不行了，加减场合改泰勒。\n"
+        },
+        {
+          "title": "洛必达法则",
+          "body": "例：求 $\\lim\\limits_{x \\to 0} \\dfrac{x - \\sin x}{x^3}$。\n判型：$0/0$ 型。分子是加减结构，等价无穷小不能直接换（换了得 $0$）；这道用洛必达演示兜底打法。\n第一步洛必达（分子分母分别求导）：\n$$\\frac{x - \\sin x}{x^3} \\longrightarrow \\frac{1 - \\cos x}{3x^2}$$\n仍是 $0/0$，第二步洛必达：\n$$\\frac{1 - \\cos x}{3x^2} \\longrightarrow \\frac{\\sin x}{6x} \\longrightarrow \\frac{1}{6}$$\n答案：$\\dfrac{1}{6}$。自检：泰勒 $x - \\sin x = \\dfrac{x^3}{6} + o(x^3)$，比值正好 $\\dfrac{1}{6}$ ✓——洛必达求了两轮，泰勒一眼读出，所以加减场合优先想泰勒，洛必达留作兜底。"
+        }
+      ]
+    },
+    {
+      "chapter": "第一章 极限",
+      "title": "∞/∞ 型",
+      "template": "题型总述：$\\lim \\dfrac{f(x)}{g(x)}$，分子、分母同时趋向 $\\infty$，多见于 $x \\to \\infty$ 与数列极限。",
+      "essence": "比的是增长速度：分子分母同除以最高阶项后，只剩最高阶的系数在决定结果。",
+      "features": "分式里分子分母都是无穷大；数列极限里常是多项式比多项式、根式比根式。",
+      "methods": "1. 分子分母同除以最高次项（数列极限高频，首选）\n2. 抓大头：只保留分子分母的最高阶项，比阶数、比系数\n3. 洛必达法则",
+      "preconditions": "同除最高次项时，根式里提取 $x$ 要注意 $x \\to -\\infty$ 时的符号；用洛必达前确认仍是未定式。",
+      "example": "例：求 $\\lim\\limits_{x \\to \\infty} \\dfrac{3x^2 + 2x - 1}{x^2 - 5x + 4}$。\n判型：分子、分母都趋向 $\\infty$，是 $\\infty/\\infty$ 型，多项式比多项式。\n套路：分子分母同除以最高次项 $x^2$：\n$$\\frac{3x^2 + 2x - 1}{x^2 - 5x + 4} = \\frac{3 + \\dfrac{2}{x} - \\dfrac{1}{x^2}}{1 - \\dfrac{5}{x} + \\dfrac{4}{x^2}}$$\n$x \\to \\infty$ 时带 $\\dfrac{1}{x}$ 的项全部趋向 $0$，只剩最高次项在决定结果：\n$$\\longrightarrow \\frac{3}{1} = 3$$\n答案：$3$。抓大头先看一眼也是同一结论：分子分母同为二次，只比系数 $3: 1$。\n\n例：求 $\\lim\\limits_{x \\to \\infty} \\dfrac{2^x + 3^x}{3^x - 2^x}$。\n判型：$\\infty/\\infty$ 型，但分子分母不是多项式，是指数相加减，没有\"最高次\"可除。\n套路：抓大头——指数比大小看底数，$3^x$ 是大头，分子分母同除以 $3^x$：\n$$\\frac{2^x + 3^x}{3^x - 2^x} = \\frac{\\left(\\dfrac{2}{3}\\right)^x + 1}{1 - \\left(\\dfrac{2}{3}\\right)^x}$$\n$\\left(\\dfrac{2}{3}\\right)^x \\to 0$，所以原式 $\\longrightarrow \\dfrac{0 + 1}{1 - 0} = 1$。\n答案：$1$。增长速度排序：指数 $>$ 幂函数 $>$ 对数，混排时先按这个顺序找大头。\n\n例：求 $\\lim\\limits_{x \\to \\infty} \\dfrac{\\ln x}{x^2}$。\n判型：$\\infty/\\infty$ 型，对数比幂函数。\n套路：洛必达一次就够：分子求导得 $\\dfrac{1}{x}$，分母求导得 $2x$：\n$$\\frac{\\ln x}{x^2} \\longrightarrow \\frac{1/x}{2x} = \\frac{1}{2x^2} \\longrightarrow 0$$\n答案：$0$。本质还是比增长速度：对数是三类里最慢的，被任何正幂次压住都趋向 $0$。",
+      "pitfalls": "只比系数不比阶数；指数、幂函数、对数混在一起时抓错大头（增长速度：指数 $>$ 幂函数 $>$ 对数）。",
+      "mnemonic": "同除最高次，抓大头比系数。",
+      "source": "skill 套路库 · v1.4.0",
+      "sortOrder": 2,
+      "examples": [
+        {
+          "title": "",
+          "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\dfrac{3x^2 + 2x - 1}{x^2 - 5x + 4}$。\n判型：分子、分母都趋向 $\\infty$，是 $\\infty/\\infty$ 型，多项式比多项式。\n套路：分子分母同除以最高次项 $x^2$：\n$$\\frac{3x^2 + 2x - 1}{x^2 - 5x + 4} = \\frac{3 + \\dfrac{2}{x} - \\dfrac{1}{x^2}}{1 - \\dfrac{5}{x} + \\dfrac{4}{x^2}}$$\n$x \\to \\infty$ 时带 $\\dfrac{1}{x}$ 的项全部趋向 $0$，只剩最高次项在决定结果：\n$$\\longrightarrow \\frac{3}{1} = 3$$\n答案：$3$。抓大头先看一眼也是同一结论：分子分母同为二次，只比系数 $3: 1$。\n"
+        },
+        {
+          "title": "抓大头（指数型）",
+          "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\dfrac{2^x + 3^x}{3^x - 2^x}$。\n判型：$\\infty/\\infty$ 型，但分子分母不是多项式，是指数相加减，没有\"最高次\"可除。\n套路：抓大头——指数比大小看底数，$3^x$ 是大头，分子分母同除以 $3^x$：\n$$\\frac{2^x + 3^x}{3^x - 2^x} = \\frac{\\left(\\dfrac{2}{3}\\right)^x + 1}{1 - \\left(\\dfrac{2}{3}\\right)^x}$$\n$\\left(\\dfrac{2}{3}\\right)^x \\to 0$，所以原式 $\\longrightarrow \\dfrac{0 + 1}{1 - 0} = 1$。\n答案：$1$。增长速度排序：指数 $>$ 幂函数 $>$ 对数，混排时先按这个顺序找大头。\n"
+        },
+        {
+          "title": "洛必达法则",
+          "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\dfrac{\\ln x}{x^2}$。\n判型：$\\infty/\\infty$ 型，对数比幂函数。\n套路：洛必达一次就够：分子求导得 $\\dfrac{1}{x}$，分母求导得 $2x$：\n$$\\frac{\\ln x}{x^2} \\longrightarrow \\frac{1/x}{2x} = \\frac{1}{2x^2} \\longrightarrow 0$$\n答案：$0$。本质还是比增长速度：对数是三类里最慢的，被任何正幂次压住都趋向 $0$。"
+        }
+      ]
+    },
+    {
+      "chapter": "第一章 极限",
+      "title": "0·∞ 型",
+      "template": "题型总述：$\\lim f(x) \\cdot g(x)$，其中一项趋向 $0$，另一项趋向 $\\infty$。",
+      "essence": "未定式，结果不固定，可以是 $0$、常数、无穷，取决于两边趋向的速度谁快，绝对不能直接当成 $0$。",
+      "features": "乘积形式：一项明确趋 $0$、一项明确趋 $\\infty$；内层还可能套着 $\\infty - \\infty$（如根式差），要先处理内层。",
+      "methods": "1. 先判型：确认是 $0 \\cdot \\infty$，不是 $0 \\times$ 有界\n2. 内层若有根式差，先有理化\n3. 挪一项到分母，转化为 $\\dfrac{0}{0}$ 或 $\\dfrac{\\infty}{\\infty}$\n4. 挪项原则：把复杂的对数、反三角留分子，把幂函数挪下去，让分式可导、简单",
+      "preconditions": "另一项必须趋向无穷大；若只是有界（如 $\\sin x$），那是确定式，结果直接为 $0$，不走本套路。",
+      "example": "例：求 $\\lim\\limits_{x \\to 0^+} x \\ln x$。\n判型：$x \\to 0$、$\\ln x \\to -\\infty$，一项趋 $0$、一项趋 $\\infty$，是 $0 \\cdot \\infty$ 型。\n套路：把 $x$ 挪到分母（对数留在分子，求导后简单），化成 $\\dfrac{\\infty}{\\infty}$ 型：\n$$x \\ln x = \\frac{\\ln x}{\\dfrac{1}{x}}$$\n再用洛必达：分子求导得 $\\dfrac{1}{x}$，分母求导得 $-\\dfrac{1}{x^2}$，相比得 $-x$：\n$$\\frac{\\ln x}{1/x} \\longrightarrow \\frac{1/x}{-1/x^2} = -x \\longrightarrow 0$$\n答案：$0$。\n进阶版（外层 $0 \\cdot \\infty$ 套内层 $\\infty - \\infty$）见本章例题卡《例题：高次根式差有理化》。\n\n例：求 $\\lim\\limits_{x \\to \\infty} x \\cdot \\arctan \\dfrac{1}{x}$。\n判型：$x \\to \\infty$、$\\arctan \\dfrac{1}{x} \\to 0$，一项趋 $\\infty$、一项趋 $0$，是 $0 \\cdot \\infty$ 型。\n套路：先别急着挪项——$\\dfrac{1}{x} \\to 0$ 时 $\\arctan \\dfrac{1}{x} \\sim \\dfrac{1}{x}$（等价无穷小），乘积直接变成确定式：\n$$x \\cdot \\arctan \\frac{1}{x} \\sim x \\cdot \\frac{1}{x} = 1$$\n答案：$1$。挪项是通用打法，但先判一眼有没有现成的等价关系，能一眼看穿时更快。\n\n例：求 $\\lim\\limits_{x \\to 0^+} x^2 \\ln x$。\n判型：$x^2 \\to 0$、$\\ln x \\to -\\infty$，是 $0 \\cdot \\infty$ 型。\n套路：挪项原则——对数留分子（求导后变简单），幂函数 $x^2$ 挪到分母变 $x^{-2}$，化成 $\\dfrac{\\infty}{\\infty}$ 型：\n$$x^2 \\ln x = \\frac{\\ln x}{x^{-2}}$$\n洛必达：分子求导得 $\\dfrac{1}{x}$，分母求导得 $-2x^{-3}$：\n$$\\frac{\\ln x}{x^{-2}} \\longrightarrow \\frac{1/x}{-2x^{-3}} = -\\frac{x^2}{2} \\longrightarrow 0$$\n答案：$0$。和例题一对照：$x \\ln x$ 里挪下去的是 $x$，这里挪的是 $x^2$——挪谁不看形式，看谁求导后更简单，永远是对数留、幂函数走。",
+      "pitfalls": "$0 \\times$ 有界函数不是 $0 \\cdot \\infty$：那是确定式，结果一定等于 $0$；把有界误判成无穷大是这类题最大的坑。",
+      "mnemonic": "挪一项到分母，化分式再判型。",
+      "source": "skill 套路库 · v1.4.0",
+      "sortOrder": 3,
+      "examples": [
+        {
+          "title": "",
+          "body": "例：求 $\\lim\\limits_{x \\to 0^+} x \\ln x$。\n判型：$x \\to 0$、$\\ln x \\to -\\infty$，一项趋 $0$、一项趋 $\\infty$，是 $0 \\cdot \\infty$ 型。\n套路：把 $x$ 挪到分母（对数留在分子，求导后简单），化成 $\\dfrac{\\infty}{\\infty}$ 型：\n$$x \\ln x = \\frac{\\ln x}{\\dfrac{1}{x}}$$\n再用洛必达：分子求导得 $\\dfrac{1}{x}$，分母求导得 $-\\dfrac{1}{x^2}$，相比得 $-x$：\n$$\\frac{\\ln x}{1/x} \\longrightarrow \\frac{1/x}{-1/x^2} = -x \\longrightarrow 0$$\n答案：$0$。\n进阶版（外层 $0 \\cdot \\infty$ 套内层 $\\infty - \\infty$）见本章例题卡《例题：高次根式差有理化》。\n"
+        },
+        {
+          "title": "等价无穷小直接换",
+          "body": "例：求 $\\lim\\limits_{x \\to \\infty} x \\cdot \\arctan \\dfrac{1}{x}$。\n判型：$x \\to \\infty$、$\\arctan \\dfrac{1}{x} \\to 0$，一项趋 $\\infty$、一项趋 $0$，是 $0 \\cdot \\infty$ 型。\n套路：先别急着挪项——$\\dfrac{1}{x} \\to 0$ 时 $\\arctan \\dfrac{1}{x} \\sim \\dfrac{1}{x}$（等价无穷小），乘积直接变成确定式：\n$$x \\cdot \\arctan \\frac{1}{x} \\sim x \\cdot \\frac{1}{x} = 1$$\n答案：$1$。挪项是通用打法，但先判一眼有没有现成的等价关系，能一眼看穿时更快。\n"
+        },
+        {
+          "title": "挪项原则（幂函数挪下去）",
+          "body": "例：求 $\\lim\\limits_{x \\to 0^+} x^2 \\ln x$。\n判型：$x^2 \\to 0$、$\\ln x \\to -\\infty$，是 $0 \\cdot \\infty$ 型。\n套路：挪项原则——对数留分子（求导后变简单），幂函数 $x^2$ 挪到分母变 $x^{-2}$，化成 $\\dfrac{\\infty}{\\infty}$ 型：\n$$x^2 \\ln x = \\frac{\\ln x}{x^{-2}}$$\n洛必达：分子求导得 $\\dfrac{1}{x}$，分母求导得 $-2x^{-3}$：\n$$\\frac{\\ln x}{x^{-2}} \\longrightarrow \\frac{1/x}{-2x^{-3}} = -\\frac{x^2}{2} \\longrightarrow 0$$\n答案：$0$。和例题一对照：$x \\ln x$ 里挪下去的是 $x$，这里挪的是 $x^2$——挪谁不看形式，看谁求导后更简单，永远是对数留、幂函数走。"
+        }
+      ]
+    },
+    {
+      "chapter": "第一章 极限",
+      "title": "∞ − ∞ 型",
+      "template": "题型总述：$\\lim \\big(f(x) - g(x)\\big)$，两项都趋向 $\\infty$，相减后主项抵消。",
+      "essence": "结果取决于相减后剩下的低阶部分：先把差变成商或乘积，未定式才有办法判。",
+      "features": "两个同阶无穷大相减：根式相减、分式相减，或根式减多项式。",
+      "methods": "1. 根式相减 $\\sqrt{A} - \\sqrt{B}$ → 分子有理化（乘共轭，平方差）\n2. 高次根式相减 $\\sqrt[n]{A} - \\sqrt[n]{B}$ → 用 $a^n - b^n$ 因式分解做广义有理化（见例题卡）\n3. 两个分式相减 → 通分合并分式，转为 $\\dfrac{0}{0}$\n4. 都不像 → 提取主项，转为 $0 \\cdot \\infty$ 再处理",
+      "preconditions": "有理化只对根式差有效；通分前先确认两项确实同阶，相减后会降阶。",
+      "example": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( \\sqrt{x^2 + 2x} - x \\right)$。\n判型：两项都趋向 $\\infty$ 且同阶，相减后主项抵消，是 $\\infty - \\infty$ 型，根式相减。\n套路：乘共轭有理化（平方差）：\n$$\\sqrt{x^2 + 2x} - x = \\frac{(x^2 + 2x) - x^2}{\\sqrt{x^2 + 2x} + x} = \\frac{2x}{\\sqrt{x^2 + 2x} + x}$$\n分子分母同除以 $x$（根号里面除以 $x^2$）：\n$$= \\frac{2}{\\sqrt{1 + \\dfrac{2}{x}} + 1} \\longrightarrow \\frac{2}{1 + 1} = 1$$\n答案：$1$。\n\n例：求 $\\lim\\limits_{x \\to 1} \\left( \\dfrac{1}{x - 1} - \\dfrac{2}{x^2 - 1} \\right)$。\n判型：$x \\to 1$ 时两项都趋向 $\\infty$，是 $\\infty - \\infty$ 型；没有根式，是两个分式相减。\n套路：通分合并成一个分式，转成 $0/0$ 型再约分：\n$$\\frac{1}{x - 1} - \\frac{2}{x^2 - 1} = \\frac{(x + 1) - 2}{(x - 1)(x + 1)} = \\frac{x - 1}{(x - 1)(x + 1)} = \\frac{1}{x + 1}$$\n$$\\longrightarrow \\frac{1}{1 + 1} = \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。通分时最容易错的是第二项的符号，合并分子时逐项抄，别凭感觉。\n\n例：求 $\\lim\\limits_{x \\to 0} \\left( \\dfrac{1}{\\ln(1 + x)} - \\dfrac{1}{x} \\right)$。\n判型：$x \\to 0$ 时 $\\ln(1 + x) \\to 0$，两项都趋向 $\\infty$，是 $\\infty - \\infty$ 型，分式相减。\n套路：先通分：\n$$\\frac{1}{\\ln(1 + x)} - \\frac{1}{x} = \\frac{x - \\ln(1 + x)}{x \\ln(1 + x)}$$\n转成 $0/0$ 型后，分子是加减结构用泰勒：$\\ln(1 + x) = x - \\dfrac{x^2}{2} + o(x^2)$，得 $x - \\ln(1 + x) = \\dfrac{x^2}{2} + o(x^2)$；分母用等价无穷小 $\\ln(1 + x) \\sim x$，得 $x \\ln(1 + x) \\sim x^2$：\n$$\\frac{x - \\ln(1 + x)}{x \\ln(1 + x)} = \\frac{\\dfrac{x^2}{2} + o(x^2)}{x^2 + o(x^2)} \\longrightarrow \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。$\\infty - \\infty$ 通分之后往往要再判一次型，接着用 $0/0$ 的套路收尾——两类题型接力是常态。",
+      "pitfalls": "高次根式差还套平方根的共轭乘法（只适合二次根式）；通分时符号抄错。",
+      "mnemonic": "根式有理化，分式先通分。",
+      "source": "skill 套路库 · v1.4.0",
+      "sortOrder": 4,
+      "examples": [
+        {
+          "title": "",
+          "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( \\sqrt{x^2 + 2x} - x \\right)$。\n判型：两项都趋向 $\\infty$ 且同阶，相减后主项抵消，是 $\\infty - \\infty$ 型，根式相减。\n套路：乘共轭有理化（平方差）：\n$$\\sqrt{x^2 + 2x} - x = \\frac{(x^2 + 2x) - x^2}{\\sqrt{x^2 + 2x} + x} = \\frac{2x}{\\sqrt{x^2 + 2x} + x}$$\n分子分母同除以 $x$（根号里面除以 $x^2$）：\n$$= \\frac{2}{\\sqrt{1 + \\dfrac{2}{x}} + 1} \\longrightarrow \\frac{2}{1 + 1} = 1$$\n答案：$1$。\n"
+        },
+        {
+          "title": "分式通分",
+          "body": "例：求 $\\lim\\limits_{x \\to 1} \\left( \\dfrac{1}{x - 1} - \\dfrac{2}{x^2 - 1} \\right)$。\n判型：$x \\to 1$ 时两项都趋向 $\\infty$，是 $\\infty - \\infty$ 型；没有根式，是两个分式相减。\n套路：通分合并成一个分式，转成 $0/0$ 型再约分：\n$$\\frac{1}{x - 1} - \\frac{2}{x^2 - 1} = \\frac{(x + 1) - 2}{(x - 1)(x + 1)} = \\frac{x - 1}{(x - 1)(x + 1)} = \\frac{1}{x + 1}$$\n$$\\longrightarrow \\frac{1}{1 + 1} = \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。通分时最容易错的是第二项的符号，合并分子时逐项抄，别凭感觉。\n"
+        },
+        {
+          "title": "通分 + 泰勒收尾",
+          "body": "例：求 $\\lim\\limits_{x \\to 0} \\left( \\dfrac{1}{\\ln(1 + x)} - \\dfrac{1}{x} \\right)$。\n判型：$x \\to 0$ 时 $\\ln(1 + x) \\to 0$，两项都趋向 $\\infty$，是 $\\infty - \\infty$ 型，分式相减。\n套路：先通分：\n$$\\frac{1}{\\ln(1 + x)} - \\frac{1}{x} = \\frac{x - \\ln(1 + x)}{x \\ln(1 + x)}$$\n转成 $0/0$ 型后，分子是加减结构用泰勒：$\\ln(1 + x) = x - \\dfrac{x^2}{2} + o(x^2)$，得 $x - \\ln(1 + x) = \\dfrac{x^2}{2} + o(x^2)$；分母用等价无穷小 $\\ln(1 + x) \\sim x$，得 $x \\ln(1 + x) \\sim x^2$：\n$$\\frac{x - \\ln(1 + x)}{x \\ln(1 + x)} = \\frac{\\dfrac{x^2}{2} + o(x^2)}{x^2 + o(x^2)} \\longrightarrow \\frac{1}{2}$$\n答案：$\\dfrac{1}{2}$。$\\infty - \\infty$ 通分之后往往要再判一次型，接着用 $0/0$ 的套路收尾——两类题型接力是常态。"
+        }
+      ]
+    },
+    {
+      "chapter": "第一章 极限",
+      "title": "1^∞ 型（考研超级高频）",
+      "template": "题型总述：$\\lim \\big(1+a(x)\\big)^{b(x)}$，其中小量 $a(x) \\to 0$，指数 $b(x) \\to \\infty$（底数 $1+a(x) \\to 1$）。",
+      "essence": "考研超级高频。核心公式（老师的习惯写法）一步到位：$\\lim \\big(1+a(x)\\big)^{b(x)} = e^{\\lim a(x)b(x)}$，不用硬凑第二个重要极限。底数没写成 $1+$ 小量时，先把底数减 $1$ 得到那个小量 $a(x)$。",
+      "features": "幂指形式，底数趋向 $1$、指数趋向无穷大；底数通常能拆成 $1 + $ 一个趋向 $0$ 的小量，如 $\\left(1 + \\dfrac{1}{x}\\right)^x$ 一类。",
+      "methods": "1. 先验：底数确实 $\\to 1$、指数 $b(x)$ 确实 $\\to \\infty$\n2. 拆小量：把底数写成 $1 + a(x)$，即 $a(x) = $ 底数 $- 1$\n3. 只算指数部分：$\\lim a(x) \\cdot b(x)$\n4. 结果取 $e$ 的该极限次方",
+      "preconditions": "公式只在 $a(x) \\to 0$（即底数 $\\to 1$）且 $b(x) \\to \\infty$ 时成立；底数不趋向 $1$ 的幂指题不能套。",
+      "example": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( 1 + \\dfrac{2}{x} \\right)^x$。\n判型：底数 $1 + \\dfrac{2}{x} \\to 1$，指数 $x \\to \\infty$，是 $1^\\infty$ 型。\n套路：套公式 $\\lim \\big(1+a(x)\\big)^{b(x)} = e^{\\lim a(x)b(x)}$，这里小量 $a(x) = \\dfrac{2}{x}$、指数 $b(x) = x$，只算指数部分：\n$$a(x)b(x) = \\frac{2}{x} \\cdot x = 2$$\n答案：$e^2$。不用去硬凑第二个重要极限，一步到位。\n\n例：求 $\\lim\\limits_{x \\to \\infty} \\left( \\dfrac{x + 3}{x - 1} \\right)^x$。\n判型：底数 $\\dfrac{x + 3}{x - 1} \\to 1$、指数 $x \\to \\infty$，是 $1^\\infty$ 型，但底数不是现成的 $1 + $ 小量形式。\n套路：先把底数减 $1$ 拆出小量 $a(x)$：\n$$a(x) = \\frac{x + 3}{x - 1} - 1 = \\frac{4}{x - 1}$$\n再算指数部分：\n$$a(x)b(x) = \\frac{4}{x - 1} \\cdot x = \\frac{4x}{x - 1} \\longrightarrow 4$$\n答案：$e^4$。底数是分式时，减 $1$ 通分一次，小量就出来了。\n\n例：求 $\\lim\\limits_{x \\to 0} (1 - \\sin x)^{\\frac{1}{x}}$。\n判型：底数 $1 - \\sin x \\to 1$、指数 $\\dfrac{1}{x} \\to \\infty$，是 $1^\\infty$ 型（$x \\to 0$ 的版本）。\n套路：套公式，小量 $a(x) = -\\sin x$，用等价无穷小 $\\sin x \\sim x$ 算指数部分：\n$$a(x)b(x) = (-\\sin x) \\cdot \\frac{1}{x} = -\\frac{\\sin x}{x} \\longrightarrow -1$$\n答案：$e^{-1}$。指数部分算出负数很正常，答案就是 $e$ 的负一次方，别因为负号怀疑自己。",
+      "pitfalls": "把 $a(x)$ 写成整个底数（忘了底数要先减 $1$，减完剩下的才是小量 $a(x)$）；底数趋向别的数也硬套公式。",
+      "mnemonic": "$$\\lim \\big(1+a(x)\\big)^{b(x)} = e^{\\lim a(x)b(x)}$$",
+      "source": "skill 套路库 · 公式写法按 junhao 老师习惯修订（2026-12-06）",
+      "sortOrder": 5,
+      "examples": [
+        {
+          "title": "",
+          "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( 1 + \\dfrac{2}{x} \\right)^x$。\n判型：底数 $1 + \\dfrac{2}{x} \\to 1$，指数 $x \\to \\infty$，是 $1^\\infty$ 型。\n套路：套公式 $\\lim \\big(1+a(x)\\big)^{b(x)} = e^{\\lim a(x)b(x)}$，这里小量 $a(x) = \\dfrac{2}{x}$、指数 $b(x) = x$，只算指数部分：\n$$a(x)b(x) = \\frac{2}{x} \\cdot x = 2$$\n答案：$e^2$。不用去硬凑第二个重要极限，一步到位。\n"
+        },
+        {
+          "title": "底数先减 1 拆小量",
+          "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( \\dfrac{x + 3}{x - 1} \\right)^x$。\n判型：底数 $\\dfrac{x + 3}{x - 1} \\to 1$、指数 $x \\to \\infty$，是 $1^\\infty$ 型，但底数不是现成的 $1 + $ 小量形式。\n套路：先把底数减 $1$ 拆出小量 $a(x)$：\n$$a(x) = \\frac{x + 3}{x - 1} - 1 = \\frac{4}{x - 1}$$\n再算指数部分：\n$$a(x)b(x) = \\frac{4}{x - 1} \\cdot x = \\frac{4x}{x - 1} \\longrightarrow 4$$\n答案：$e^4$。底数是分式时，减 $1$ 通分一次，小量就出来了。\n"
+        },
+        {
+          "title": "小量用等价无穷小求",
+          "body": "例：求 $\\lim\\limits_{x \\to 0} (1 - \\sin x)^{\\frac{1}{x}}$。\n判型：底数 $1 - \\sin x \\to 1$、指数 $\\dfrac{1}{x} \\to \\infty$，是 $1^\\infty$ 型（$x \\to 0$ 的版本）。\n套路：套公式，小量 $a(x) = -\\sin x$，用等价无穷小 $\\sin x \\sim x$ 算指数部分：\n$$a(x)b(x) = (-\\sin x) \\cdot \\frac{1}{x} = -\\frac{\\sin x}{x} \\longrightarrow -1$$\n答案：$e^{-1}$。指数部分算出负数很正常，答案就是 $e$ 的负一次方，别因为负号怀疑自己。"
+        }
+      ]
+    },
+    {
+      "chapter": "第一章 极限",
+      "title": "0^0、∞^0 型",
+      "template": "题型总述：$\\lim u(x)^{v(x)}$，底数趋向 $0$ 或 $\\infty$，指数趋向 $0$。",
+      "essence": "幂指未定式统一先取对数，化成 $0 \\cdot \\infty$ 再算，最后取指数还原。",
+      "features": "幂指形式且指数趋 $0$，如 $x^x$、$(\\sin x)^x$ 一类。",
+      "methods": "1. 设 $y = u^v$，两边取对数：$\\ln y = v \\ln u$\n2. 把 $v \\ln u$ 化成 $0 \\cdot \\infty$，算出极限 $L$\n3. 原极限 $= e^{L}$",
+      "preconditions": "取对数前确认底数在所论邻域内为正；算的是 $\\ln y$ 的极限，最后一步不能忘取 $e^L$。",
+      "example": "例：求 $\\lim\\limits_{x \\to 0^+} x^x$。\n判型：底数趋向 $0$、指数也趋向 $0$，是 $0^0$ 型，幂指函数不能直接代入。\n套路：设 $y = x^x$，两边取对数，化成 $0 \\cdot \\infty$：\n$$\\ln y = x \\ln x \\longrightarrow 0$$\n（$x \\ln x$ 的算法见《0·∞ 型》卡的例题：挪 $x$ 到分母，再洛必达。）\n最后一步取指数还原：原极限 $= e^0 = 1$。\n答案：$1$。\n\n例：求 $\\lim\\limits_{x \\to \\infty} (\\ln x)^{\\frac{1}{x}}$。\n判型：底数 $\\ln x \\to \\infty$、指数 $\\dfrac{1}{x} \\to 0$，是 $\\infty^0$ 型。\n套路：设 $y = (\\ln x)^{1/x}$，两边取对数：\n$$\\ln y = \\frac{\\ln \\ln x}{x}$$\n分子 $\\ln \\ln x$ 是对数套对数，增长极慢；洛必达一次：分子求导得 $\\dfrac{1}{x \\ln x}$，分母求导得 $1$：\n$$\\frac{\\ln \\ln x}{x} \\longrightarrow \\frac{1}{x \\ln x} \\longrightarrow 0$$\n最后取指数还原：原极限 $= e^0 = 1$。\n答案：$1$。$\\infty^0$ 和 $0^0$ 是同一套路：取对数 → 化 $0 \\cdot \\infty$ → 还原，别忘最后一步。\n\n例：求 $\\lim\\limits_{x \\to 0^+} (\\sin x)^x$。\n判型：底数 $\\sin x \\to 0$、指数 $x \\to 0$，是 $0^0$ 型；底数在 $x \\to 0^+$ 的邻域内为正，可以取对数。\n套路：设 $y = (\\sin x)^x$，取对数得 $\\ln y = x \\ln \\sin x$。把 $\\ln \\sin x$ 拆成主部 + 趋向 $1$ 的部分：\n$$x \\ln \\sin x = x \\ln x + x \\ln \\frac{\\sin x}{x}$$\n第一项 $x \\ln x \\to 0$（《0·∞ 型》卡例题一的结论）；第二项里 $\\dfrac{\\sin x}{x} \\to 1$，所以 $\\ln \\dfrac{\\sin x}{x} \\to 0$，再乘上 $x \\to 0$ 也趋向 $0$。于是 $\\ln y \\to 0$，取指数还原：\n答案：$e^0 = 1$。小技巧：底数带个\"尾巴\"时，把对数拆开，往往能借用已经算过的极限。",
+      "pitfalls": "算出 $L$ 就当答案，忘了还原成 $e^L$；底数为负的区间硬取对数。",
+      "mnemonic": "先取对数化乘积，算完取 $e^L$ 还原。",
+      "source": "skill 套路库 · v1.4.0",
+      "sortOrder": 6,
+      "examples": [
+        {
+          "title": "",
+          "body": "例：求 $\\lim\\limits_{x \\to 0^+} x^x$。\n判型：底数趋向 $0$、指数也趋向 $0$，是 $0^0$ 型，幂指函数不能直接代入。\n套路：设 $y = x^x$，两边取对数，化成 $0 \\cdot \\infty$：\n$$\\ln y = x \\ln x \\longrightarrow 0$$\n（$x \\ln x$ 的算法见《0·∞ 型》卡的例题：挪 $x$ 到分母，再洛必达。）\n最后一步取指数还原：原极限 $= e^0 = 1$。\n答案：$1$。\n"
+        },
+        {
+          "title": "∞^0 型",
+          "body": "例：求 $\\lim\\limits_{x \\to \\infty} (\\ln x)^{\\frac{1}{x}}$。\n判型：底数 $\\ln x \\to \\infty$、指数 $\\dfrac{1}{x} \\to 0$，是 $\\infty^0$ 型。\n套路：设 $y = (\\ln x)^{1/x}$，两边取对数：\n$$\\ln y = \\frac{\\ln \\ln x}{x}$$\n分子 $\\ln \\ln x$ 是对数套对数，增长极慢；洛必达一次：分子求导得 $\\dfrac{1}{x \\ln x}$，分母求导得 $1$：\n$$\\frac{\\ln \\ln x}{x} \\longrightarrow \\frac{1}{x \\ln x} \\longrightarrow 0$$\n最后取指数还原：原极限 $= e^0 = 1$。\n答案：$1$。$\\infty^0$ 和 $0^0$ 是同一套路：取对数 → 化 $0 \\cdot \\infty$ → 还原，别忘最后一步。\n"
+        },
+        {
+          "title": "0^0 型（底数带尾巴先拆对数）",
+          "body": "例：求 $\\lim\\limits_{x \\to 0^+} (\\sin x)^x$。\n判型：底数 $\\sin x \\to 0$、指数 $x \\to 0$，是 $0^0$ 型；底数在 $x \\to 0^+$ 的邻域内为正，可以取对数。\n套路：设 $y = (\\sin x)^x$，取对数得 $\\ln y = x \\ln \\sin x$。把 $\\ln \\sin x$ 拆成主部 + 趋向 $1$ 的部分：\n$$x \\ln \\sin x = x \\ln x + x \\ln \\frac{\\sin x}{x}$$\n第一项 $x \\ln x \\to 0$（《0·∞ 型》卡例题一的结论）；第二项里 $\\dfrac{\\sin x}{x} \\to 1$，所以 $\\ln \\dfrac{\\sin x}{x} \\to 0$，再乘上 $x \\to 0$ 也趋向 $0$。于是 $\\ln y \\to 0$，取指数还原：\n答案：$e^0 = 1$。小技巧：底数带个\"尾巴\"时，把对数拆开，往往能借用已经算过的极限。"
+        }
+      ]
+    },
+    {
+      "chapter": "第一章 极限",
+      "title": "求极限参数 a, b",
+      "template": "题型总述：$\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt[k]{P(x)} - ax - b \\Big) = C$，求参数 $a, b$。",
+      "essence": "本质是求函数斜渐近线 $y = ax + b$ 的参数：让根式展开后的一次项、常数项与 $ax + b$ 对照消解。",
+      "features": "$k$ 次根式包裹多项式，减去一次式 $ax + b$，$x \\to \\infty$，极限为有限常数。",
+      "methods": "方法 1：二项式泰勒展开（✅ 首选，推荐）\n1. 根号内提取最高次项放到根号外面：$\\sqrt[k]{Ax^m + \\cdots} = x^{m/k} \\cdot \\sqrt[k]{1 + \\text{小量}}$\n2. 对 $(1 + u)^{\\alpha}$ 展开：$(1 + u)^{\\alpha} = 1 + \\alpha u + o(u)$\n3. 展开到常数项，按 x 的系数、常数项逐项对照，解出 a, b\n方法 2：有理化（备选，根指数小时可用，项数多时易乱）",
+      "preconditions": "必须满足 $\\dfrac{m}{k} = 1$：开方之后主项才是一次 $x$，才有解；否则极限一定无穷，无解。",
+      "example": "例：$\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt[3]{1 - x^3} - ax - b \\Big) = 0$。提取 $x^3$ 得 $\\sqrt[3]{1 - x^3} = -x \\sqrt[3]{1 - \\dfrac{1}{x^3}}$，再二项式展开 $\\left(1 - \\dfrac{1}{x^3}\\right)^{1/3} = 1 - \\dfrac{1}{3x^3} + o\\left(\\dfrac{1}{x^3}\\right)$，代入得 $-x + \\dfrac{1}{3x^2} + o\\left(\\dfrac{1}{x^2}\\right) - ax - b$，对照系数：一次项 $-1 - a = 0$、常数项 $-b = 0$，故 $a = -1$，$b = 0$ ✓\n\n例：$\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt{x^2 + x} - ax - b \\Big) = 0$，求 $a, b$。\n判型：根指数只有 $2$，有理化法够用，不必上泰勒——这正是备选方法的适用场合。\n第一步定 $a$：整体除以 $x$，$\\dfrac{\\sqrt{x^2 + x}}{x} - a - \\dfrac{b}{x} \\to 1 - a$；极限有限必须 $1 - a = 0$，得 $a = 1$。\n第二步定 $b$：$b = \\lim\\limits_{x \\to \\infty} \\left( \\sqrt{x^2 + x} - x \\right)$，乘共轭有理化：\n$$\\sqrt{x^2 + x} - x = \\frac{x}{\\sqrt{x^2 + x} + x} = \\frac{1}{\\sqrt{1 + \\dfrac{1}{x}} + 1} \\longrightarrow \\frac{1}{2}$$\n答案：$a = 1$，$b = \\dfrac{1}{2}$。流程是\"先定 $a$（看一次项）、再定 $b$（剩下的就是一个 $\\infty - \\infty$ 极限）\"，和泰勒法殊途同归。\n\n例：已知 $\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt{4x^2 + 2x} - ax - b \\Big) = 1$，求 $a, b$。\n判型：还是根式减一次式，但这次极限等于 $1$ 而不是 $0$——常数项对照时要对上这个 $1$，是最常见的变式坑。\n套路：提取主项 $\\sqrt{4x^2 + 2x} = 2x \\sqrt{1 + \\dfrac{1}{2x}}$，二项式展开：\n$$2x \\left( 1 + \\frac{1}{4x} + o\\left(\\frac{1}{x}\\right) \\right) = 2x + \\frac{1}{2} + o(1)$$\n代入原式：$(2 - a)x + \\left( \\dfrac{1}{2} - b \\right) + o(1) \\longrightarrow 1$。\n对照：一次项 $2 - a = 0$ 得 $a = 2$；常数项 $\\dfrac{1}{2} - b = 1$ 得 $b = -\\dfrac{1}{2}$。\n答案：$a = 2$，$b = -\\dfrac{1}{2}$。自检：$b$ 是负数完全正常——题目给的极限值 $1$ 比根式自带的常数项 $\\dfrac{1}{2}$ 大，差额要靠 $-b$ 补上 ✓。",
+      "pitfalls": "展开阶数不够，常数项还没出来就停手对照；提取最高次项时 $x \\to -\\infty$ 的符号问题。",
+      "mnemonic": "提主项、泰勒展开、对系数。",
+      "source": "skill 套路库 · v1.4.0",
+      "sortOrder": 7,
+      "examples": [
+        {
+          "title": "",
+          "body": "例：$\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt[3]{1 - x^3} - ax - b \\Big) = 0$。提取 $x^3$ 得 $\\sqrt[3]{1 - x^3} = -x \\sqrt[3]{1 - \\dfrac{1}{x^3}}$，再二项式展开 $\\left(1 - \\dfrac{1}{x^3}\\right)^{1/3} = 1 - \\dfrac{1}{3x^3} + o\\left(\\dfrac{1}{x^3}\\right)$，代入得 $-x + \\dfrac{1}{3x^2} + o\\left(\\dfrac{1}{x^2}\\right) - ax - b$，对照系数：一次项 $-1 - a = 0$、常数项 $-b = 0$，故 $a = -1$，$b = 0$ ✓\n"
+        },
+        {
+          "title": "有理化法（备选方法实战）",
+          "body": "例：$\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt{x^2 + x} - ax - b \\Big) = 0$，求 $a, b$。\n判型：根指数只有 $2$，有理化法够用，不必上泰勒——这正是备选方法的适用场合。\n第一步定 $a$：整体除以 $x$，$\\dfrac{\\sqrt{x^2 + x}}{x} - a - \\dfrac{b}{x} \\to 1 - a$；极限有限必须 $1 - a = 0$，得 $a = 1$。\n第二步定 $b$：$b = \\lim\\limits_{x \\to \\infty} \\left( \\sqrt{x^2 + x} - x \\right)$，乘共轭有理化：\n$$\\sqrt{x^2 + x} - x = \\frac{x}{\\sqrt{x^2 + x} + x} = \\frac{1}{\\sqrt{1 + \\dfrac{1}{x}} + 1} \\longrightarrow \\frac{1}{2}$$\n答案：$a = 1$，$b = \\dfrac{1}{2}$。流程是\"先定 $a$（看一次项）、再定 $b$（剩下的就是一个 $\\infty - \\infty$ 极限）\"，和泰勒法殊途同归。\n"
+        },
+        {
+          "title": "极限值不为 0 的版本",
+          "body": "例：已知 $\\lim\\limits_{x \\to \\infty} \\Big( \\sqrt{4x^2 + 2x} - ax - b \\Big) = 1$，求 $a, b$。\n判型：还是根式减一次式，但这次极限等于 $1$ 而不是 $0$——常数项对照时要对上这个 $1$，是最常见的变式坑。\n套路：提取主项 $\\sqrt{4x^2 + 2x} = 2x \\sqrt{1 + \\dfrac{1}{2x}}$，二项式展开：\n$$2x \\left( 1 + \\frac{1}{4x} + o\\left(\\frac{1}{x}\\right) \\right) = 2x + \\frac{1}{2} + o(1)$$\n代入原式：$(2 - a)x + \\left( \\dfrac{1}{2} - b \\right) + o(1) \\longrightarrow 1$。\n对照：一次项 $2 - a = 0$ 得 $a = 2$；常数项 $\\dfrac{1}{2} - b = 1$ 得 $b = -\\dfrac{1}{2}$。\n答案：$a = 2$，$b = -\\dfrac{1}{2}$。自检：$b$ 是负数完全正常——题目给的极限值 $1$ 比根式自带的常数项 $\\dfrac{1}{2}$ 大，差额要靠 $-b$ 补上 ✓。"
+        }
+      ]
+    },
+    {
+      "chapter": "第一章 极限",
+      "title": "间断点分类",
+      "template": "题型总述：给分段函数或含无定义点的函数，判断各间断点的类型（第一章·连续，选择 / 填空稳拿分）。",
+      "essence": "分类只看左右极限：双侧都存在 → 第一类；至少一侧不存在 → 第二类。",
+      "features": "题干给出分段函数、衔接点或无定义点，问间断点是可去、跳跃还是第二类。",
+      "methods": "1. 先圈嫌疑点：无定义点 + 分段衔接点，一个不漏\n2. 对每个嫌疑点分别算左极限、右极限\n3. 对表分类：双侧存在且相等但函数值不存在 / 不等 → 可去间断点（第一类）；双侧存在但不相等 → 跳跃间断点（第一类）；至少一侧不存在（趋无穷或振荡）→ 第二类（无穷间断点 / 振荡间断点）",
+      "preconditions": "每个嫌疑点都必须算双侧极限，只算一侧不能下结论。",
+      "example": "例：讨论 $f(x) = \\dfrac{x^2 - x}{x^2 - 1}$ 的间断点类型。\n第一步，圈嫌疑点：分母为 $0$ 得 $x = 1$ 与 $x = -1$，两点都无定义，都是嫌疑点。\n先化简（$x \\ne 1$ 时约去公因子 $x - 1$）：\n$$f(x) = \\frac{x(x - 1)}{(x - 1)(x + 1)} = \\frac{x}{x + 1}$$\n看 $x = 1$：左右极限都等于 $\\dfrac{1}{2}$，存在且相等，只是函数在该点没定义 → **可去间断点**（第一类）。\n看 $x = -1$：$\\dfrac{x}{x + 1}$ 中分子趋向 $-1$、分母趋向 $0$，极限为 $\\infty$，不存在 → **第二类间断点**（无穷间断点）。\n结论：$x = 1$ 是可去间断点，$x = -1$ 是第二类间断点。\n\n例：讨论 $f(x) = \\begin{cases} x + 2, & x < 1, \\\\ 5, & x = 1, \\\\ 2x, & x > 1 \\end{cases}$ 在 $x = 1$ 处的间断点类型。\n第一步，圈嫌疑点：分段衔接点 $x = 1$。\n第二步，算双侧极限：左极限用左段，$\\lim\\limits_{x \\to 1^-} (x + 2) = 3$；右极限用右段，$\\lim\\limits_{x \\to 1^+} 2x = 2$。\n第三步，对表分类：左右极限都存在，但 $3 \\ne 2$ 不相等 → **跳跃间断点**（第一类）。\n结论：$x = 1$ 是跳跃间断点。注意函数值 $f(1) = 5$ 全程没用上——跳跃的判定只看左右极限相不相等，和函数值取多少无关，这是最常见的干扰项。\n\n例：讨论 $f(x) = \\sin \\dfrac{1}{x}$ 在 $x = 0$ 处的间断点类型。\n第一步，圈嫌疑点：$x = 0$ 处无定义，是嫌疑点。\n第二步，看极限：$x \\to 0$ 时 $\\dfrac{1}{x} \\to \\infty$，$\\sin \\dfrac{1}{x}$ 在 $-1$ 与 $1$ 之间来回振荡，左右极限都不存在（不是趋向 $\\infty$，是根本定不下来）。\n第三步，对表分类：至少一侧极限不存在 → **第二类间断点**，具体叫振荡间断点。\n结论：$x = 0$ 是第二类（振荡）间断点。和无穷间断点（如 $\\dfrac{1}{x}$ 在 $0$ 点）区分开：无穷型是极限为 $\\infty$，振荡型是极限不存在、也不趋向 $\\infty$——同属第二类，选项里常放在一起。",
+      "pitfalls": "把「函数在该点没定义」直接判成第二类——可去间断点同样没定义；振荡型如 $\\sin \\dfrac{1}{x}$ 在 $0$ 点是第二类，不是无穷型。",
+      "mnemonic": "先找点、算双侧、对表分类。",
+      "source": "每日小技巧 第 1 期 · skill v1.4.0",
+      "sortOrder": 8,
+      "examples": [
+        {
+          "title": "",
+          "body": "例：讨论 $f(x) = \\dfrac{x^2 - x}{x^2 - 1}$ 的间断点类型。\n第一步，圈嫌疑点：分母为 $0$ 得 $x = 1$ 与 $x = -1$，两点都无定义，都是嫌疑点。\n先化简（$x \\ne 1$ 时约去公因子 $x - 1$）：\n$$f(x) = \\frac{x(x - 1)}{(x - 1)(x + 1)} = \\frac{x}{x + 1}$$\n看 $x = 1$：左右极限都等于 $\\dfrac{1}{2}$，存在且相等，只是函数在该点没定义 → **可去间断点**（第一类）。\n看 $x = -1$：$\\dfrac{x}{x + 1}$ 中分子趋向 $-1$、分母趋向 $0$，极限为 $\\infty$，不存在 → **第二类间断点**（无穷间断点）。\n结论：$x = 1$ 是可去间断点，$x = -1$ 是第二类间断点。\n"
+        },
+        {
+          "title": "跳跃间断点",
+          "body": "例：讨论 $f(x) = \\begin{cases} x + 2, & x < 1, \\\\ 5, & x = 1, \\\\ 2x, & x > 1 \\end{cases}$ 在 $x = 1$ 处的间断点类型。\n第一步，圈嫌疑点：分段衔接点 $x = 1$。\n第二步，算双侧极限：左极限用左段，$\\lim\\limits_{x \\to 1^-} (x + 2) = 3$；右极限用右段，$\\lim\\limits_{x \\to 1^+} 2x = 2$。\n第三步，对表分类：左右极限都存在，但 $3 \\ne 2$ 不相等 → **跳跃间断点**（第一类）。\n结论：$x = 1$ 是跳跃间断点。注意函数值 $f(1) = 5$ 全程没用上——跳跃的判定只看左右极限相不相等，和函数值取多少无关，这是最常见的干扰项。\n"
+        },
+        {
+          "title": "振荡间断点",
+          "body": "例：讨论 $f(x) = \\sin \\dfrac{1}{x}$ 在 $x = 0$ 处的间断点类型。\n第一步，圈嫌疑点：$x = 0$ 处无定义，是嫌疑点。\n第二步，看极限：$x \\to 0$ 时 $\\dfrac{1}{x} \\to \\infty$，$\\sin \\dfrac{1}{x}$ 在 $-1$ 与 $1$ 之间来回振荡，左右极限都不存在（不是趋向 $\\infty$，是根本定不下来）。\n第三步，对表分类：至少一侧极限不存在 → **第二类间断点**，具体叫振荡间断点。\n结论：$x = 0$ 是第二类（振荡）间断点。和无穷间断点（如 $\\dfrac{1}{x}$ 在 $0$ 点）区分开：无穷型是极限为 $\\infty$，振荡型是极限不存在、也不趋向 $\\infty$——同属第二类，选项里常放在一起。"
+        }
+      ]
+    },
+    {
+      "chapter": "第一章 极限",
+      "title": "例题：高次根式差有理化（0·∞ 套 ∞−∞）",
+      "template": "题目：$$\\lim_{x \\to \\infty} x^{\\frac{8}{5}} \\left( \\sqrt[5]{x^2 + 2} - \\sqrt[5]{x^2 + 1} \\right)$$",
+      "essence": "外层是 $0 \\cdot \\infty$，内层套着 $\\infty - \\infty$：根式差衰减的阶数正好是 $x^{-8/5}$，与外面的 $x^{8/5}$ 对阶得到常数。本质是比较衰减阶数。",
+      "features": "$x^{8/5} \\to \\infty$，根式差 $\\to 0$（两项都 $\\sim x^{2/5}$，相减后主项抵消）。第一步必须先处理内层根式差，乘积本身没法直接判。",
+      "methods": "1. 先判外层型：$0 \\cdot \\infty$，别急着挪项\n2. 内层广义有理化：设 $A = \\sqrt[5]{x^2 + 2}$，$B = \\sqrt[5]{x^2 + 1}$，用 $a^5 - b^5$ 因式分解\n3. 分母取主阶：分母共 $5$ 项，每项都 $\\sim x^{8/5}$，故分母 $\\sim 5x^{8/5}$\n4. 与外层 $x^{8/5}$ 对阶，得常数",
+      "preconditions": "$n$ 次根式差要用 $a^n - b^n$ 因式分解，分母恰有 $n$ 项且每项同阶；本例 $n = 5$。",
+      "example": "完整过程：由 $A^5 - B^5 = (x^2 + 2) - (x^2 + 1) = 1$，得 $$A - B = \\frac{1}{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}$$ 原式 $= \\dfrac{x^{8/5}}{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}$，分母除以 $x^{8/5}$ 后每一项都 $\\to 1$，共 $5$ 项： $$\\frac{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}{x^{8/5}} \\longrightarrow 5$$ 所以原式 $\\longrightarrow \\dfrac{1}{5}$。自检：泰勒估阶 $\\sqrt[5]{x^2 + c} \\approx x^{2/5} + \\dfrac{c}{5} x^{-8/5}$，两项相减得 $\\dfrac{2 - 1}{5} x^{-8/5}$，再乘 $x^{8/5}$ 正好 $\\dfrac{1}{5}$ ✓\n\n例：求 $\\lim\\limits_{x \\to \\infty} \\left( \\sqrt[3]{x^3 + 3x^2} - x \\right)$。\n判型：$\\infty - \\infty$ 型，三次根式差，平方根的共轭乘法在这里不管用。\n套路：设 $A = \\sqrt[3]{x^3 + 3x^2}$、$B = x$，用 $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$ 做广义有理化：\n$$A - B = \\frac{A^3 - B^3}{A^2 + AB + B^2} = \\frac{3x^2}{A^2 + AB + B^2}$$\n分母共 $3$ 项，每项都 $\\sim x^2$，所以分母 $\\sim 3x^2$：\n$$\\frac{3x^2}{A^2 + AB + B^2} \\longrightarrow \\frac{3x^2}{3x^2} = 1$$\n答案：$1$。自检：泰勒估阶 $\\sqrt[3]{x^3 + 3x^2} = x \\left(1 + \\dfrac{3}{x}\\right)^{1/3} \\approx x \\left(1 + \\dfrac{1}{x}\\right) = x + 1$，差正好趋向 $1$ ✓。和五次那道对照：分母项数 $=$ 根指数 $n$，这是这类题唯一要数清的数。\n\n例：求 $\\lim\\limits_{x \\to \\infty} x^{\\frac{2}{3}} \\left( \\sqrt[3]{x + 1} - \\sqrt[3]{x} \\right)$。\n判型：外层 $0 \\cdot \\infty$（$x^{2/3} \\to \\infty$，根式差 $\\to 0$），内层 $\\infty - \\infty$，和例题一同一骨架，只是根指数换成 $3$。\n先估阶（泰勒）：$\\sqrt[3]{x + c} \\approx x^{1/3} + \\dfrac{c}{3} x^{-2/3}$，两项相减 $\\approx \\dfrac{1}{3} x^{-2/3}$，乘上 $x^{2/3}$ 预计得 $\\dfrac{1}{3}$——先有答案再动手，不容易算偏。\n完整过程：设 $A = \\sqrt[3]{x + 1}$、$B = \\sqrt[3]{x}$，由 $A^3 - B^3 = 1$ 得\n$$A - B = \\frac{1}{A^2 + AB + B^2}$$\n原式 $= \\dfrac{x^{2/3}}{A^2 + AB + B^2}$；分母共 $3$ 项、每项都 $\\sim x^{2/3}$，除以 $x^{2/3}$ 后每项 $\\to 1$，分母整体 $\\to 3$：\n答案：$\\dfrac{1}{3}$，与估阶一致 ✓。",
+      "pitfalls": "五次根式差不能像平方根那样乘个共轭就完事；分母是 5 项不是 4 项，数错项数最后系数就错。",
+      "mnemonic": "判型 → $a^n - b^n$ 有理化 → 分母数清 $n$ 项取主阶。",
+      "source": "拍图讲题沉淀 · skill v1.2.0 新增分支",
+      "sortOrder": 9,
+      "examples": [
+        {
+          "title": "",
+          "body": "完整过程：由 $A^5 - B^5 = (x^2 + 2) - (x^2 + 1) = 1$，得 $$A - B = \\frac{1}{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}$$ 原式 $= \\dfrac{x^{8/5}}{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}$，分母除以 $x^{8/5}$ 后每一项都 $\\to 1$，共 $5$ 项： $$\\frac{A^4 + A^3 B + A^2 B^2 + A B^3 + B^4}{x^{8/5}} \\longrightarrow 5$$ 所以原式 $\\longrightarrow \\dfrac{1}{5}$。自检：泰勒估阶 $\\sqrt[5]{x^2 + c} \\approx x^{2/5} + \\dfrac{c}{5} x^{-8/5}$，两项相减得 $\\dfrac{2 - 1}{5} x^{-8/5}$，再乘 $x^{8/5}$ 正好 $\\dfrac{1}{5}$ ✓\n"
+        },
+        {
+          "title": "三次根式差（n = 3）",
+          "body": "例：求 $\\lim\\limits_{x \\to \\infty} \\left( \\sqrt[3]{x^3 + 3x^2} - x \\right)$。\n判型：$\\infty - \\infty$ 型，三次根式差，平方根的共轭乘法在这里不管用。\n套路：设 $A = \\sqrt[3]{x^3 + 3x^2}$、$B = x$，用 $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$ 做广义有理化：\n$$A - B = \\frac{A^3 - B^3}{A^2 + AB + B^2} = \\frac{3x^2}{A^2 + AB + B^2}$$\n分母共 $3$ 项，每项都 $\\sim x^2$，所以分母 $\\sim 3x^2$：\n$$\\frac{3x^2}{A^2 + AB + B^2} \\longrightarrow \\frac{3x^2}{3x^2} = 1$$\n答案：$1$。自检：泰勒估阶 $\\sqrt[3]{x^3 + 3x^2} = x \\left(1 + \\dfrac{3}{x}\\right)^{1/3} \\approx x \\left(1 + \\dfrac{1}{x}\\right) = x + 1$，差正好趋向 $1$ ✓。和五次那道对照：分母项数 $=$ 根指数 $n$，这是这类题唯一要数清的数。\n"
+        },
+        {
+          "title": "先估阶、再定系数",
+          "body": "例：求 $\\lim\\limits_{x \\to \\infty} x^{\\frac{2}{3}} \\left( \\sqrt[3]{x + 1} - \\sqrt[3]{x} \\right)$。\n判型：外层 $0 \\cdot \\infty$（$x^{2/3} \\to \\infty$，根式差 $\\to 0$），内层 $\\infty - \\infty$，和例题一同一骨架，只是根指数换成 $3$。\n先估阶（泰勒）：$\\sqrt[3]{x + c} \\approx x^{1/3} + \\dfrac{c}{3} x^{-2/3}$，两项相减 $\\approx \\dfrac{1}{3} x^{-2/3}$，乘上 $x^{2/3}$ 预计得 $\\dfrac{1}{3}$——先有答案再动手，不容易算偏。\n完整过程：设 $A = \\sqrt[3]{x + 1}$、$B = \\sqrt[3]{x}$，由 $A^3 - B^3 = 1$ 得\n$$A - B = \\frac{1}{A^2 + AB + B^2}$$\n原式 $= \\dfrac{x^{2/3}}{A^2 + AB + B^2}$；分母共 $3$ 项、每项都 $\\sim x^{2/3}$，除以 $x^{2/3}$ 后每项 $\\to 1$，分母整体 $\\to 3$：\n答案：$\\dfrac{1}{3}$，与估阶一致 ✓。"
+        }
+      ]
+    },
+    {
+      "chapter": "第一章 极限",
+      "title": "无穷小的比较（阶的比较）",
+      "template": "题型总述：比较 $x \\to x_0$ 时两个无穷小量 $\\alpha(x)$、$\\beta(x)$ 的阶：判断是等价、高阶、低阶、同阶，还是 $k$ 阶无穷小（第一章·极限，选择题高频）。",
+      "essence": "本质是看比值 $\\dfrac{\\alpha}{\\beta}$ 的极限：比值趋向 $1$ 说明两者同速趋 $0$（等价），趋向 $0$ 说明分子更快（高阶），趋向 $\\infty$ 说明分母更快（低阶）。阶数 $k$ 则是问 $\\alpha$ 相当于 $\\beta^k$ 的几倍速度。",
+      "features": "题干给出两个都趋向 $0$ 的量，问「$\\alpha$ 是 $\\beta$ 的什么阶」或「$\\alpha$ 与 $\\beta$ 是什么关系」；常出现在 $x \\to 0$ 的选择题，带 $\\sin x$、$1 - \\cos x$、$e^x - 1$、$\\ln(1 + x)$、$x - \\sin x$ 一类。",
+      "methods": "1. 先确认两者都是无穷小：$\\alpha \\to 0$ 且 $\\beta \\to 0$（有一方不是无穷小就不是本题型）\n2. 首选：算比值极限 $\\lim \\dfrac{\\alpha(x)}{\\beta(x)}$——能用等价无穷小先换乘除因子化简（注意只换乘除因子）\n3. 对照结论：比值 $\\to 1$ → 等价无穷小；$\\to 0$ → $\\alpha$ 是 $\\beta$ 的高阶无穷小；$\\to \\infty$ → $\\alpha$ 是 $\\beta$ 的低阶无穷小；$\\to C \\ne 0, 1$ 的常数 → 同阶无穷小\n4. 问 $k$ 阶时：算 $\\lim \\dfrac{\\alpha(x)}{\\beta(x)^k}$，找使极限为非零常数的 $k$；常用泰勒展开到第一个非零项直接读出阶数\n5. 备选：泰勒展开直接读阶——把 $\\alpha$、$\\beta$ 都展开到第一个非零项，比较最低次幂",
+      "preconditions": "两者必须都是无穷小（都趋向 $0$）；用等价无穷小替换时只能换乘除因子，加减里先泰勒；求 $k$ 阶时 $k$ 必须是正数。",
+      "example": "例：$x \\to 0$ 时，比较 $\\alpha = x - \\sin x$ 与 $\\beta = x^3$ 的阶。\n判型：$x \\to 0$ 时 $\\alpha \\to 0$、$\\beta \\to 0$，两者都是无穷小。\n套路：用泰勒展开读阶：$\\sin x = x - \\dfrac{x^3}{6} + o(x^3)$，所以\n$$\\alpha = x - \\sin x = \\frac{x^3}{6} + o(x^3)$$\n算比值：\n$$\\frac{\\alpha}{\\beta} = \\frac{\\dfrac{x^3}{6} + o(x^3)}{x^3} = \\frac{1}{6} + o(1) \\longrightarrow \\frac{1}{6}$$\n结论：比值趋向非零常数 $\\dfrac{1}{6}$，所以 $\\alpha$ 是 $\\beta$ 的同阶无穷小，且是 $x$ 的 $3$ 阶无穷小。\n答案：$x - \\sin x$ 是 $x^3$ 的同阶无穷小（$3$ 阶）。\n自检：$\\sin x$ 展开到 $x^3$ 项才出现第一个非零项，阶数就是 $3$ ✓；若只展开到 $x$ 项会误以为 $\\alpha = 0$，错。\n\n例：$x \\to 0$ 时，判断 $1 - \\cos x$ 是 $x$ 的几阶无穷小。\n判型：$1 - \\cos x \\to 0$、$x \\to 0$，两者都是无穷小，问阶数。\n套路：这道不用现算比值——常用等价无穷小里直接有 $1 - \\cos x \\sim \\dfrac{x^2}{2}$（$x \\to 0$），即\n$$\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2} = \\frac{1}{2} \\ne 0$$\n比值趋向非零常数，说明 $1 - \\cos x$ 与 $x^2$ 同阶。\n答案：$1 - \\cos x$ 是 $x$ 的 $2$ 阶无穷小。常用等价表（$\\sin x \\sim x$、$e^x - 1 \\sim x$、$\\ln(1 + x) \\sim x$、$1 - \\cos x \\sim \\dfrac{x^2}{2}$）背熟，这类题就是查表读阶。\n\n例：已知 $x \\to 0$ 时 $\\ln(1 + x) - x$ 与 $x^k$ 是同阶无穷小，求 $k$。\n判型：$\\ln(1 + x) - x \\to 0$，是加减结构，不能用等价无穷小直接换，改走\"试 $k$ + 洛必达\"。\n套路：同阶要求 $\\lim\\limits_{x \\to 0} \\dfrac{\\ln(1 + x) - x}{x^k}$ 为非零常数。先试 $k = 2$，洛必达一次：\n$$\\frac{\\ln(1 + x) - x}{x^2} \\longrightarrow \\frac{\\dfrac{1}{1 + x} - 1}{2x} = \\frac{-x}{2x(1 + x)} = -\\frac{1}{2(1 + x)} \\longrightarrow -\\frac{1}{2}$$\n极限是非零常数 $-\\dfrac{1}{2}$，试中了。\n答案：$k = 2$。若试出的极限是 $0$，说明 $k$ 猜小了（分子其实是更高阶），是 $\\infty$ 则猜大了，调一档重试——这是没有泰勒思路时最稳的笨办法。自检：泰勒 $\\ln(1 + x) - x = -\\dfrac{x^2}{2} + o(x^2)$，第一个非零项就是 $2$ 阶 ✓。",
+      "pitfalls": "把等价无穷小用在加减里：$x - \\sin x$ 直接换成 $x - x = 0$，阶数全错——加减要先泰勒；比值极限是 $0$ 就说「等价」：比值 $\\to 0$ 是高阶无穷小，不是等价，等价只认比值 $\\to 1$；忘了先验两者都是无穷小：一方不趋 $0$ 时比值没有比较意义。",
+      "mnemonic": "比值极限看阶：1 等价、0 高阶、∞ 低阶、常数同阶。",
+      "source": "每日小技巧第 2 期 · 2026-12-05",
+      "sortOrder": 10,
+      "examples": [
+        {
+          "title": "",
+          "body": "例：$x \\to 0$ 时，比较 $\\alpha = x - \\sin x$ 与 $\\beta = x^3$ 的阶。\n判型：$x \\to 0$ 时 $\\alpha \\to 0$、$\\beta \\to 0$，两者都是无穷小。\n套路：用泰勒展开读阶：$\\sin x = x - \\dfrac{x^3}{6} + o(x^3)$，所以\n$$\\alpha = x - \\sin x = \\frac{x^3}{6} + o(x^3)$$\n算比值：\n$$\\frac{\\alpha}{\\beta} = \\frac{\\dfrac{x^3}{6} + o(x^3)}{x^3} = \\frac{1}{6} + o(1) \\longrightarrow \\frac{1}{6}$$\n结论：比值趋向非零常数 $\\dfrac{1}{6}$，所以 $\\alpha$ 是 $\\beta$ 的同阶无穷小，且是 $x$ 的 $3$ 阶无穷小。\n答案：$x - \\sin x$ 是 $x^3$ 的同阶无穷小（$3$ 阶）。\n自检：$\\sin x$ 展开到 $x^3$ 项才出现第一个非零项，阶数就是 $3$ ✓；若只展开到 $x$ 项会误以为 $\\alpha = 0$，错。\n"
+        },
+        {
+          "title": "等价无穷小直接读阶",
+          "body": "例：$x \\to 0$ 时，判断 $1 - \\cos x$ 是 $x$ 的几阶无穷小。\n判型：$1 - \\cos x \\to 0$、$x \\to 0$，两者都是无穷小，问阶数。\n套路：这道不用现算比值——常用等价无穷小里直接有 $1 - \\cos x \\sim \\dfrac{x^2}{2}$（$x \\to 0$），即\n$$\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2} = \\frac{1}{2} \\ne 0$$\n比值趋向非零常数，说明 $1 - \\cos x$ 与 $x^2$ 同阶。\n答案：$1 - \\cos x$ 是 $x$ 的 $2$ 阶无穷小。常用等价表（$\\sin x \\sim x$、$e^x - 1 \\sim x$、$\\ln(1 + x) \\sim x$、$1 - \\cos x \\sim \\dfrac{x^2}{2}$）背熟，这类题就是查表读阶。\n"
+        },
+        {
+          "title": "洛必达求 k 阶",
+          "body": "例：已知 $x \\to 0$ 时 $\\ln(1 + x) - x$ 与 $x^k$ 是同阶无穷小，求 $k$。\n判型：$\\ln(1 + x) - x \\to 0$，是加减结构，不能用等价无穷小直接换，改走\"试 $k$ + 洛必达\"。\n套路：同阶要求 $\\lim\\limits_{x \\to 0} \\dfrac{\\ln(1 + x) - x}{x^k}$ 为非零常数。先试 $k = 2$，洛必达一次：\n$$\\frac{\\ln(1 + x) - x}{x^2} \\longrightarrow \\frac{\\dfrac{1}{1 + x} - 1}{2x} = \\frac{-x}{2x(1 + x)} = -\\frac{1}{2(1 + x)} \\longrightarrow -\\frac{1}{2}$$\n极限是非零常数 $-\\dfrac{1}{2}$，试中了。\n答案：$k = 2$。若试出的极限是 $0$，说明 $k$ 猜小了（分子其实是更高阶），是 $\\infty$ 则猜大了，调一档重试——这是没有泰勒思路时最稳的笨办法。自检：泰勒 $\\ln(1 + x) - x = -\\dfrac{x^2}{2} + o(x^2)$，第一个非零项就是 $2$ 阶 ✓。"
+        }
+      ]
+    },
+    {
+      "chapter": "第一章 极限",
+      "title": "夹逼准则（数列求和放缩）",
+      "template": "题型总述：求 $n$ 项求和型数列极限，每项长得差不多、只有分母或下标在变，如 $\\lim\\limits_{n \\to \\infty} \\left( \\dfrac{n}{n^2 + 1} + \\dfrac{n}{n^2 + 2} + \\cdots + \\dfrac{n}{n^2 + n} \\right)$；或 $n$ 项连乘开 $n$ 次方（第一章·极限，数列极限稳拿分）。",
+      "essence": "直接求和算不出来，但整个和能被两个能算的量夹住：把每项统一放大、缩小后，两边趋向同一个数，中间这个和的极限就被「挤」出来了。本质是放缩 + 迫敛。",
+      "features": "数列求和共 $n$ 项，每项只有分母/下标在变，通项没有现成求和公式可用；或带根号、$n$ 次根的乘积型；求和项数随 $n$ 增长。",
+      "methods": "1. 先数项数：一共有几项（最后一项下标是 $n$ 就是 $n$ 项），这是放缩后要乘的系数，最容易漏\n2. 找最大项与最小项：分母越小分数越大——把每项分母统一换成最大的得下界、换成最小的得上界\n3. 写夹逼：$n \\cdot \\text{最小项} \\le \\text{原和} \\le n \\cdot \\text{最大项}$\n4. 两边取极限：两边若趋向同一个数 $A$，原极限就是 $A$\n5. 备选（乘积型）：$n$ 项连乘开 $n$ 次方时，先取对数化成求和再夹逼，或对整体放缩后夹逼",
+      "preconditions": "放缩后两边的极限必须相等才能下结论；若两边极限不相等，说明放缩太粗，要换更细的放缩（或留待定积分定义法），不能硬写答案。",
+      "example": "例：求 $\\lim\\limits_{n \\to \\infty} \\left( \\dfrac{n}{n^2 + 1} + \\dfrac{n}{n^2 + 2} + \\cdots + \\dfrac{n}{n^2 + n} \\right)$。\n判型：$n$ 项求和，每项分母从 $n^2 + 1$ 变到 $n^2 + n$，通项随下标变、没法直接求和 → 夹逼准则。\n第一步，定最大最小项：分母 $n^2 + 1$ 最小，所以第一项 $\\dfrac{n}{n^2 + 1}$ 最大；分母 $n^2 + n$ 最大，所以最后一项 $\\dfrac{n}{n^2 + n}$ 最小；一共 $n$ 项。\n第二步，统一放缩：每项都换成最小项得下界、都换成最大项得上界：\n$$n \\cdot \\frac{n}{n^2 + n} \\le \\text{原和} \\le n \\cdot \\frac{n}{n^2 + 1}$$\n即 $\\dfrac{n^2}{n^2 + n} \\le \\text{原和} \\le \\dfrac{n^2}{n^2 + 1}$。\n第三步，两边取极限：$\\dfrac{n^2}{n^2 + n} = \\dfrac{1}{1 + \\dfrac{1}{n}} \\to 1$，$\\dfrac{n^2}{n^2 + 1} \\to 1$，两边都趋向 $1$。\n结论：由夹逼准则，原极限 $= 1$。\n自检：每项约 $\\dfrac{n}{n^2} = \\dfrac{1}{n}$，$n$ 项合计约 $1$ ✓，与答案量级吻合。\n\n例：求 $\\lim\\limits_{n \\to \\infty} \\left( \\dfrac{1}{\\sqrt{n^2 + 1}} + \\dfrac{1}{\\sqrt{n^2 + 2}} + \\cdots + \\dfrac{1}{\\sqrt{n^2 + n}} \\right)$。\n判型：$n$ 项求和，每项只有根号里的下标在变，没有求和公式可用 → 夹逼准则。\n第一步，数项数、定最大最小项：共 $n$ 项；根号里 $n^2 + 1$ 最小，第一项最大；$n^2 + n$ 最大，最后一项最小。\n第二步，统一放缩（每项换成最小项得下界、换成最大项得上界）：\n$$\\frac{n}{\\sqrt{n^2 + n}} \\le \\text{原和} \\le \\frac{n}{\\sqrt{n^2 + 1}}$$\n第三步，两边取极限：$\\dfrac{n}{\\sqrt{n^2 + n}} = \\dfrac{1}{\\sqrt{1 + \\dfrac{1}{n}}} \\to 1$，$\\dfrac{n}{\\sqrt{n^2 + 1}} \\to 1$，两边都趋向 $1$。\n结论：原极限 $= 1$。自检：每项约 $\\dfrac{1}{n}$，$n$ 项合计约 $1$ ✓。和例题一同一骨架：换成根号只是把\"看分母大小\"换成\"看根号里大小\"，放缩方向别反。\n\n例：求 $\\lim\\limits_{n \\to \\infty} \\sqrt[n]{2^n + 3^n}$。\n判型：不是求和，是 $n$ 次根里套着指数和——直接算不出来，但整体能被夹住，走夹逼准则的\"整体放缩\"版。\n套路：抓最大项 $3^n$。下界：丢掉 $2^n$ 只留最大项；上界：把每一项都放大成最大项（共 $2$ 项）：\n$$3^n \\le 2^n + 3^n \\le 2 \\cdot 3^n$$\n同开 $n$ 次方：\n$$3 \\le \\sqrt[n]{2^n + 3^n} \\le 3 \\cdot \\sqrt[n]{2}$$\n$\\sqrt[n]{2} \\to 1$，右边 $\\to 3$，两边同为 $3$。\n结论：原极限 $= 3$。通法：$\\sqrt[n]{a_1^n + \\cdots + a_k^n} \\to \\max a_i$——根号里谁大听谁的，小项开根后都被\"稀释\"掉。",
+      "pitfalls": "项数数错：最后一项下标是 $n$ 就有 $n$ 项，放缩后忘了乘项数；放缩方向反了：分母换大、分数变小，别把上下界写反；两边极限不相等还硬下结论——那是放缩太粗，不是准则失效。",
+      "mnemonic": "数清项、找最大最小、两边夹、同极限就定。",
+      "source": "每日小技巧第 3 期 · 2026-12-05 补收",
+      "sortOrder": 11,
+      "examples": [
+        {
+          "title": "",
+          "body": "例：求 $\\lim\\limits_{n \\to \\infty} \\left( \\dfrac{n}{n^2 + 1} + \\dfrac{n}{n^2 + 2} + \\cdots + \\dfrac{n}{n^2 + n} \\right)$。\n判型：$n$ 项求和，每项分母从 $n^2 + 1$ 变到 $n^2 + n$，通项随下标变、没法直接求和 → 夹逼准则。\n第一步，定最大最小项：分母 $n^2 + 1$ 最小，所以第一项 $\\dfrac{n}{n^2 + 1}$ 最大；分母 $n^2 + n$ 最大，所以最后一项 $\\dfrac{n}{n^2 + n}$ 最小；一共 $n$ 项。\n第二步，统一放缩：每项都换成最小项得下界、都换成最大项得上界：\n$$n \\cdot \\frac{n}{n^2 + n} \\le \\text{原和} \\le n \\cdot \\frac{n}{n^2 + 1}$$\n即 $\\dfrac{n^2}{n^2 + n} \\le \\text{原和} \\le \\dfrac{n^2}{n^2 + 1}$。\n第三步，两边取极限：$\\dfrac{n^2}{n^2 + n} = \\dfrac{1}{1 + \\dfrac{1}{n}} \\to 1$，$\\dfrac{n^2}{n^2 + 1} \\to 1$，两边都趋向 $1$。\n结论：由夹逼准则，原极限 $= 1$。\n自检：每项约 $\\dfrac{n}{n^2} = \\dfrac{1}{n}$，$n$ 项合计约 $1$ ✓，与答案量级吻合。\n"
+        },
+        {
+          "title": "根号型求和",
+          "body": "例：求 $\\lim\\limits_{n \\to \\infty} \\left( \\dfrac{1}{\\sqrt{n^2 + 1}} + \\dfrac{1}{\\sqrt{n^2 + 2}} + \\cdots + \\dfrac{1}{\\sqrt{n^2 + n}} \\right)$。\n判型：$n$ 项求和，每项只有根号里的下标在变，没有求和公式可用 → 夹逼准则。\n第一步，数项数、定最大最小项：共 $n$ 项；根号里 $n^2 + 1$ 最小，第一项最大；$n^2 + n$ 最大，最后一项最小。\n第二步，统一放缩（每项换成最小项得下界、换成最大项得上界）：\n$$\\frac{n}{\\sqrt{n^2 + n}} \\le \\text{原和} \\le \\frac{n}{\\sqrt{n^2 + 1}}$$\n第三步，两边取极限：$\\dfrac{n}{\\sqrt{n^2 + n}} = \\dfrac{1}{\\sqrt{1 + \\dfrac{1}{n}}} \\to 1$，$\\dfrac{n}{\\sqrt{n^2 + 1}} \\to 1$，两边都趋向 $1$。\n结论：原极限 $= 1$。自检：每项约 $\\dfrac{1}{n}$，$n$ 项合计约 $1$ ✓。和例题一同一骨架：换成根号只是把\"看分母大小\"换成\"看根号里大小\"，放缩方向别反。\n"
+        },
+        {
+          "title": "n 次根型（抓最大项放缩）",
+          "body": "例：求 $\\lim\\limits_{n \\to \\infty} \\sqrt[n]{2^n + 3^n}$。\n判型：不是求和，是 $n$ 次根里套着指数和——直接算不出来，但整体能被夹住，走夹逼准则的\"整体放缩\"版。\n套路：抓最大项 $3^n$。下界：丢掉 $2^n$ 只留最大项；上界：把每一项都放大成最大项（共 $2$ 项）：\n$$3^n \\le 2^n + 3^n \\le 2 \\cdot 3^n$$\n同开 $n$ 次方：\n$$3 \\le \\sqrt[n]{2^n + 3^n} \\le 3 \\cdot \\sqrt[n]{2}$$\n$\\sqrt[n]{2} \\to 1$，右边 $\\to 3$，两边同为 $3$。\n结论：原极限 $= 3$。通法：$\\sqrt[n]{a_1^n + \\cdots + a_k^n} \\to \\max a_i$——根号里谁大听谁的，小项开根后都被\"稀释\"掉。"
+        }
+      ]
+    },
+    {
+      "chapter": "第一章 极限",
+      "title": "连续性判定与求连续参数",
+      "template": "题型总述：给分段函数（含参数 $a$），问「在 $x = x_0$ 处是否连续」或「求 $a$ 使 $f(x)$ 在 $x_0$ 处连续」，如 $f(x) = \\begin{cases} \\dfrac{\\sin x}{x}, & x \\ne 0, \\\\ a, & x = 0 \\end{cases}$ 求 $a$（第一章·连续，填空/小题稳拿分）。",
+      "essence": "连续就是三件事同时成立：左极限 = 右极限 = 函数值。求参数就是把这条等式当方程来解 $a$——本质是让极限值与函数值对上号。",
+      "features": "分段函数在衔接点处有一段是含参数的常数或含参数的表达式；问法固定：「求 $a$ 使 $f$ 在 $x_0$ 处（或在定义域内）连续」。",
+      "methods": "1. 锁定衔接点 $x_0$：参数只影响这一点，先只看这一点（其余区间内都是初等函数，自动连续，不用管）\n2. 算左极限、右极限：按左右两段的表达式分别求，常用重要极限、等价无穷小\n3. 写出函数值 $f(x_0)$：认准定义里等号归在哪一段\n4. 列方程：左极限 = 右极限 = $f(x_0)$，解出参数\n5. 若左右极限本身就不相等，则无论参数取何值都不连续，直接下结论，不用再解",
+      "preconditions": "衔接点必须在定义域内、函数在该点有定义；左右极限都存在且相等是连续的前提，缺一不可。",
+      "example": "例：设 $f(x) = \\begin{cases} \\dfrac{\\sin x}{x}, & x < 0, \\\\ a, & x = 0, \\\\ \\dfrac{\\ln(1 + x)}{x}, & x > 0, \\end{cases}$ 求 $a$ 使 $f(x)$ 在 $x = 0$ 处连续。\n第一步，定点：衔接点 $x_0 = 0$，函数值 $f(0) = a$。\n第二步，算左极限：$x \\to 0^-$ 时用左段，重要极限：\n$$\\lim_{x \\to 0^-} \\frac{\\sin x}{x} = 1$$\n第三步，算右极限：$x \\to 0^+$ 时用右段，$\\ln(1 + x) \\sim x$（等价无穷小）：\n$$\\lim_{x \\to 0^+} \\frac{\\ln(1 + x)}{x} = 1$$\n第四步，列方程：连续要求左极限 = 右极限 = $f(0)$，即 $1 = 1 = a$，得 $a = 1$。\n答案：$a = 1$。\n自检：代回 $a = 1$ 后 $\\lim\\limits_{x \\to 0} f(x) = 1 = f(0)$ ✓ 三者相等，确实连续。\n\n例：设 $f(x) = \\begin{cases} e^x, & x < 0, \\\\ a, & x = 0, \\\\ x + 2, & x > 0, \\end{cases}$ 问 $a$ 取何值时 $f(x)$ 在 $x = 0$ 处连续。\n第一步，定点：衔接点 $x_0 = 0$，函数值 $f(0) = a$。\n第二步，先算左右极限：左极限 $\\lim\\limits_{x \\to 0^-} e^x = 1$；右极限 $\\lim\\limits_{x \\to 0^+} (x + 2) = 2$。\n第三步，先判后解：左极限 $1 \\ne 2 =$ 右极限，$\\lim\\limits_{x \\to 0} f(x)$ 根本不存在。\n结论：无论 $a$ 取何值，$f(x)$ 在 $x = 0$ 处都不连续，不用再列方程。这类题就是专门考\"先看左右极限等不等\"——上来就列三相等方程，解出来的 $a$ 是假的。\n\n例：设 $f(x) = \\begin{cases} \\dfrac{x^2 - 1}{x - 1}, & x \\ne 1, \\\\ a, & x = 1, \\end{cases}$ 求 $a$ 使 $f(x)$ 在 $x = 1$ 处连续。\n第一步，定点：$x_0 = 1$，函数值 $f(1) = a$；这一点没有左右两段，只有一个表达式。\n第二步，求极限：$x \\to 1$ 时 $x \\ne 1$，可以先约分：\n$$\\lim_{x \\to 1} \\frac{x^2 - 1}{x - 1} = \\lim_{x \\to 1} (x + 1) = 2$$\n第三步，列方程：连续要求极限 $=$ 函数值，即 $a = 2$。\n答案：$a = 2$。本质：$x = 1$ 本来是个可去间断点（和《间断点分类》卡呼应），定 $a$ 就是把这个\"洞\"补上；约分只能在 $x \\ne 1$ 时做，这正是求极限和求函数值的分工。",
+      "pitfalls": "只算一侧极限就列方程：左右段不同时必须算双侧；函数值认错段：$x = 0$ 归在哪一段看定义里的等号，别想当然；左右极限本身就不相等时还硬解参数——此时无解，结论是取任何 $a$ 都不连续。",
+      "mnemonic": "左极限、右极限、函数值，三相等才连续。",
+      "source": "每日小技巧第 4 期 · 2026-12-05 补收",
+      "sortOrder": 12,
+      "examples": [
+        {
+          "title": "",
+          "body": "例：设 $f(x) = \\begin{cases} \\dfrac{\\sin x}{x}, & x < 0, \\\\ a, & x = 0, \\\\ \\dfrac{\\ln(1 + x)}{x}, & x > 0, \\end{cases}$ 求 $a$ 使 $f(x)$ 在 $x = 0$ 处连续。\n第一步，定点：衔接点 $x_0 = 0$，函数值 $f(0) = a$。\n第二步，算左极限：$x \\to 0^-$ 时用左段，重要极限：\n$$\\lim_{x \\to 0^-} \\frac{\\sin x}{x} = 1$$\n第三步，算右极限：$x \\to 0^+$ 时用右段，$\\ln(1 + x) \\sim x$（等价无穷小）：\n$$\\lim_{x \\to 0^+} \\frac{\\ln(1 + x)}{x} = 1$$\n第四步，列方程：连续要求左极限 = 右极限 = $f(0)$，即 $1 = 1 = a$，得 $a = 1$。\n答案：$a = 1$。\n自检：代回 $a = 1$ 后 $\\lim\\limits_{x \\to 0} f(x) = 1 = f(0)$ ✓ 三者相等，确实连续。\n"
+        },
+        {
+          "title": "左右极限不等（无解情形）",
+          "body": "例：设 $f(x) = \\begin{cases} e^x, & x < 0, \\\\ a, & x = 0, \\\\ x + 2, & x > 0, \\end{cases}$ 问 $a$ 取何值时 $f(x)$ 在 $x = 0$ 处连续。\n第一步，定点：衔接点 $x_0 = 0$，函数值 $f(0) = a$。\n第二步，先算左右极限：左极限 $\\lim\\limits_{x \\to 0^-} e^x = 1$；右极限 $\\lim\\limits_{x \\to 0^+} (x + 2) = 2$。\n第三步，先判后解：左极限 $1 \\ne 2 =$ 右极限，$\\lim\\limits_{x \\to 0} f(x)$ 根本不存在。\n结论：无论 $a$ 取何值，$f(x)$ 在 $x = 0$ 处都不连续，不用再列方程。这类题就是专门考\"先看左右极限等不等\"——上来就列三相等方程，解出来的 $a$ 是假的。\n"
+        },
+        {
+          "title": "先约分求极限再对函数值",
+          "body": "例：设 $f(x) = \\begin{cases} \\dfrac{x^2 - 1}{x - 1}, & x \\ne 1, \\\\ a, & x = 1, \\end{cases}$ 求 $a$ 使 $f(x)$ 在 $x = 1$ 处连续。\n第一步，定点：$x_0 = 1$，函数值 $f(1) = a$；这一点没有左右两段，只有一个表达式。\n第二步，求极限：$x \\to 1$ 时 $x \\ne 1$，可以先约分：\n$$\\lim_{x \\to 1} \\frac{x^2 - 1}{x - 1} = \\lim_{x \\to 1} (x + 1) = 2$$\n第三步，列方程：连续要求极限 $=$ 函数值，即 $a = 2$。\n答案：$a = 2$。本质：$x = 1$ 本来是个可去间断点（和《间断点分类》卡呼应），定 $a$ 就是把这个\"洞\"补上；约分只能在 $x \\ne 1$ 时做，这正是求极限和求函数值的分工。"
+        }
+      ]
+    }
+  ]
+}

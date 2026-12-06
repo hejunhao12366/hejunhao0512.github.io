@@ -1,0 +1,6 @@
+name: math_fixed_routine_explainer
+version: 1.6.2
+title: Math Fixed-Routine Explainer
+description: Explain maths problems and summarise problem types in junhao's fixed-routine style — type features first, core essence, the easily-confused look-alike, a numbered fixed routine with its preconditions, then a fully annotated worked process — when he sends a maths problem, asks why a solution starts that way, or asks to summarise a class of problems.
+category: Learning and customization
+include_in_prompt: false
