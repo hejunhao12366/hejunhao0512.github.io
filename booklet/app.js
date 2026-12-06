@@ -13,6 +13,8 @@ const state = {
   pager: {},               // sortOrder -> example index
   chipsOpen: false,
   inPrint: false,
+  detailChapter: null,     // tablet detail view: current chapter name
+  detailCard: null,        // tablet detail view: selected card sortOrder
 };
 
 const $ = (s, r) => (r || document).querySelector(s);
@@ -72,37 +74,99 @@ async function load() {
   render();
 }
 
-function cardMatches(c) {
-  if (state.chapter !== '全部' && c.chapter !== state.chapter) return false;
+function matchesQuery(c) {
   if (!state.query) return true;
   const q = state.query.toLowerCase();
   const hay = [c.title, c.mnemonic, c.template, c.essence, c.features, c.pitfalls, c.example]
     .join('\n').toLowerCase();
   return hay.includes(q);
 }
+function cardMatches(c) {
+  if (state.chapter !== '全部' && c.chapter !== state.chapter) return false;
+  return matchesQuery(c);
+}
 
-/* ============ nav (sidebar + chips) ============ */
-function buildNav() {
-  const nav = $('#chapterNav');
-  if (nav) {
-    nav.innerHTML = '';
-    const all = document.createElement('button');
-    all.textContent = '全部';
-    const n = document.createElement('span'); n.className = 'n'; n.textContent = cards.length;
-    all.appendChild(n);
-    all.className = state.chapter === '全部' ? 'on' : '';
-    all.onclick = () => setChapter('全部');
-    nav.appendChild(all);
-    for (const ch of chapters) {
-      const b = document.createElement('button');
-      b.textContent = ch.name;
-      const s = document.createElement('span'); s.className = 'n'; s.textContent = ch.cards.length;
-      b.appendChild(s);
-      b.className = state.chapter === ch.name ? 'on' : '';
-      b.onclick = () => setChapter(ch.name);
-      nav.appendChild(b);
-    }
+/* ============ tablet detail view (master-detail, >=768px) ============ */
+function isTablet() {
+  return !!(window.matchMedia && window.matchMedia('(min-width: 768px)').matches);
+}
+function ensureDetailSelection() {
+  if (!chapters.length) return;
+  if (!state.detailChapter || !chapters.some(ch => ch.name === state.detailChapter)) {
+    state.detailChapter = chapters[0].name;
   }
+  const ch = chapters.find(x => x.name === state.detailChapter);
+  if (ch && ch.cards.length && !ch.cards.some(c => c.sortOrder === state.detailCard)) {
+    state.detailCard = ch.cards[0].sortOrder;
+  }
+}
+function detailListCards() {
+  const ch = chapters.find(x => x.name === state.detailChapter) || chapters[0];
+  if (!ch) return [];
+  if (!state.query) return ch.cards;
+  return ch.cards.filter(matchesQuery);
+}
+function setDetailChapter(name) {
+  state.detailChapter = name;
+  state.chapter = name;
+  const ch = chapters.find(x => x.name === name);
+  if (ch && ch.cards.length) state.detailCard = ch.cards[0].sortOrder;
+  render();
+}
+
+/* ============ nav (sidebar: chapter switcher + card list; phone: chips) ============ */
+function buildSideChapter() {
+  const el = $('#sideChapter');
+  if (!el) return;
+  el.innerHTML = '';
+  if (chapters.length <= 1) {
+    const d = document.createElement('div');
+    d.className = 'side-ch-name';
+    d.textContent = state.detailChapter || (chapters[0] ? chapters[0].name : '');
+    el.appendChild(d);
+    return;
+  }
+  const wrap = document.createElement('div');
+  wrap.className = 'side-ch-tabs';
+  for (const ch of chapters) {
+    const b = document.createElement('button');
+    b.className = 'side-ch-tab' + (ch.name === state.detailChapter ? ' on' : '');
+    b.textContent = ch.name;
+    b.onclick = () => setDetailChapter(ch.name);
+    wrap.appendChild(b);
+  }
+  el.appendChild(wrap);
+}
+function buildCardNav() {
+  const nav = $('#cardNav');
+  if (!nav) return;
+  nav.innerHTML = '';
+  for (const c of detailListCards()) {
+    const ch = chapters.find(x => x.name === c.chapter);
+    const num = ch ? ch.cards.indexOf(c) + 1 : 0;
+    const picked = state.selected.has(c.sortOrder);
+    const b = document.createElement('button');
+    b.className = 'cnav-item' + (c.sortOrder === state.detailCard ? ' on' : '');
+    let h = '<span class="num">' + String(num).padStart(2, '0') + '</span>' +
+      '<span class="ttl">' + esc(c.title) + '</span>';
+    if (state.selecting) h += '<span class="pick' + (picked ? ' on' : '') + '"></span>';
+    b.innerHTML = h;
+    b.onclick = () => {
+      if (state.selecting) {
+        picked ? state.selected.delete(c.sortOrder) : state.selected.add(c.sortOrder);
+        render();
+      } else {
+        state.detailCard = c.sortOrder;
+        render();
+      }
+    };
+    nav.appendChild(b);
+  }
+}
+function buildNav() {
+  ensureDetailSelection();
+  buildSideChapter();
+  buildCardNav();
   const chips = $('#chapterChips');
   chips.innerHTML = '';
   const mk = (label, count, val) => {
@@ -164,7 +228,7 @@ function cardBodyHTML(c) {
   h += '<div class="sec"><div class="sec-label">口诀</div><div class="mnemonic-banner">' + fmt(c.mnemonic) + '</div></div>';
   return h;
 }
-function render() {
+function renderList() {
   const content = $('#content');
   content.innerHTML = '';
   let visible = 0;
@@ -202,7 +266,10 @@ function render() {
     content.appendChild(grid);
   }
   $('#emptyState').hidden = visible > 0;
-  // stats
+  updateChrome();
+  typeset(content);
+}
+function updateChrome() {
   const st = $('#statsText');
   if (state.selecting) {
     st.innerHTML = '共 ' + cards.length + ' 张卡 · ' + chapters.length + ' 章&nbsp;&nbsp;·&nbsp;&nbsp;已勾选 <span class="cnt">' +
@@ -217,16 +284,69 @@ function render() {
   if (state.selecting) {
     $('#bottomCount').innerHTML = '已选 <span class="cnt">' + state.selected.size + '</span> 张';
   }
+}
+function renderDetail() {
+  ensureDetailSelection();
+  const list = detailListCards();
+  if (list.length && !list.some(c => c.sortOrder === state.detailCard)) {
+    state.detailCard = list[0].sortOrder;
+  }
+  const content = $('#content');
+  content.innerHTML = '';
+  const c = cards.find(x => x.sortOrder === state.detailCard);
+  if (!c || !list.length) {
+    $('#emptyState').hidden = false;
+    updateChrome();
+    return;
+  }
+  $('#emptyState').hidden = true;
+  const ch = chapters.find(x => x.name === c.chapter);
+  const num = ch ? ch.cards.indexOf(c) + 1 : 0;
+  const el = document.createElement('article');
+  el.className = 'detail';
+  let h = '<div class="detail-head"><span class="card-num">' + String(num).padStart(2, '0') + '</span><div class="card-titles">';
+  h += '<div class="detail-title">' + esc(c.title) + '</div>';
+  h += '<div class="card-mnemonic">口诀：' + fmt(c.mnemonic) + '</div>';
+  h += '<div class="card-meta"><span>' + esc(c.source || '') + '</span>';
+  if (examplesOf(c).length) h += '<span class="tag">含例题</span>';
+  h += '</div></div></div>';
+  h += '<div class="detail-body">' + cardBodyHTML(c) + '</div>';
+  el.innerHTML = h;
+  el.addEventListener('click', (ev) => {
+    const pb = ev.target.closest('[data-pager]');
+    if (pb) pagerStep(ev.target.closest('.example-box'), parseInt(pb.dataset.pager, 10));
+  });
+  content.appendChild(el);
+  updateChrome();
   typeset(content);
+}
+let lastTablet = null;
+function render() {
+  const t = isTablet();
+  if (lastTablet === null) lastTablet = t;
+  buildNav();
+  if (t && !state.selecting) renderDetail();
+  else renderList();
+}
+window.addEventListener('resize', () => {
+  const t = isTablet();
+  if (lastTablet !== null && t !== lastTablet) render();
+  lastTablet = t;
+});
+function pagerStep(box, d) {
+  if (!box) return;
+  const id = parseInt(box.dataset.card, 10);
+  const c = cards.find(x => x.sortOrder === id);
+  if (!c) return;
+  const exs = examplesOf(c);
+  let idx = (state.pager[id] || 0) + d;
+  idx = Math.max(0, Math.min(exs.length - 1, idx));
+  if (idx !== (state.pager[id] || 0)) { state.pager[id] = idx; render(); }
 }
 function onCardClick(ev, c) {
   if (ev.target.closest('[data-pager]')) {
-    const d = parseInt(ev.target.closest('[data-pager]').dataset.pager, 10);
-    const exs = examplesOf(c);
-    let idx = (state.pager[c.sortOrder] || 0) + d;
-    idx = Math.max(0, Math.min(exs.length - 1, idx));
-    state.pager[c.sortOrder] = idx;
-    render();
+    pagerStep(ev.target.closest('.example-box'),
+      parseInt(ev.target.closest('[data-pager]').dataset.pager, 10));
     return;
   }
   if (state.selecting) {

@@ -168,7 +168,7 @@ body.selecting .card-check{display:block;}
 .katex-display{overflow-x:auto; overflow-y:hidden; padding:2px 0;}
 #emptyState{color:var(--muted); text-align:center; padding:50px 0;}
 
-/* ---------- sidebar layout: tablet & desktop (left chapters / right content) ---------- */
+/* ---------- sidebar layout: tablet & desktop (left: chapter's card list / right: card detail) ---------- */
 @media (min-width:768px){
   #app{display:flex; align-items:flex-start;}
   #sidebar{
@@ -178,12 +178,41 @@ body.selecting .card-check{display:block;}
   .side-title{font-size:21px; font-weight:700; margin-bottom:14px;}
   .side-actions{display:flex; flex-direction:column; gap:10px;}
   #sidebar .search-box{margin-top:16px;}
-  #chapterNav{margin-top:18px; display:flex; flex-direction:column; gap:4px;}
-  #chapterNav button{
-    text-align:left; padding:8px 12px; border-radius:9px; color:var(--text); font-size:15.5px;
+  /* sidebar top: current chapter name (tabs once there are several chapters) */
+  #sideChapter{margin-top:18px;}
+  .side-ch-name{font-size:17px; font-weight:700; padding:0 12px;}
+  .side-ch-tabs{display:flex; flex-wrap:wrap; gap:6px; padding:0 4px;}
+  .side-ch-tab{
+    padding:6px 12px; border-radius:999px; border:1px solid var(--border);
+    background:var(--surface); color:var(--text); font-size:14.5px; font-weight:600;
   }
-  #chapterNav button .n{color:var(--muted); margin-left:5px;}
-  #chapterNav button.on{background:var(--surface2); font-weight:700;}
+  .side-ch-tab.on{background:#f2f2f3; color:#111;}
+  /* sidebar: current chapter's card titles — pick one, detail shows on the right */
+  #cardNav{margin-top:12px; display:flex; flex-direction:column; gap:2px;}
+  .cnav-item{
+    display:flex; align-items:center; gap:10px; width:100%;
+    text-align:left; padding:9px 12px; border-radius:9px; color:var(--text); font-size:15.5px;
+  }
+  .cnav-item .num{color:var(--accent); font-weight:700; font-size:14.5px; min-width:24px; flex:none;}
+  .cnav-item .ttl{flex:1; min-width:0;}
+  .cnav-item.on{background:var(--surface2); font-weight:700;}
+  .cnav-item .pick{
+    flex:none; width:20px; height:20px; border-radius:6px; position:relative;
+    border:2px solid #55555f;
+  }
+  .cnav-item .pick.on{background:var(--accent); border-color:var(--accent);}
+  .cnav-item .pick.on::after{
+    content:""; position:absolute; left:6px; top:2px; width:5px; height:10px;
+    border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(42deg);
+  }
+  /* right pane: single-card detail */
+  .detail{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:22px 26px;
+  }
+  .detail-head{display:flex; align-items:flex-start; gap:12px;}
+  .detail-title{font-size:24px; font-weight:700; line-height:1.4;}
+  .detail-body{margin-top:6px;}
   #main{flex:1; min-width:0; max-width:1060px; margin:0 auto; padding:24px 28px 90px;}
   /* all navigation lives in the left sidebar at this size: no top bar, no chapter chips */
   #topbar{display:none;}
@@ -199,6 +228,7 @@ body.selecting .card-check{display:block;}
   #main{max-width:1560px;}
   .cards{grid-template-columns:1fr 1fr; align-items:start;}
   .card.open{grid-column:1 / -1;}
+  .detail{max-width:1060px;}
 }
 
 /* ---------- print ---------- */
