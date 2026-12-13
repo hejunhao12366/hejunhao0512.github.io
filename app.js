@@ -17,6 +17,7 @@ const sampleState = {
   installmentNote: "",
   customSplits: [],
   savingsGoal: null,
+  savingsGoals: [],
   balances: {
     alipay: 321.86,
     wechat: 263.64,
@@ -147,8 +148,17 @@ function normalizeSavingsGoal(raw) {
   };
 }
 
+function normalizeSavingsGoals(nextState) {
+  if (Array.isArray(nextState.savingsGoals)) {
+    return nextState.savingsGoals.map(normalizeSavingsGoal).filter(Boolean);
+  }
+  const single = normalizeSavingsGoal(nextState.savingsGoal);
+  return single ? [single] : [];
+}
+
 function normalizeState(nextState) {
   const debtItems = normalizeDebtItems(nextState);
+  const savingsGoals = normalizeSavingsGoals(nextState);
   return {
     mode: nextState.mode === "holiday" ? "holiday" : "school",
     debtItems,
@@ -163,7 +173,8 @@ function normalizeState(nextState) {
       amount: Number(s.amount || 0),
       months: Math.max(1, Number(s.months || 1)),
     })) : [],
-    savingsGoal: normalizeSavingsGoal(nextState.savingsGoal),
+    savingsGoals,
+    savingsGoal: savingsGoals[0] || null,
     balances: {
       alipay: Number(nextState.balances?.alipay || 0),
       wechat: Number(nextState.balances?.wechat || 0),
@@ -932,12 +943,12 @@ function renderForecastChart(forecast, daysLeft, badgeClass) {
   container.innerHTML = svg;
 }
 
-// ── 存钱目标卡：一个目标，金额点选行内编辑（与余额卡同一套机制），名称走 prompt ──
+// ── 存钱目标卡：多个目标竖排（方案 A），金额点选行内编辑，名称走 prompt ──
 function renderSavings() {
   const body = $("#savingsBody");
   if (!body) return;
-  const goal = state.savingsGoal;
-  if (!goal) {
+  const goals = Array.isArray(state.savingsGoals) ? state.savingsGoals : [];
+  if (!goals.length) {
     body.innerHTML = `
       <p class="forecast-text">还没定目标。比如想攒钱买个平板，定个目标，每天晚上填余额时顺手把攒下的数更新一下就行。</p>
       <button class="repay-plan-btn" type="button" onclick="createSavingsGoal()">＋ 定个存钱目标</button>
@@ -945,25 +956,29 @@ function renderSavings() {
     return;
   }
 
-  const target = Number(goal.target || 0);
-  const saved = Number(goal.saved || 0);
-  const percent = target > 0 ? Math.min(100, Math.round((saved / target) * 100)) : 0;
-  const left = Math.max(0, target - saved);
-
-  body.innerHTML = `
-    <div class="savings-head">
-      <button class="savings-name" type="button" onclick="renameSavingsGoal()" title="点击改名">${escapeHtml(goal.name)}</button>
-      <button class="savings-del" type="button" onclick="removeSavingsGoal()" title="删除目标">✕</button>
-    </div>
-    <div class="repay-progress-bar savings-bar">
-      <div class="repay-progress-fill" style="width: ${percent}%"></div>
-    </div>
-    <div class="savings-figures">
-      <span class="savings-saved editable-value" data-path="savingsGoal.saved">${fmtMoney(saved)}</span>
-      <span class="savings-target">目标 <span class="editable-value" data-path="savingsGoal.target">${fmtMoney(target)}</span></span>
-    </div>
-    <div class="savings-left">${left > 0 ? `还差 <b>${fmtMoney(left)}</b> · 已完成 ${percent}%` : `已完成 ${percent}%`}</div>
-    <div class="note-pill">${left > 0 ? "点金额就能改 · 已存和目标都行" : "🎉 目标达成，钱攒够了！"}</div>
+  body.innerHTML = goals.map((goal, i) => {
+    const target = Number(goal.target || 0);
+    const saved = Number(goal.saved || 0);
+    const percent = target > 0 ? Math.min(100, Math.round((saved / target) * 100)) : 0;
+    const left = Math.max(0, target - saved);
+    return `
+    <div class="savings-goal">
+      <div class="savings-head">
+        <button class="savings-name" type="button" onclick="renameSavingsGoal(${i})" title="点击改名">${escapeHtml(goal.name)}</button>
+        <button class="savings-del" type="button" onclick="removeSavingsGoal(${i})" title="删除目标">✕</button>
+      </div>
+      <div class="repay-progress-bar savings-bar">
+        <div class="repay-progress-fill" style="width: ${percent}%"></div>
+      </div>
+      <div class="savings-figures">
+        <span class="savings-saved editable-value" data-path="savingsGoals.${i}.saved">${fmtMoney(saved)}</span>
+        <span class="savings-target">目标 <span class="editable-value" data-path="savingsGoals.${i}.target">${fmtMoney(target)}</span></span>
+      </div>
+      <div class="savings-left">${left > 0 ? `还差 <b>${fmtMoney(left)}</b> · 已完成 ${percent}%` : `已完成 ${percent}%`}</div>
+      <div class="note-pill">${left > 0 ? "点金额就能改 · 已存和目标都行" : "🎉 目标达成，钱攒够了！"}</div>
+    </div>`;
+  }).join("") + `
+    <button class="repay-plan-btn savings-add-btn" type="button" onclick="createSavingsGoal()">＋ 定个存钱目标</button>
   `;
 }
 
@@ -975,13 +990,15 @@ function createSavingsGoal() {
   const target = Number(targetStr);
   if (isNaN(target) || target <= 0) { alert("金额无效"); return; }
   rememberState();
-  state.savingsGoal = { name, target, saved: 0 };
+  if (!Array.isArray(state.savingsGoals)) state.savingsGoals = [];
+  state.savingsGoals.push({ name, target, saved: 0 });
+  state.savingsGoal = state.savingsGoals[0] || null;
   saveState();
   renderAll();
 }
 
-function renameSavingsGoal() {
-  const goal = state.savingsGoal;
+function renameSavingsGoal(index) {
+  const goal = (state.savingsGoals || [])[index];
   if (!goal) return;
   const name = (prompt("新的名称：", goal.name) || "").trim();
   if (!name || name === goal.name) return;
@@ -991,12 +1008,13 @@ function renameSavingsGoal() {
   renderAll();
 }
 
-function removeSavingsGoal() {
-  const goal = state.savingsGoal;
+function removeSavingsGoal(index) {
+  const goal = (state.savingsGoals || [])[index];
   if (!goal) return;
   if (!confirm(`删除存钱目标「${goal.name}」？`)) return;
   rememberState();
-  state.savingsGoal = null;
+  state.savingsGoals.splice(index, 1);
+  state.savingsGoal = state.savingsGoals[0] || null;
   saveState();
   renderAll();
 }
@@ -2006,6 +2024,7 @@ function applyCloudExtras(raw) {
 
 function exportCloudState() {
   const nextState = clone(state);
+  nextState.savingsGoal = (nextState.savingsGoals && nextState.savingsGoals[0]) ? clone(nextState.savingsGoals[0]) : null;
   nextState.sync.token = "";
   try {
     if (extrasHydrated || extrasUpdatedAt > 0) {
@@ -2189,7 +2208,8 @@ function shareSnapshot() {
     livingFee: state.livingFee,
     paydayDay: state.paydayDay,
     holidayEndDate: state.holidayEndDate || "",
-    savingsGoal: state.savingsGoal ? clone(state.savingsGoal) : null,
+    savingsGoals: clone(state.savingsGoals || []),
+    savingsGoal: (state.savingsGoals && state.savingsGoals[0]) ? clone(state.savingsGoals[0]) : null,
     dailyRecords: clone((state.dailyRecords || []).slice(-90)),
     updatedAt: bundleUpdatedAt(),
   };
