@@ -1791,6 +1791,10 @@ const SB_TABLE = "ledger_data";
 let sbClient = null;
 let sbUser = null;
 let sbReadyPromise = null;
+// 只读分享（V1.63）：ledger_share 表一行存令牌哈希 + 最小账目快照；
+// shareEnabled=null 表示还没查过，true/false 为已知状态。
+let shareEnabled = null;
+let sharePlainToken = "";
 
 function sbInit() {
   if (sbReadyPromise) return sbReadyPromise;
@@ -1862,6 +1866,7 @@ async function sbFetchRow() {
 
 async function sbAfterAuth() {
   renderSyncSettings();
+  refreshShareStatus();
   // 先拉后推：两边谁新谁说了算（pull 的 force 模式保护本机新数据；push 内部也会先比新旧）
   await pullCloudState({ force: true });
   await pushCloudState();
@@ -2108,6 +2113,7 @@ async function pushCloudState() {
         setSyncStatus("云端有更新，正在拉取...");
         applyCloudState(cloudState, rawCloud);
         setSyncStatus(`已拉取云端 ${formatSyncTime(cloudUpdatedAt)}`);
+        updateShareSnapshot();
         return;
       }
     }
@@ -2120,6 +2126,7 @@ async function pushCloudState() {
     });
     if (error) throw new Error(sbErrorText(error));
     setSyncStatus(`已覆盖 ${formatSyncTime(state.sync.updatedAt)}`);
+    updateShareSnapshot();
   } catch (error) {
     setSyncStatus(error.message, false);
   }
@@ -2155,10 +2162,161 @@ async function pullCloudState({ force = false } = {}) {
     rememberState();
     applyCloudState(cloudState, rawCloud);
     setSyncStatus(`已同步 ${formatSyncTime(state.sync.updatedAt)}`);
+    updateShareSnapshot();
   } catch (error) {
     setSyncStatus(error.message, false);
   }
 }
+
+// ── 只读分享（V1.63）──
+// 给 Muse 只读看账：ledger_share 表每用户一行，只存令牌的 SHA-256 哈希和
+// 最小账目快照（余额/欠款/每日记录等，不含任务、网址、笔记）。anon 读不到
+// 这张表，只能调 get_shared_ledger() 函数并在请求头带上令牌原文，哈希对上
+// 才返回快照；令牌原文只在生成时显示一次，不存本机、不进云同步。
+// 开启后快照跟随每次云同步自动刷新（push/pull 成功后 updateShareSnapshot），
+// 用户零额外操作。关闭=删行，重置=换哈希，旧令牌立即失效。
+const SB_SHARE_TABLE = "ledger_share";
+
+function shareSnapshot() {
+  return {
+    kind: "ledger-share",
+    version: 1,
+    mode: state.mode,
+    balances: clone(state.balances),
+    debtItems: (state.debtItems || []).map((d) => ({
+      name: d.name, total: d.total, monthlyDue: d.monthlyDue, plan: clone(d.plan || []),
+    })),
+    livingFee: state.livingFee,
+    paydayDay: state.paydayDay,
+    holidayEndDate: state.holidayEndDate || "",
+    savingsGoal: state.savingsGoal ? clone(state.savingsGoal) : null,
+    dailyRecords: clone((state.dailyRecords || []).slice(-90)),
+    updatedAt: bundleUpdatedAt(),
+  };
+}
+
+function shareTableMissing(error) {
+  const msg = String(error?.message || error || "");
+  return /ledger_share|schema cache|does not exist|42P01|PGRST205/i.test(msg);
+}
+
+function setShareStatus(message) {
+  const el = $("#shareStatus");
+  if (el) el.textContent = message;
+}
+
+function renderShareRow() {
+  const enable = $("#shareEnableBtn");
+  const copy = $("#shareCopyBtn");
+  const reset = $("#shareResetBtn");
+  const disable = $("#shareDisableBtn");
+  const box = $("#shareTokenBox");
+  if (!enable) return;
+  const on = shareEnabled === true;
+  enable.style.display = on ? "none" : "";
+  reset.style.display = on ? "" : "none";
+  disable.style.display = on ? "" : "none";
+  copy.style.display = on && sharePlainToken ? "" : "none";
+  if (box) box.style.display = on && sharePlainToken ? "" : "none";
+  if (!sbUser) setShareStatus("未登录：先点上方账号卡登录，再开启。");
+  else if (shareEnabled === null) setShareStatus("状态检查中…");
+  else if (on) setShareStatus("已开启：快照随云同步自动更新。");
+  else setShareStatus("未开启。");
+}
+
+async function refreshShareStatus() {
+  renderShareRow();
+  if (!(await sbEnsure())) { renderShareRow(); return; }
+  try {
+    const { data, error } = await sbClient.from(SB_SHARE_TABLE)
+      .select("user_id").eq("user_id", sbUser.id).maybeSingle();
+    if (error) throw error;
+    shareEnabled = Boolean(data);
+  } catch (e) {
+    shareEnabled = false;
+    if (shareTableMissing(e)) setShareStatus("还没建表：先按指引在 Supabase 后台跑一次 SQL。");
+  }
+  renderShareRow();
+  if (shareEnabled) updateShareSnapshot();
+}
+
+async function updateShareSnapshot() {
+  if (shareEnabled !== true || !sbUser || !sbClient) return;
+  try {
+    await sbClient.from(SB_SHARE_TABLE)
+      .update({ snapshot: shareSnapshot(), updated_at: new Date().toISOString() })
+      .eq("user_id", sbUser.id);
+  } catch (e) { /* 快照刷新失败不打扰记账，下次同步再补 */ }
+}
+
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function newShareToken() {
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  let bin = "";
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+async function shareEnableOrReset(isReset) {
+  if (!(await sbEnsure())) { setShareStatus("先登录账号同步，再开启。"); return; }
+  if (isReset && !confirm("重置后旧令牌立即失效，拿到旧令牌的人就看不了了。确定重置吗？")) return;
+  setShareStatus(isReset ? "重置中…" : "开启中…");
+  try {
+    const token = newShareToken();
+    const tokenHash = await sha256Hex(token);
+    const { error } = await sbClient.from(SB_SHARE_TABLE).upsert({
+      user_id: sbUser.id,
+      token_hash: tokenHash,
+      snapshot: shareSnapshot(),
+      updated_at: new Date().toISOString(),
+    });
+    if (error) throw error;
+    shareEnabled = true;
+    sharePlainToken = token;
+    const input = $("#shareTokenInput");
+    if (input) input.value = token;
+    renderShareRow();
+    setShareStatus("已开启：把下面这串令牌复制保存好，只显示这一次。");
+  } catch (e) {
+    if (shareTableMissing(e)) setShareStatus("还没建表：先按指引在 Supabase 后台跑一次 SQL，再回来开启。");
+    else setShareStatus("开启失败：" + sbErrorText(e));
+  }
+}
+
+async function shareDisable() {
+  if (!(await sbEnsure())) return;
+  if (!confirm("关闭后令牌立即失效，对方就看不了你的账了。确定关闭吗？")) return;
+  try {
+    const { error } = await sbClient.from(SB_SHARE_TABLE).delete().eq("user_id", sbUser.id);
+    if (error) throw error;
+    shareEnabled = false;
+    sharePlainToken = "";
+    renderShareRow();
+  } catch (e) {
+    setShareStatus("关闭失败：" + sbErrorText(e));
+  }
+}
+
+$("#shareEnableBtn")?.addEventListener("click", () => shareEnableOrReset(false));
+$("#shareResetBtn")?.addEventListener("click", () => shareEnableOrReset(true));
+$("#shareDisableBtn")?.addEventListener("click", () => shareDisable());
+$("#shareCopyBtn")?.addEventListener("click", async () => {
+  const input = $("#shareTokenInput");
+  try {
+    await navigator.clipboard.writeText(sharePlainToken);
+    setShareStatus("令牌已复制。");
+  } catch (e) {
+    if (input) { input.focus(); input.select(); }
+    setShareStatus("自动复制失败：已选中令牌，长按复制。");
+  }
+});
+renderShareRow();
+sbInit().then(() => refreshShareStatus());
 
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) pullCloudState();
