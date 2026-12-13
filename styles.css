@@ -2888,6 +2888,8 @@ body.organizing .app-view.organizing .app-card {
 .savings-target .editable-value { color: var(--text-2); font-weight: 600; }
 .savings-left { color: var(--text-2); font-size: 13px; margin-top: 6px; }
 .savings-left b { color: var(--text); }
+.savings-goal + .savings-goal { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.savings-add-btn { margin-top: 16px; }
 
 /* ── Mint Finance 2.0 · debt hero (Ditch reference: deep green header card) ── */
 .debt-hero { background: var(--mint); border-color: transparent; }
