@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=162" />
+    <link rel="stylesheet" href="./styles.css?v=163" />
   </head>
   <body data-mode="school" data-view="calculatorView">
     <main class="app-shell">
@@ -253,6 +253,25 @@
 
           <div class="set-row">
             <div class="set-row-head2">
+              <span class="set-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <span class="set-row-label">只读分享</span>
+            </div>
+            <p class="sync-help">开启后生成一串令牌，拿着令牌的人只能看你的账（余额、欠款、每日记录），不能改、不能登录你的账号。快照会跟随云同步自动更新，不用多操作。随时可关闭或重置，旧令牌立即失效。需要先登录账号同步。</p>
+            <p class="sync-help" id="shareStatus">状态检查中…</p>
+            <div id="shareTokenBox" style="display:none">
+              <input id="shareTokenInput" type="text" readonly style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-size:13px;" />
+              <p class="sync-help">令牌只显示这一次，马上复制保存好；丢了就点「重置令牌」换新的。</p>
+            </div>
+            <div class="backup-actions">
+              <button class="repay-plan-btn" id="shareEnableBtn" type="button">开启只读分享</button>
+              <button class="repay-plan-btn" id="shareCopyBtn" type="button" style="display:none">复制令牌</button>
+              <button class="repay-plan-btn" id="shareResetBtn" type="button" style="display:none">重置令牌</button>
+              <button class="repay-plan-btn" id="shareDisableBtn" type="button" style="display:none">关闭分享</button>
+            </div>
+          </div>
+
+          <div class="set-row">
+            <div class="set-row-head2">
               <span class="set-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></svg></span>
               <span class="set-row-label">周期设置</span>
             </div>
@@ -388,8 +407,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=162"></script>
-    <script src="./drawing.js?v=162"></script>
+    <script src="./app.js?v=163"></script>
+    <script src="./drawing.js?v=163"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first
