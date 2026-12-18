@@ -47,9 +47,9 @@
 
 ## 当前版本
 
-- **PWA 缓存**：`v164`
-- **HTML asset 版本**：`?v=164`（styles.css / app.js / drawing.js）
-- **最新 commit**：`163082d` — 存钱目标支持多个（V1.64）
+- **PWA 缓存**：`v165`
+- **HTML asset 版本**：`?v=165`（styles.css / app.js / drawing.js）
+- **最新 commit**：`0c2acd8` — 存钱目标快速存入（V1.65）
 - **版本号显示规范（2026-11-26 用户指定）**：内部计数仍是整数（105），对用户显示一律写成 `V主.次` —— 主 = 百位、次 = 后两位补零，如 104 → V1.04、105 → V1.05；设置页版本 tag 已按此格式输出，后续 changelog 与对用户汇报也用此格式。
 
 ## ⚠️ 修改规则（每次改动必须遵守）
@@ -172,6 +172,7 @@ pen（画笔）、rectangle、circle、line（直线）、arrow、text、select�
 
 | 日期 | Commit | 内容 |
 |------|--------|------|
+| 2026-12-18 | `0c2acd8` | **存钱目标快速存入（V1.65）**：删掉每个目标下「点金额就能改」的常驻提示（用户：多余）；每个未达成目标加 +10/+100/+200 快速存入按钮（quickSaveSavings，带撤销快照，进度条动画沿用现有 transition）；多目标时卡顶加一行汇总（共 N 个 · 已攒 · 总目标）；达成时的 🎉 提示保留 |
 | 2026-12-14 | `163082d` | **存钱目标支持多个（V1.64）**：用户指出只能定一个目标，选定方案 A 竖排卡片。`state.savingsGoals` 数组 + 旧单目标 `savingsGoal` 自动迁移（normalizeSavingsGoals），导出时镜像首个目标回 `savingsGoal` 兼容旧版；渲染为多卡竖排 + 常驻「＋ 定个存钱目标」按钮，改名/删除/金额行内编辑按下标走；只读分享快照同步带上 savingsGoals。注：V1.63（只读分享）由主聊天上线，本表未逐条记录 |
 | 2026-12-13 | `—` | **只读分享（V1.63）**：用户选定方案——给 Muse 一条凭随机令牌只读看账的通道（Gist 备份停在 11-28、Supabase 数据只有本人登录能读）。实现：「我的」设置组新增「只读分享」行（开启/复制令牌/重置/关闭）；新表 `ledger_share`（用户需在 Supabase SQL Editor 跑一次建表 SQL，指引在 Muse 侧 `只读分享开通指引.md`）每用户一行，只存令牌 SHA-256 哈希 + 最小快照（余额/欠款/发薪日/存钱目标/近 90 条每日记录，不含任务/网址/笔记）；anon 对表零权限、不可列表枚举，唯一入口 `get_shared_ledger()` RPC 读请求头 `x-share-token` 哈希精确匹配才返回快照；令牌 32 字节随机 base64url（43 字符），只在生成时显示一次，不存本机不进同步；开启后快照随每次 push/pull 成功自动刷新（`updateShareSnapshot`），零额外操作；关闭=删行、重置=换哈希，旧令牌立即失效。红线未动：localStorage 键、云端 bundle、每日可用公式、`ledger_data` 表与 RLS 全不变。Muse 侧读取走连接器 `custom.ledger-share`（令牌存 Secure Vault，x-share-token 头）+ helper `read_share.py` |
 | 2026-12-06 | `fe39f15` | **全面体检修复（V1.62）**：用户反馈「整体有很多 bug」后做全量审计（JS 引用的 105 个 id 逐个核对 + 线上逐项点击实测）。真 bug 两处：① 网址编辑弹窗 markup 在改版重构时丢失（`linkModalOverlay` 等 12 个 id 只剩 JS 没界面，添加/编辑网址点了没反应）——从改版前版本恢复 markup，放在 navView 之后、脚本之前（`initLinksView` 是解析时 IIFE，必须前置否则监听又静默失效）；② CSS 变量 `--border` 被 6 处引用却从未定义，边框一直不显示——在 :root 补 `--border: var(--line)`。实测排除的非 bug：统计月份箭头在数据边界置灰是设计行为；添加欠款/存钱目标走原生 prompt，云端浏览器测不了、真机（iPhone/安卓壳 v1.4）可用 |
