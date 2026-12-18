@@ -2890,6 +2890,23 @@ body.organizing .app-view.organizing .app-card {
 .savings-left b { color: var(--text); }
 .savings-goal + .savings-goal { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
 .savings-add-btn { margin-top: 16px; }
+.savings-summary { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+.savings-quick { display: flex; gap: 8px; margin-top: 12px; }
+.savings-quick-btn {
+  flex: 1;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 0;
+  background: var(--mint-soft);
+  color: var(--mint);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s var(--ease);
+}
+.savings-quick-btn:active { transform: scale(0.97); }
 
 /* ── Mint Finance 2.0 · debt hero (Ditch reference: deep green header card) ── */
 .debt-hero { background: var(--mint); border-color: transparent; }
