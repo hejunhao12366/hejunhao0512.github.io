@@ -956,7 +956,10 @@ function renderSavings() {
     return;
   }
 
-  body.innerHTML = goals.map((goal, i) => {
+  const summary = goals.length > 1
+    ? `<div class="savings-summary">共 ${goals.length} 个目标 · 已攒 ${fmtMoney(goals.reduce((sum, g) => sum + Number(g.saved || 0), 0))} · 总目标 ${fmtMoney(goals.reduce((sum, g) => sum + Number(g.target || 0), 0))}</div>`
+    : "";
+  body.innerHTML = summary + goals.map((goal, i) => {
     const target = Number(goal.target || 0);
     const saved = Number(goal.saved || 0);
     const percent = target > 0 ? Math.min(100, Math.round((saved / target) * 100)) : 0;
@@ -975,7 +978,11 @@ function renderSavings() {
         <span class="savings-target">目标 <span class="editable-value" data-path="savingsGoals.${i}.target">${fmtMoney(target)}</span></span>
       </div>
       <div class="savings-left">${left > 0 ? `还差 <b>${fmtMoney(left)}</b> · 已完成 ${percent}%` : `已完成 ${percent}%`}</div>
-      <div class="note-pill">${left > 0 ? "点金额就能改 · 已存和目标都行" : "🎉 目标达成，钱攒够了！"}</div>
+      ${left > 0 ? `<div class="savings-quick">
+        <button class="savings-quick-btn" type="button" onclick="quickSaveSavings(${i}, 10)">+10</button>
+        <button class="savings-quick-btn" type="button" onclick="quickSaveSavings(${i}, 100)">+100</button>
+        <button class="savings-quick-btn" type="button" onclick="quickSaveSavings(${i}, 200)">+200</button>
+      </div>` : `<div class="note-pill">🎉 目标达成，钱攒够了！</div>`}
     </div>`;
   }).join("") + `
     <button class="repay-plan-btn savings-add-btn" type="button" onclick="createSavingsGoal()">＋ 定个存钱目标</button>
@@ -1014,6 +1021,16 @@ function removeSavingsGoal(index) {
   if (!confirm(`删除存钱目标「${goal.name}」？`)) return;
   rememberState();
   state.savingsGoals.splice(index, 1);
+  state.savingsGoal = state.savingsGoals[0] || null;
+  saveState();
+  renderAll();
+}
+
+function quickSaveSavings(index, amount) {
+  const goal = (state.savingsGoals || [])[index];
+  if (!goal) return;
+  rememberState();
+  goal.saved = Math.round((Number(goal.saved || 0) + amount) * 100) / 100;
   state.savingsGoal = state.savingsGoals[0] || null;
   saveState();
   renderAll();
