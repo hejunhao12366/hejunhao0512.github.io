@@ -669,7 +669,12 @@ function renderDaily() {
     : `${fmtMoney(totalBalance)} / ${divisor}`;
   animateMoney($("#dailyCanUseText"), dailyAmount);
   const reservedEl = $("#reservedAmountText");
-  if (reservedEl && !reservedEl.querySelector("input")) reservedEl.textContent = fmtMoney(reserved);
+  if (reservedEl) {
+    const editing = reservedEl.querySelector("input");
+    // 编辑中（输入框有焦点）不打扰；提交后输入框已失焦，必须清掉换回金额文本，
+    // 否则残留的旧输入框会挡住下一次编辑（填了不生效的真凶）
+    if (!editing || document.activeElement !== editing) reservedEl.textContent = fmtMoney(reserved);
+  }
 
   const highlight = document.querySelector(".daily-highlight");
   const isHoliday = state.mode === "holiday";
@@ -1654,7 +1659,9 @@ $("#debtForm").addEventListener("submit", (event) => {
 $("#reservedRow")?.addEventListener("click", (event) => {
   if (event.target.classList.contains("inline-number-input")) return;
   const amountEl = $("#reservedAmountText");
-  if (!amountEl || amountEl.querySelector("input")) return;
+  if (!amountEl) return;
+  const existing = amountEl.querySelector("input");
+  if (existing && document.activeElement === existing) return;
   // 阻止冒泡到 document 的「点外面提交」逻辑，否则刚打开的输入框会被立刻提交关掉
   event.stopPropagation();
   startInlineEdit(amountEl);
@@ -2393,7 +2400,9 @@ document.addEventListener("click", (event) => {
   const openInput = document.querySelector(".inline-number-input");
   if (openInput) openInput.blur();
   const target = event.target.closest(".editable-value");
-  if (!target || target.querySelector("input")) return;
+  if (!target) return;
+  const existing = target.querySelector("input");
+  if (existing && document.activeElement === existing) return;
   startInlineEdit(target);
 });
 
