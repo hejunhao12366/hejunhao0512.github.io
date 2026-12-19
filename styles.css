@@ -2828,6 +2828,26 @@ body.organizing .app-view.organizing .app-card {
 .daily-highlight .countdown-card.urgent .countdown-number, .daily-highlight .countdown-card.urgent .countdown-unit { color: #FFE9B0; }
 .daily-highlight .countdown-card.holiday.urgent .countdown-number, .daily-highlight .countdown-card.holiday.urgent .countdown-unit { color: #FFE9B0; }
 .daily-highlight.warning .countdown-card { background: rgba(227, 93, 91, 0.08); border-color: rgba(227, 93, 91, 0.25); }
+.reserved-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13px;
+  font-weight: 500;
+}
+.reserved-amount {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.daily-highlight.warning .reserved-row { color: var(--muted); }
+.daily-highlight.warning .reserved-amount { color: var(--red); }
 .daily-highlight.warning .countdown-label { color: var(--muted); }
 .daily-highlight.warning .countdown-number { color: var(--red); }
 .daily-highlight.warning .countdown-unit { color: var(--red); opacity: 0.75; }
