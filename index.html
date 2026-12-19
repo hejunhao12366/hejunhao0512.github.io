@@ -20,7 +20,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon-v102.svg" />
-    <link rel="stylesheet" href="./styles.css?v=165" />
+    <link rel="stylesheet" href="./styles.css?v=166" />
   </head>
   <body data-mode="school" data-view="calculatorView">
     <main class="app-shell">
@@ -75,6 +75,10 @@
                 <span class="countdown-number" id="daysText"></span>
                 <span class="countdown-unit">天</span>
               </div>
+            </div>
+            <div class="reserved-row">
+              <span>预留（不算生活费）</span>
+              <span class="reserved-amount editable-value" id="reservedAmountText" data-path="reservedAmount" title="点击修改预留金额">0</span>
             </div>
             </div>
             <div class="home-shortcuts">
@@ -407,8 +411,8 @@
       window.__sbCreateClient = createClient;
       window.dispatchEvent(new Event("supabase-ready"));
     </script>
-    <script src="./app.js?v=165"></script>
-    <script src="./drawing.js?v=165"></script>
+    <script src="./app.js?v=166"></script>
+    <script src="./drawing.js?v=166"></script>
     <script>
       if ("serviceWorker" in navigator && location.protocol !== "file:") {
         // Unregister any old service workers first
