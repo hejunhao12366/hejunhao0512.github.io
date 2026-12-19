@@ -1651,6 +1651,13 @@ $("#debtForm").addEventListener("submit", (event) => {
   renderAll();
 });
 
+$("#reservedRow")?.addEventListener("click", (event) => {
+  if (event.target.classList.contains("inline-number-input")) return;
+  const amountEl = $("#reservedAmountText");
+  if (!amountEl || amountEl.querySelector("input")) return;
+  startInlineEdit(amountEl);
+});
+
 $("#saveDailyRecordButton").addEventListener("click", () => {
   rememberState();
   const now = new Date();
