@@ -18,6 +18,7 @@ const sampleState = {
   customSplits: [],
   savingsGoal: null,
   savingsGoals: [],
+  reservedAmount: 0,
   balances: {
     alipay: 321.86,
     wechat: 263.64,
@@ -175,6 +176,7 @@ function normalizeState(nextState) {
     })) : [],
     savingsGoals,
     savingsGoal: savingsGoals[0] || null,
+    reservedAmount: Math.max(0, Number(nextState.reservedAmount || 0)),
     balances: {
       alipay: Number(nextState.balances?.alipay || 0),
       wechat: Number(nextState.balances?.wechat || 0),
@@ -646,18 +648,28 @@ function renderRepayPlanModal() {
   });
 }
 
+function getReservedAmount() {
+  return Math.max(0, Number(state.reservedAmount || 0));
+}
+
 function renderDaily() {
   const balanceItems = getBalanceItems();
   const totalBalance = getTotalBalance();
+  const reserved = getReservedAmount();
+  const usableBalance = Math.max(0, totalBalance - reserved);
   const days = getDivisorDays();
   const divisor = Math.max(1, days);
-  const dailyAmount = totalBalance / divisor;
+  const dailyAmount = usableBalance / divisor;
 
   renderBalanceCards(balanceItems);
   animateMoney($("#totalBalanceText"), totalBalance);
   animateInt($("#daysText"), days);
-  $("#dailyFormulaText").textContent = `${fmtMoney(totalBalance)} / ${divisor}`;
+  $("#dailyFormulaText").textContent = reserved > 0
+    ? `(${fmtMoney(totalBalance)} − ${fmtMoney(reserved)}) / ${divisor}`
+    : `${fmtMoney(totalBalance)} / ${divisor}`;
   animateMoney($("#dailyCanUseText"), dailyAmount);
+  const reservedEl = $("#reservedAmountText");
+  if (reservedEl && !reservedEl.querySelector("input")) reservedEl.textContent = fmtMoney(reserved);
 
   const highlight = document.querySelector(".daily-highlight");
   const isHoliday = state.mode === "holiday";
@@ -1653,7 +1665,8 @@ $("#saveDailyRecordButton").addEventListener("click", () => {
     mode: state.mode,
     totalBalance,
     daysUntilLivingFee: days,
-    dailyCanUse: totalBalance / divisor,
+    dailyCanUse: Math.max(0, totalBalance - getReservedAmount()) / divisor,
+    reservedAmount: getReservedAmount(),
     balances: clone(state.balances),
   };
 
@@ -2226,6 +2239,7 @@ function shareSnapshot() {
     paydayDay: state.paydayDay,
     holidayEndDate: state.holidayEndDate || "",
     savingsGoals: clone(state.savingsGoals || []),
+    reservedAmount: getReservedAmount(),
     savingsGoal: (state.savingsGoals && state.savingsGoals[0]) ? clone(state.savingsGoals[0]) : null,
     dailyRecords: clone((state.dailyRecords || []).slice(-90)),
     updatedAt: bundleUpdatedAt(),
