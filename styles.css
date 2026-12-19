@@ -2845,7 +2845,6 @@ body.organizing .app-view.organizing .app-card {
   font-size: 16px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  border-bottom: 1px dotted rgba(255, 255, 255, 0.65);
   padding-bottom: 1px;
 }
 .reserved-amount .inline-number-input {
@@ -2853,7 +2852,6 @@ body.organizing .app-view.organizing .app-card {
   color: #ffffff;
   text-align: right;
 }
-.daily-highlight.warning .reserved-amount { border-bottom-color: rgba(227, 93, 91, 0.5); }
 .daily-highlight.warning .reserved-amount .inline-number-input { background: rgba(227, 93, 91, 0.10); color: var(--red); }
 .daily-highlight.warning .reserved-row { color: var(--muted); }
 .daily-highlight.warning .reserved-amount { color: var(--red); }
