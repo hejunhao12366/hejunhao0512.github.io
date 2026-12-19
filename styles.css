@@ -2833,19 +2833,28 @@ body.organizing .app-view.organizing .app-card {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  padding: 2px 4px 0;
+  padding: 8px 4px 2px;
   color: rgba(255, 255, 255, 0.88);
   font-size: 13px;
   font-weight: 500;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 .reserved-amount {
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.65);
+  padding-bottom: 1px;
 }
+.reserved-amount .inline-number-input {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  text-align: right;
+}
+.daily-highlight.warning .reserved-amount { border-bottom-color: rgba(227, 93, 91, 0.5); }
+.daily-highlight.warning .reserved-amount .inline-number-input { background: rgba(227, 93, 91, 0.10); color: var(--red); }
 .daily-highlight.warning .reserved-row { color: var(--muted); }
 .daily-highlight.warning .reserved-amount { color: var(--red); }
 .daily-highlight.warning .countdown-label { color: var(--muted); }
