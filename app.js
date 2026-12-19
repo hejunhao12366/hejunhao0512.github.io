@@ -1655,6 +1655,8 @@ $("#reservedRow")?.addEventListener("click", (event) => {
   if (event.target.classList.contains("inline-number-input")) return;
   const amountEl = $("#reservedAmountText");
   if (!amountEl || amountEl.querySelector("input")) return;
+  // 阻止冒泡到 document 的「点外面提交」逻辑，否则刚打开的输入框会被立刻提交关掉
+  event.stopPropagation();
   startInlineEdit(amountEl);
 });
 
@@ -2386,9 +2388,19 @@ setInterval(() => pullCloudState(), 60_000);
 
 document.addEventListener("click", (event) => {
   if (event.target.classList.contains("inline-number-input")) return;
+  // 点到输入框外面就先提交正在编辑的金额（安卓 WebView 点空白不一定触发 blur，
+  // 键盘的「完成」也可能只收键盘不失焦，不补这一下填了等于没填）
+  const openInput = document.querySelector(".inline-number-input");
+  if (openInput) openInput.blur();
   const target = event.target.closest(".editable-value");
   if (!target || target.querySelector("input")) return;
   startInlineEdit(target);
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "hidden") return;
+  const openInput = document.querySelector(".inline-number-input");
+  if (openInput) openInput.blur();
 });
 
 // 金额表达式求值：余额/欠款框里可直接输「51.49+30」这类算式，失焦时算出结果。
